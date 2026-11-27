@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <style>
+    .dp-orbit { stroke: #70B83E; }
+    .dp-white { stroke: #FFFFFF; }
+    .dp-lime { stroke: #BDF76A; }
+    .dp-dot { fill: #70B83E; }
+    @media (prefers-color-scheme: light) {
+      .dp-orbit { stroke: #458a18; }
+      .dp-white { stroke: #0b0c16; }
+      .dp-lime { stroke: #2d7a18; }
+      .dp-dot { fill: #458a18; }
+    }
+  </style>
+  <g transform="translate(120 120)">
+    <path class="dp-orbit" d="M-83 0 A83 26 0 0 1 83 0" transform="rotate(-40)" fill="none" stroke-width="3"/>
+    <g transform="translate(-44 -47)" fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+      <path class="dp-white" d="M44 0 V47 Q44 68 23 68 Q2 68 2 47 Q2 26 23 26 H44"/>
+      <path class="dp-lime" d="M44 94 V47 Q44 26 66 26 Q88 26 88 47 Q88 68 66 68 H44"/>
+    </g>
+    <g transform="rotate(-40)">
+      <path class="dp-orbit" d="M-83 0 A83 26 0 0 0 83 0" stroke-width="3" fill="none"/>
+      <circle class="dp-dot" cx="83" cy="0" r="4"/>
+    </g>
+  </g>
+</svg>
