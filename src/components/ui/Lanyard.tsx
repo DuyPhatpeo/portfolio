@@ -21,6 +21,7 @@ interface PathLike {
 export interface LanyardProps {
   frontImage?: string;
   backImage?: string;
+  logoImage?: string;
   imageFit?: ImageFit;
   imageScale?: number;
   imageAnchor?: 'center' | 'bottom' | 'top';
@@ -48,6 +49,7 @@ export interface LanyardProps {
 interface Settings {
   frontImage?: string;
   backImage?: string;
+  logoImage?: string;
   imageFit: ImageFit;
   imageScale?: number;
   imageAnchor?: 'center' | 'bottom' | 'top';
@@ -74,6 +76,7 @@ interface Images {
   front: HTMLImageElement | null;
   back: HTMLImageElement | null;
   strap: HTMLImageElement | null;
+  logo: HTMLImageElement | null;
 }
 
 interface CardLayout {
@@ -614,13 +617,35 @@ const paintFace = (
   color: Rgb,
   fit: ImageFit,
   imageScale?: number,
-  anchor: 'center' | 'bottom' | 'top' = 'bottom'
+  anchor: 'center' | 'bottom' | 'top' = 'bottom',
+  logo?: HTMLImageElement | null,
+  isBack?: boolean
 ) => {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   ctx.fillStyle = toCss(color);
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   if (image) drawFitted(ctx, image, canvas.width, canvas.height, fit, imageScale, anchor);
+
+  if (logo) {
+    if (!isBack) {
+      // Front badge header: logo neatly centered between the strap slot and avatar
+      const logoSize = Math.round(canvas.width * 0.17);
+      const logoX = (canvas.width - logoSize) / 2;
+      const logoY = Math.round(canvas.height * 0.105);
+      ctx.save();
+      ctx.drawImage(logo, logoX, logoY, logoSize, logoSize);
+      ctx.restore();
+    } else {
+      // Back face: large prominent logo centered on card back
+      const logoSize = Math.round(canvas.width * 0.44);
+      const logoX = (canvas.width - logoSize) / 2;
+      const logoY = (canvas.height - logoSize) / 2 - 25;
+      ctx.save();
+      ctx.drawImage(logo, logoX, logoY, logoSize, logoSize);
+      ctx.restore();
+    }
+  }
 };
 
 const paintStrap = (canvas: HTMLCanvasElement, image: HTMLImageElement | null, color: Rgb) => {
@@ -896,6 +921,7 @@ const stepSimulation = (sim: Simulation, dt: number, physics: Physics, time: num
 const Lanyard = ({
   frontImage,
   backImage,
+  logoImage,
   imageFit = 'cover',
   imageScale,
   imageAnchor = 'bottom',
@@ -926,6 +952,7 @@ const Lanyard = ({
   settingsRef.current = {
     frontImage,
     backImage,
+    logoImage,
     imageFit: imageFit === 'contain' ? 'contain' : 'cover',
     imageScale,
     imageAnchor,
@@ -983,7 +1010,7 @@ const Lanyard = ({
     scene.add(keyLight, fillLight);
 
     const imageCache = new Map<string, Promise<HTMLImageElement | null>>();
-    const images: Images = { front: null, back: null, strap: null };
+    const images: Images = { front: null, back: null, strap: null, logo: null };
     const frontCanvas = document.createElement('canvas');
     const backCanvas = document.createElement('canvas');
     const strapCanvas = document.createElement('canvas');
@@ -1091,8 +1118,8 @@ const Lanyard = ({
         frontTexture.dispose();
         backTexture.dispose();
       }
-      paintFace(frontCanvas, images.front, color, s.imageFit, s.imageScale, s.imageAnchor);
-      paintFace(backCanvas, images.back || images.front, color, s.imageFit, s.imageScale, s.imageAnchor);
+      paintFace(frontCanvas, images.front, color, s.imageFit, s.imageScale, s.imageAnchor, images.logo, false);
+      paintFace(backCanvas, images.back || images.front, color, s.imageFit, s.imageScale, s.imageAnchor, images.logo, true);
       frontTexture.needsUpdate = true;
       backTexture.needsUpdate = true;
       start();
@@ -1161,23 +1188,25 @@ const Lanyard = ({
         }
       }
 
-      const imageKey = `${s.frontImage}|${s.backImage}|${s.strapImage}`;
+      const imageKey = `${s.frontImage}|${s.backImage}|${s.strapImage}|${s.logoImage}`;
       if (imageKey !== applied.imageKey) {
         const token = ++imageToken;
         Promise.all([
           loadImage(imageCache, s.frontImage),
           loadImage(imageCache, s.backImage),
-          loadImage(imageCache, s.strapImage)
-        ]).then(([front, back, strap]) => {
+          loadImage(imageCache, s.strapImage),
+          loadImage(imageCache, s.logoImage)
+        ]).then(([front, back, strap, logo]) => {
           if (!alive || token !== imageToken) return;
           images.front = front;
           images.back = back;
           images.strap = strap;
+          images.logo = logo;
           paintFaces();
           repaintStrap();
         });
       }
-      const faceKey = `${layoutKey}|${s.cardColor}|${s.imageFit}|${s.imageScale}|${s.imageAnchor}`;
+      const faceKey = `${layoutKey}|${s.cardColor}|${s.imageFit}|${s.imageScale}|${s.imageAnchor}|${s.logoImage}`;
       if (faceKey !== applied.faceKey) paintFaces();
       if (s.strapColor !== applied.strapColor) repaintStrap();
 

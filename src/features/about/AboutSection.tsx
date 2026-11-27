@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { gsap, useGSAP, ScrollTrigger } from "@lib/gsap";
 import { useTranslation } from "react-i18next";
 import { profileData } from "@constants/profileData";
-import { ArrowUpRight, Code2 } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useLanguage } from "@components/providers/LanguageProvider";
 import { useThemeStore } from "@stores/themeStore";
@@ -121,6 +121,7 @@ const AboutSection: React.FC<AboutSectionProps> = ({ scrollToSection }) => {
                 <Lanyard
                   frontImage={profileData.avatar || profileData.heroImage}
                   backImage={profileData.avatar || profileData.heroImage}
+                  logoImage="/assets/icons/icon-512.png"
                   cardColor="#d9ff3a"
                   strapColor="#d9ff3a"
                   interactive={false}
@@ -139,7 +140,14 @@ const AboutSection: React.FC<AboutSectionProps> = ({ scrollToSection }) => {
               <div className="relative w-full flex items-center justify-center py-2 sm:py-4">
                 <ProfileCard
                   avatarUrl={profileData.avatar || profileData.heroImage}
-                  miniIcon={<Code2 className="w-4 h-4 text-[#11121c] dark:text-primary" strokeWidth={2.5} />}
+                  miniIcon={
+                    <img
+                      src="/assets/icons/icon-192.png"
+                      alt="Dino Péo"
+                      className="w-full h-full object-contain select-none"
+                      draggable={false}
+                    />
+                  }
                   name={profileData.name}
                   title=""
                   handle="DuyPhatpeo"
