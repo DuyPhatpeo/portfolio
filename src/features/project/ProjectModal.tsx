@@ -111,7 +111,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             {/* 1. Project Preview Image */}
             <div className="w-full aspect-[16/10] sm:aspect-[16/9] max-h-[260px] sm:max-h-[380px] md:max-h-[480px] rounded-xl sm:rounded-2xl overflow-hidden border border-border shadow-lg bg-card shrink-0">
               <img
-                src={project.previewImage || project.image}
+                src={project.detailImage || project.previewImage || project.image}
                 alt={t(`projects.items.${project.id}.title`)}
                 className="w-full h-full object-cover object-top"
               />
