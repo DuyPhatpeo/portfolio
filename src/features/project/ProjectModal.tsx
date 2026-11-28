@@ -208,7 +208,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                     href={project.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-7 rounded-full bg-primary text-primary-foreground font-semibold text-sm sm:text-base hover:opacity-95 shadow-[0_0_20px_rgba(217,255,58,0.35)] transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-7 rounded-full bg-primary text-primary-foreground font-semibold text-sm sm:text-base hover:opacity-95 shadow-[0_0_20px_rgba(168,217,70,0.35)] transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0"
                   >
                     <FiMonitor className="text-base" />
                     <span>{t("common.links.live", "Trải nghiệm trực tiếp")}</span>

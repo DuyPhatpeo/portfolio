@@ -233,7 +233,7 @@ const AboutSection: React.FC<AboutSectionProps> = ({ scrollToSection }) => {
                   <button
                     onClick={() => router.push(`/${lang}/about`)}
                     aria-label={t("hero.banner.about", "More About Me")}
-                    className="group relative inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-primary text-primary-foreground font-semibold text-sm sm:text-base tracking-wide transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 hover:shadow-[0_0_24px_rgba(217,255,58,0.45)] cursor-pointer"
+                    className="group relative inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-primary text-primary-foreground font-semibold text-sm sm:text-base tracking-wide transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 hover:shadow-[0_0_24px_rgba(168,217,70,0.45)] cursor-pointer"
                   >
                     <span>{t("hero.banner.about", "More About Me")}</span>
                     <ArrowUpRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

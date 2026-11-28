@@ -14,7 +14,7 @@ export default function HeroAvatar() {
       {/* Neutral translucent planetary disc – keeps monochrome starlight visible */}
       <span
         data-hero-disc
-        className="absolute -z-2 w-[70%] aspect-square right-[2%] bottom-[6%] rounded-full bg-card/80 backdrop-blur-sm border border-border shadow-[0_0_40px_rgba(var(--primary-rgb,45,212,191),0.08)] max-[760px]:right-[-4%] will-change-transform"
+        className="absolute -z-2 w-[70%] aspect-square right-[2%] bottom-[6%] rounded-full bg-card/80 backdrop-blur-sm border border-border shadow-[0_0_40px_rgba(var(--primary-rgb,168,217,70),0.08)] max-[760px]:right-[-4%] will-change-transform"
         aria-hidden="true"
       />
 
@@ -24,7 +24,7 @@ export default function HeroAvatar() {
         className="absolute -z-1 w-[74%] aspect-square left-[4%] top-[2%] rounded-full border border-dashed border-foreground/20 will-change-transform"
         aria-hidden="true"
       >
-        <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_10px_rgba(var(--primary-rgb,45,212,191),0.8)]" />
+        <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_10px_rgba(var(--primary-rgb,168,217,70),0.8)]" />
       </span>
 
       <img

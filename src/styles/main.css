@@ -49,6 +49,10 @@
   --color-destructive-foreground: var(--destructive-foreground);
   --color-accent-secondary: var(--accent-secondary);
   --color-accent-tertiary: var(--accent-tertiary);
+  --color-frame: var(--frame);
+  --color-card-primary: var(--card-primary);
+  --color-card-secondary: var(--card-secondary);
+  --color-card-foreground-muted: var(--card-foreground-muted);
 
   --font-sans: var(--font-heading);
   --font-body: var(--font-body);

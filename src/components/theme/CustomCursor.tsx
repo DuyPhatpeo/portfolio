@@ -58,8 +58,8 @@ export default function CustomCursor() {
   }, []);
   /* ── Draw UFO ────────────────────────── */
   useEffect(() => {
-    const teal = darkMode ? [0, 245, 212] : [13, 148, 136];
-    const [tr, tg, tb] = teal;
+    const lime = darkMode ? [168, 217, 70] : [120, 180, 40];
+    const [tr, tg, tb] = lime;
 
     const drawUFO = (
       ctx: CanvasRenderingContext2D,

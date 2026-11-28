@@ -38,7 +38,7 @@ const Loading: React.FC<LoadingProps> = ({ progress, exiting = false }) => {
 
         <div className="w-48 sm:w-64 h-1.5 rounded-full bg-muted overflow-hidden">
           <div
-            className="h-full w-full bg-primary origin-left will-change-transform rounded-full shadow-[0_0_16px_rgba(217,255,58,0.6)]"
+            className="h-full w-full bg-primary origin-left will-change-transform rounded-full shadow-[0_0_16px_rgba(168,217,70,0.6)]"
             style={{ transform: `scaleX(${clamped / 100})` }}
           />
         </div>

@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: {
+    agentUpgrade: "security",
+  },
   reactStrictMode: true,
   output: process.env.NEXT_EXPORT ? "export" : undefined,
   allowedDevOrigins: [

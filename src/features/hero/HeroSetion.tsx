@@ -183,7 +183,7 @@ export default function HeroSection() {
             >
               <span
                 data-hero-pill
-                className="absolute -z-1 top-[4%] left-[-3%] w-[106%] h-[55%] rounded-[100px] bg-primary/25 -rotate-[2.5deg] shadow-[0_0_24px_rgba(var(--primary-rgb,45,212,191),0.25)] will-change-transform"
+                className="absolute -z-1 top-[4%] left-[-3%] w-[106%] h-[55%] rounded-[100px] bg-primary/25 -rotate-[2.5deg] shadow-[0_0_24px_rgba(var(--primary-rgb,168,217,70),0.25)] will-change-transform"
               />
               PORT
             </span>
@@ -200,7 +200,7 @@ export default function HeroSection() {
             data-hero-tagline
             className="mt-7 sm:mt-9 font-mono text-base sm:text-xl md:text-2xl text-foreground/85 flex items-center gap-3.5"
           >
-            <span className="w-8 h-0.5 bg-primary/80 inline-block shadow-[0_0_8px_rgba(var(--primary-rgb,45,212,191),0.6)]" aria-hidden="true" />
+            <span className="w-8 h-0.5 bg-primary/80 inline-block shadow-[0_0_8px_rgba(var(--primary-rgb,168,217,70),0.6)]" aria-hidden="true" />
             <span>
               {t("hero.tagline", "Trần Duy Phát")}
             </span>

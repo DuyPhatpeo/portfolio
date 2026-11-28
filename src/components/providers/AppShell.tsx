@@ -75,8 +75,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       {/* Page Loading Preloader */}
       {isLoading && <Loading progress={progress} exiting={isExiting} />}
 
-      {/* Persistent Cosmic Starfield Layer */}
-      {mounted && <Particles quantity={195} zIndex={1} />}
+      {/* Subtle Ambient Atmosphere Layer */}
+      {mounted && <Particles quantity={darkMode ? 45 : 15} zIndex={1} />}
 
       {/* Dark Mode Circular Transition Wipe */}
       {mounted && <DarkModeAnimation isDark={darkMode} />}

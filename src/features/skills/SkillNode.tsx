@@ -54,7 +54,7 @@ const SkillNode: React.FC<SkillNodeProps> = ({ skill, className = "" }) => {
     </>
   );
 
-  const sharedClasses = `group relative flex items-center justify-between gap-3 px-3.5 py-3 min-h-[64px] rounded-2xl bg-card/75 backdrop-blur-md border border-border/70 hover:border-primary/50 hover:bg-card hover:-translate-y-1 hover:shadow-[0_8px_24px_rgba(var(--primary-rgb,45,212,191),0.1)] transition-all duration-200 cursor-pointer ${className}`;
+  const sharedClasses = `group relative flex items-center justify-between gap-3 px-3.5 py-3 min-h-[64px] rounded-2xl bg-card/75 backdrop-blur-md border border-border/70 hover:border-primary/50 hover:bg-card hover:-translate-y-1 hover:shadow-[0_8px_24px_rgba(var(--primary-rgb,168,217,70),0.1)] transition-all duration-200 cursor-pointer ${className}`;
 
   if (skill.url) {
     return (

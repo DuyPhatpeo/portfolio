@@ -14,7 +14,7 @@ const HeroButtons: React.FC<HeroButtonsProps> = ({ scrollToSection }) => {
       {/* Primary Action Button: View My Work */}
       <button
         onClick={() => (scrollToSection ? scrollToSection("projects") : null)}
-        className="group relative inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-primary text-primary-foreground font-semibold text-sm sm:text-base tracking-wide transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 hover:shadow-[0_0_24px_rgba(217,255,58,0.45)] cursor-pointer"
+        className="group relative inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-primary text-primary-foreground font-semibold text-sm sm:text-base tracking-wide transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 hover:shadow-[0_0_24px_rgba(168,217,70,0.45)] cursor-pointer"
         aria-label={t("hero.banner.work", "View My Work")}
       >
         <span>{t("hero.banner.work", "View My Work")}</span>

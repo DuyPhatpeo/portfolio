@@ -48,6 +48,7 @@
     --selection-text: var(--primary-foreground);
 
     --background-alt: #1a1a1a;
+    --frame: #000000;
 
     /* Editorial & technical font stack with full Vietnamese support */
     --font-heading: "Space Grotesk", system-ui, -apple-system, sans-serif;
@@ -98,6 +99,7 @@
     --selection-text: #0a0a0a;
 
     --background-alt: #eaeaea;
+    --frame: #ffffff;
   }
 
   .dark {
