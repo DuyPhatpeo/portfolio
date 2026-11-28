@@ -33,7 +33,7 @@ const FeaturedSkills: React.FC = () => {
       ),
       title: name,
       ariaLabel: name,
-      hoverColor: "#d9ff3a",
+      hoverColor: "#a8d946",
     }));
   }, []);
 

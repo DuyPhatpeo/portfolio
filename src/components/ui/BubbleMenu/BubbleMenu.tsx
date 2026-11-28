@@ -42,28 +42,28 @@ const DEFAULT_ITEMS: BubbleMenuItem[] = [
     href: '#',
     ariaLabel: 'Home',
     rotation: -4,
-    hoverStyles: { bgColor: '#d9ff3a', textColor: '#11121c' }
+    hoverStyles: { bgColor: '#a8d946', textColor: '#0a0a0a' }
   },
   {
     label: 'about',
     href: '#',
     ariaLabel: 'About',
     rotation: 4,
-    hoverStyles: { bgColor: '#d9ff3a', textColor: '#11121c' }
+    hoverStyles: { bgColor: '#a8d946', textColor: '#0a0a0a' }
   },
   {
     label: 'projects',
     href: '#',
     ariaLabel: 'Projects',
     rotation: 4,
-    hoverStyles: { bgColor: '#d9ff3a', textColor: '#11121c' }
+    hoverStyles: { bgColor: '#a8d946', textColor: '#0a0a0a' }
   },
   {
     label: 'contact',
     href: '#',
     ariaLabel: 'Contact',
     rotation: -4,
-    hoverStyles: { bgColor: '#d9ff3a', textColor: '#11121c' }
+    hoverStyles: { bgColor: '#a8d946', textColor: '#0a0a0a' }
   }
 ];
 
@@ -279,8 +279,8 @@ export default function BubbleMenu({
                       '--item-rot': `${item.rotation ?? 0}deg`,
                       '--pill-bg': menuBg,
                       '--pill-color': menuContentColor,
-                      '--hover-bg': item.hoverStyles?.bgColor || '#d9ff3a',
-                      '--hover-color': item.hoverStyles?.textColor || '#11121c'
+                      '--hover-bg': item.hoverStyles?.bgColor || '#a8d946',
+                      '--hover-color': item.hoverStyles?.textColor || '#0a0a0a'
                     } as CSSProperties
                   }
                   ref={el => {

@@ -209,8 +209,8 @@
   --pill-border: rgba(255, 255, 255, 0.14);
   --item-rot: 0deg;
   --pill-min-h: 108px;
-  --hover-bg: #d9ff3a;
-  --hover-color: #11121c;
+  --hover-bg: #a8d946;
+  --hover-color: #0a0a0a;
   width: 100%;
   min-height: var(--pill-min-h);
   height: var(--pill-min-h);
@@ -246,10 +246,10 @@
 
   .bubble-menu-items .pill-link:hover {
     transform: rotate(var(--item-rot)) scale(1.05);
-    background: var(--hover-bg, #d9ff3a);
-    color: var(--hover-color, #11121c);
-    border-color: var(--hover-bg, #d9ff3a);
-    box-shadow: 0 14px 35px -5px rgba(217, 255, 58, 0.4), 0 0 20px rgba(217, 255, 58, 0.25);
+    background: var(--hover-bg, #a8d946);
+    color: var(--hover-color, #0a0a0a);
+    border-color: var(--hover-bg, #a8d946);
+    box-shadow: 0 14px 35px -5px rgba(168, 217, 70, 0.4), 0 0 20px rgba(168, 217, 70, 0.25);
     z-index: 10;
   }
 

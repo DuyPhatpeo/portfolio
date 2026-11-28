@@ -1,49 +1,53 @@
 /* src/styles/tokens/variables.css */
-/* Color Drop Design Tokens: Neon Volt (#d9ff3a) + Deep Slate (#11121c) */
+/* RBP SaaS Color Palette: Lime Accent (#a8d946) + Neutral Charcoal (#141414) / Pure Light (#f5f5f5) */
 @layer theme {
   :root {
     --radius: 0.875rem;
 
-    /* Deep Navy Slate backdrop from Color Drop #02 */
-    --background: #11121c;
-    --foreground: #f5f6fa;
+    /* Deep neutral dark backdrop from RBP SaaS template (#141414) */
+    --background: #141414;
+    --foreground: #fafafa;
 
-    /* Grounded dark slate card surface */
-    --card: rgba(24, 25, 38, 0.92);
-    --card-foreground: #f5f6fa;
+    /* Clean neutral card surface (#171717) */
+    --card: rgba(23, 23, 23, 0.92);
+    --card-foreground: #fafafa;
 
-    --popover: #181926;
-    --popover-foreground: #f5f6fa;
+    --popover: #171717;
+    --popover-foreground: #fafafa;
 
-    /* Electric Neon Volt Lime (#d9ff3a) */
-    --primary: #d9ff3a;
-    --primary-rgb: 217, 255, 58;
-    --primary-foreground: #11121c;
+    /* RBP SaaS Signature Lime Accent (#a8d946) */
+    --primary: #a8d946;
+    --primary-rgb: 168, 217, 70;
+    --primary-foreground: #141414;
 
-    --secondary: #d9ff3a;
-    --secondary-rgb: 217, 255, 58;
-    --secondary-foreground: #11121c;
+    --secondary: #a8d946;
+    --secondary-rgb: 168, 217, 70;
+    --secondary-foreground: #141414;
 
-    --muted: #1c1d2e;
-    --muted-foreground: #9a9eb5;
+    --muted: #1f1f1f;
+    --muted-foreground: #a3a3a3;
 
-    --accent: #d9ff3a;
-    --accent-foreground: #11121c;
+    --accent: #a8d946;
+    --accent-foreground: #141414;
+
+    --card-primary: #a8d946;
+    --card-secondary: #2a3a1a;
+    --card-foreground-muted: #d4d4d4;
 
     --destructive: #ef4444;
     --destructive-foreground: #fafafa;
 
-    --border: rgba(255, 255, 255, 0.11);
-    --input: #181926;
-    --ring: #d9ff3a;
+    --border: rgba(255, 255, 255, 0.12);
+    --input: #171717;
+    --ring: #a8d946;
 
-    --accent-secondary: #d9ff3a;
-    --accent-tertiary: #d9ff3a;
+    --accent-secondary: #a8d946;
+    --accent-tertiary: #2a3a1a;
 
     --selection-bg: var(--primary);
     --selection-text: var(--primary-foreground);
 
-    --background-alt: #161724;
+    --background-alt: #1a1a1a;
 
     /* Editorial & technical font stack with full Vietnamese support */
     --font-heading: "Space Grotesk", system-ui, -apple-system, sans-serif;
@@ -51,71 +55,75 @@
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   }
 
-  /* Neo-Brutalist Light Mode (from 30 days designs reference):
-     Clean industrial light grey backdrop (#f0f2f5) with solid Neon Volt (#d9ff3a)
-     pop accents, crisp white cards, and bold deep black (#11121c) typography. */
+  /* RBP SaaS Light Mode:
+     Clean neutral light grey backdrop (#f5f5f5) with solid Lime Accent (#a8d946)
+     pop accents, crisp white cards, and deep black (#0a0a0a) typography. */
   :root:not(.dark) {
-    --background: #f0f2f5;
-    --foreground: #11121c;
+    --background: #f5f5f5;
+    --foreground: #0a0a0a;
     --card: rgba(255, 255, 255, 0.96);
-    --card-foreground: #11121c;
+    --card-foreground: #0a0a0a;
     --popover: #ffffff;
-    --popover-foreground: #11121c;
+    --popover-foreground: #0a0a0a;
 
-    --primary: #d9ff3a;
-    --primary-rgb: 217, 255, 58;
-    --primary-foreground: #11121c;
+    --primary: #a8d946;
+    --primary-rgb: 168, 217, 70;
+    --primary-foreground: #0a0a0a;
 
-    --secondary: #11121c;
-    --secondary-rgb: 17, 18, 28;
-    --secondary-foreground: #f5f6fa;
+    --secondary: #0a0a0a;
+    --secondary-rgb: 10, 10, 10;
+    --secondary-foreground: #fafafa;
 
-    --muted: #e2e5eb;
-    --muted-foreground: #555a6d;
+    --muted: #eaeaea;
+    --muted-foreground: #737373;
 
-    --accent: #d9ff3a;
-    --accent-foreground: #11121c;
+    --accent: #a8d946;
+    --accent-foreground: #0a0a0a;
+
+    --card-primary: #a8d946;
+    --card-secondary: #e8f5c8;
+    --card-foreground-muted: #525252;
 
     --destructive: #ef4444;
     --destructive-foreground: #fafafa;
 
-    --border: rgba(17, 18, 28, 0.14);
+    --border: rgba(10, 10, 10, 0.12);
     --input: #ffffff;
-    --ring: #d9ff3a;
+    --ring: #a8d946;
 
-    --accent-secondary: #d9ff3a;
-    --accent-tertiary: #d9ff3a;
+    --accent-secondary: #a8d946;
+    --accent-tertiary: #e8f5c8;
 
-    --selection-bg: #d9ff3a;
-    --selection-text: #11121c;
+    --selection-bg: #a8d946;
+    --selection-text: #0a0a0a;
 
-    --background-alt: #e6e8ee;
+    --background-alt: #eaeaea;
   }
 
   .dark {
-    --background: #11121c;
-    --card: rgba(24, 25, 38, 0.92);
-    --border: rgba(255, 255, 255, 0.11);
+    --background: #141414;
+    --card: rgba(23, 23, 23, 0.92);
+    --border: rgba(255, 255, 255, 0.12);
   }
 }
 
 /* Sticker badge styling in Light Mode:
-   Turns subtle outline badges into punchy neon volt stickers with black text */
+   Turns subtle outline badges into punchy lime stickers with dark text */
 :root:not(.dark) .bg-primary\/10 {
-  background-color: #d9ff3a !important;
-  color: #11121c !important;
-  border-color: rgba(17, 18, 28, 0.25) !important;
+  background-color: #a8d946 !important;
+  color: #0a0a0a !important;
+  border-color: rgba(10, 10, 10, 0.22) !important;
   font-weight: 700 !important;
-  box-shadow: 0 2px 8px rgba(217, 255, 58, 0.35);
+  box-shadow: 0 2px 8px rgba(168, 217, 70, 0.35);
 }
 
 :root:not(.dark) .border-primary\/20,
 :root:not(.dark) .border-primary\/25 {
-  border-color: rgba(17, 18, 28, 0.18) !important;
+  border-color: rgba(10, 10, 10, 0.16) !important;
 }
 
 /* Ensure bare text elements with text-primary have high readability in light mode */
 :root:not(.dark) p.text-primary,
 :root:not(.dark) div.text-primary:not([class*="bg-primary"]) {
-  color: #11121c;
+  color: #0a0a0a;
 }

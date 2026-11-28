@@ -51,7 +51,7 @@ const Footer = () => {
             className="inline-block will-change-transform text-[16vw] sm:text-[15vw] md:text-[14vw] lg:text-[14.5vw] xl:text-[185px] leading-[0.92] font-sans font-extrabold uppercase tracking-tight whitespace-nowrap cursor-pointer hover:opacity-90 transition-opacity duration-300"
           >
             <GradientText
-              colors={["#d9ff3a", "#00f2fe", "#4ade80", "#d9ff3a"]}
+              colors={["#a8d946", "#e8f5c8", "#4ade80", "#a8d946"]}
               animationSpeed={6}
               variant="flow"
               glow={0.3}

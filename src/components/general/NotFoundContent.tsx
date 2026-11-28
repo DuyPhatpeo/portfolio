@@ -45,7 +45,7 @@ export default function NotFoundContent() {
             fontSize="clamp(6.5rem, 20vw, 13rem)"
             fontWeight={900}
             fontFamily="Space Grotesk, system-ui, sans-serif"
-            color="var(--primary, #d9ff3a)"
+            color="var(--primary, #a8d946)"
             enableHover={true}
             baseIntensity={0.22}
             hoverIntensity={0.65}

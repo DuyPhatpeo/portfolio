@@ -122,8 +122,8 @@ const AboutSection: React.FC<AboutSectionProps> = ({ scrollToSection }) => {
                   frontImage={profileData.avatar || profileData.heroImage}
                   backImage={profileData.avatar || profileData.heroImage}
                   logoImage="/assets/icons/icon-512.png"
-                  cardColor="#d9ff3a"
-                  strapColor="#d9ff3a"
+                  cardColor="#a8d946"
+                  strapColor="#a8d946"
                   interactive={false}
                   intro={false}
                   finish="matte"
@@ -152,7 +152,7 @@ const AboutSection: React.FC<AboutSectionProps> = ({ scrollToSection }) => {
                   title=""
                   handle="DuyPhatpeo"
                   status={t("about.status", "Available for work")}
-                  statusColor="#d9ff3a"
+                  statusColor="#a8d946"
                   contactText=""
                   showUserInfo={true}
                   theme={darkMode ? "dark" : "light"}
@@ -197,7 +197,7 @@ const AboutSection: React.FC<AboutSectionProps> = ({ scrollToSection }) => {
 
               {/* Dynamic Role */}
               <div className="mb-6">
-                <div className="inline-flex items-center min-h-[36px] font-mono font-semibold text-lg sm:text-xl md:text-2xl px-3 py-1 rounded-lg text-[#11121c] bg-primary dark:bg-transparent dark:text-primary dark:px-0 dark:py-0 transition-all duration-300">
+                <div className="inline-flex items-center min-h-[36px] font-mono font-semibold text-lg sm:text-xl md:text-2xl px-3 py-1 rounded-lg text-[#0a0a0a] bg-primary dark:bg-transparent dark:text-primary dark:px-0 dark:py-0 transition-all duration-300">
                   <span>{displayedRole}</span>
                   <span
                     className="inline-block w-0.5 h-5 sm:h-6 bg-current ml-2"
