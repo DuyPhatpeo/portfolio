@@ -70,7 +70,7 @@ const THEMES: Record<Palette, Record<string, string>> = {
     '--pc-tile-highlight': 'rgba(255, 255, 255, 1)',
     '--pc-tile-shadow': '0 6px 18px -4px rgba(10, 10, 10, 0.12)',
     '--pc-ink': '#0a0a0a',
-    '--pc-muted': '#737373',
+    '--pc-muted': '#525252',
     '--pc-hover': 'brightness(0.97)',
     '--pc-press': 'brightness(0.92)',
     '--pc-shade': 'rgba(10, 10, 10, 0.08)',

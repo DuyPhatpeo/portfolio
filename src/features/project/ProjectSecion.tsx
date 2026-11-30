@@ -297,10 +297,7 @@ export default function ProjectSection({
             data-projects-header
             className="mb-14 md:mb-20 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end will-change-transform"
           >
-            <div className="lg:col-span-7 flex flex-col gap-2.5">
-              <span className="font-mono text-xs sm:text-sm font-bold text-primary tracking-widest uppercase">
-                // FEATURED WORKS
-              </span>
+            <div className="lg:col-span-7 flex flex-col justify-end">
               <h2 className="text-4xl sm:text-5xl md:text-6xl font-sans font-extrabold text-foreground tracking-tight leading-[1.05]">
                 {t("projects.title")}
               </h2>

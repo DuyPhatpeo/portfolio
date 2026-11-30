@@ -59,14 +59,6 @@
   --font-mono: var(--font-mono);
 }
 
-/* ===== Subtle Architectural Grid Utilities ===== */
-@utility subtle-grid {
-  background-image:
-    linear-gradient(to right, var(--border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
 @layer base {
   html {
     font-size: 16px;
@@ -85,7 +77,12 @@
   }
 
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 
   body {
@@ -94,6 +91,19 @@
     font-family: var(--font-body);
     overflow-x: hidden;
     text-rendering: optimizeLegibility;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "tnum";
+    font-variant-numeric: tabular-nums;
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"] {
+    caret-color: var(--primary);
+  }
+
+  a,
+  button {
+    text-underline-offset: 4px;
   }
 
   h1,

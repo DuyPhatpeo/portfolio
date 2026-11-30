@@ -31,7 +31,12 @@ const Header: React.FC<HeaderProps> = ({ scrollToSection }) => {
   const [showHeader, setShowHeader] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isInitialEntered, setIsInitialEntered] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Entrance slide-down animation on initial page load
   useEffect(() => {
@@ -281,9 +286,7 @@ const Header: React.FC<HeaderProps> = ({ scrollToSection }) => {
             : "-translate-y-full opacity-0"
         } ${
           isScrolled && !isOpen
-            ? darkMode
-              ? "bg-[#141414]/80 backdrop-blur-md border-b border-primary/10 shadow-sm"
-              : "bg-white/80 backdrop-blur-md border-b border-[#0a0a0a]/10 shadow-sm"
+            ? "bg-white/80 dark:bg-[#141414]/80 backdrop-blur-md border-b border-[#0a0a0a]/10 dark:border-primary/10 shadow-sm"
             : "bg-transparent"
         }`}
       >
@@ -306,14 +309,19 @@ const Header: React.FC<HeaderProps> = ({ scrollToSection }) => {
             {/* Theme Toggle Button */}
             <button
               onClick={handleToggleDarkMode}
-              aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+              aria-label={mounted ? (darkMode ? "Switch to light mode" : "Switch to dark mode") : "Toggle theme"}
+              suppressHydrationWarning
               className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-card/85 backdrop-blur-xl border border-primary/25 shadow-[0_4px_20px_rgba(0,0,0,0.35)] flex items-center justify-center text-foreground hover:text-primary transition-all duration-300 hover:border-primary/70 hover:shadow-[0_0_16px_rgba(168,217,70,0.3)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
-              <span className="flex items-center justify-center transition-transform duration-200">
-                {darkMode ? (
-                  <RiSunLine className="w-4 h-4 sm:w-5 sm:h-5" />
+              <span className="flex items-center justify-center transition-transform duration-200" suppressHydrationWarning>
+                {mounted ? (
+                  darkMode ? (
+                    <RiSunLine className="w-4 h-4 sm:w-5 sm:h-5" />
+                  ) : (
+                    <RiMoonLine className="w-4 h-4 sm:w-5 sm:h-5" />
+                  )
                 ) : (
-                  <RiMoonLine className="w-4 h-4 sm:w-5 sm:h-5" />
+                  <RiSunLine className="w-4 h-4 sm:w-5 sm:h-5" />
                 )}
               </span>
             </button>
@@ -366,30 +374,20 @@ const Header: React.FC<HeaderProps> = ({ scrollToSection }) => {
         aria-hidden="true"
       >
         <div
-          className={`absolute top-0 right-0 h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            darkMode ? "bg-[#2a3a1a]" : "bg-[#a8d946]"
-          } ${isOpen ? "translate-x-0 delay-0" : "translate-x-full delay-[100ms]"}`}
+          className={`absolute top-0 right-0 h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] bg-[#a8d946] dark:bg-[#2a3a1a] ${isOpen ? "translate-x-0 delay-0" : "translate-x-full delay-[100ms]"}`}
         />
         <div
-          className={`absolute top-0 right-0 h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            darkMode ? "bg-[#171717]" : "bg-[#0a0a0a]"
-          } ${isOpen ? "translate-x-0 delay-[60ms]" : "translate-x-full delay-[50ms]"}`}
+          className={`absolute top-0 right-0 h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] bg-[#0a0a0a] dark:bg-[#171717] ${isOpen ? "translate-x-0 delay-[60ms]" : "translate-x-full delay-[50ms]"}`}
         />
         <div
-          className={`absolute top-0 right-0 h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            darkMode ? "bg-[#141414]" : "bg-[#f5f5f5]"
-          } ${isOpen ? "translate-x-0 delay-[120ms]" : "translate-x-full delay-0"}`}
+          className={`absolute top-0 right-0 h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] bg-[#f5f5f5] dark:bg-[#141414] ${isOpen ? "translate-x-0 delay-[120ms]" : "translate-x-full delay-0"}`}
         />
       </div>
 
       {/* Main Staggered + Bubble Menu Overlay Panel */}
       <div
         id="bubble-staggered-panel"
-        className={`fixed inset-0 z-[260] backdrop-blur-2xl flex flex-col justify-between overflow-y-auto select-none border-l transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          darkMode
-            ? "bg-[#141414]/96 text-neutral-100 border-primary/20"
-            : "bg-[#f5f5f5]/98 text-[#0a0a0a] border-[#0a0a0a]/15"
-        } ${
+        className={`fixed inset-0 z-[260] backdrop-blur-2xl flex flex-col justify-between overflow-y-auto select-none border-l transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] bg-[#f5f5f5]/98 text-[#0a0a0a] border-[#0a0a0a]/15 dark:bg-[#141414]/96 dark:text-neutral-100 dark:border-primary/20 ${
           isOpen
             ? "translate-x-0 pointer-events-auto delay-[180ms]"
             : "translate-x-full pointer-events-none delay-0"
@@ -404,11 +402,7 @@ const Header: React.FC<HeaderProps> = ({ scrollToSection }) => {
             className="group inline-flex items-center py-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg select-none"
           >
             <span
-              className={`text-xl sm:text-2xl font-bold tracking-tight transition-colors ${
-                darkMode
-                  ? "text-neutral-100 group-hover:text-primary"
-                  : "text-[#0a0a0a] group-hover:text-primary"
-              }`}
+              className="text-xl sm:text-2xl font-bold tracking-tight transition-colors text-[#0a0a0a] dark:text-neutral-100 group-hover:text-primary"
             >
               Dino Péo
             </span>
@@ -417,11 +411,7 @@ const Header: React.FC<HeaderProps> = ({ scrollToSection }) => {
           <button
             onClick={closeMenu}
             aria-label="Close navigation"
-            className={`inline-flex items-center gap-2.5 h-10 sm:h-11 px-4 sm:px-5 rounded-full backdrop-blur-md font-mono text-xs uppercase font-semibold tracking-wider transition-all duration-200 cursor-pointer ${
-              darkMode
-                ? "bg-white/5 border border-primary/30 text-primary hover:bg-primary/20 hover:border-primary"
-                : "bg-[#0a0a0a] text-[#a8d946] border border-[#0a0a0a] hover:bg-[#1f1f1f]"
-            }`}
+            className="inline-flex items-center gap-2.5 h-10 sm:h-11 px-4 sm:px-5 rounded-full backdrop-blur-md font-mono text-xs uppercase font-semibold tracking-wider transition-all duration-200 cursor-pointer bg-[#0a0a0a] text-[#a8d946] border border-[#0a0a0a] hover:bg-[#1f1f1f] dark:bg-white/5 dark:border-primary/30 dark:text-primary dark:hover:bg-primary/20 dark:hover:border-primary"
           >
             <span>{lang === "vi" ? "ĐÓNG" : "CLOSE"}</span>
             <span className="relative w-3.5 h-3.5 inline-flex items-center justify-center">
@@ -463,12 +453,8 @@ const Header: React.FC<HeaderProps> = ({ scrollToSection }) => {
                       }
                       className={`bubble-pill-item group w-full rounded-full border flex items-center justify-center backdrop-blur-xl cursor-pointer will-change-transform ${
                         isActive
-                          ? darkMode
-                            ? "bg-primary/20 border-primary text-primary shadow-[0_0_24px_rgba(168,217,70,0.3)] ring-1 ring-primary/40"
-                            : "bg-[#0a0a0a] border-2 border-[#0a0a0a] text-[#a8d946] shadow-[0_8px_24px_rgba(10,10,10,0.25)]"
-                          : darkMode
-                            ? "bg-[#171717]/90 border-primary/20 text-neutral-100 hover:border-primary/50 shadow-[0_6px_20px_rgba(0,0,0,0.4)]"
-                            : "bg-white border-2 border-[#0a0a0a]/15 text-[#0a0a0a] hover:border-[#0a0a0a] shadow-[0_4px_16px_rgba(0,0,0,0.08)]"
+                          ? "bg-[#0a0a0a] border-2 border-[#0a0a0a] text-[#a8d946] shadow-[0_8px_24px_rgba(10,10,10,0.25)] dark:bg-primary/20 dark:border-primary dark:text-primary dark:shadow-[0_0_24px_rgba(168,217,70,0.3)] dark:ring-1 dark:ring-primary/40"
+                          : "bg-white border-2 border-[#0a0a0a]/15 text-[#0a0a0a] hover:border-[#0a0a0a] shadow-[0_4px_16px_rgba(0,0,0,0.08)] dark:bg-[#171717]/90 dark:border-primary/20 dark:text-neutral-100 dark:hover:border-primary/50 dark:shadow-[0_6px_20px_rgba(0,0,0,0.4)]"
                       }`}
                     >
                       <span className="inline-flex items-center gap-2.5 sm:gap-3.5 will-change-transform transition-transform duration-300 ease-out group-hover:scale-105">
@@ -476,10 +462,8 @@ const Header: React.FC<HeaderProps> = ({ scrollToSection }) => {
                         <span
                           className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ease-out ${
                             isActive
-                              ? darkMode
-                                ? "bg-primary opacity-100 scale-100 shadow-[0_0_10px_rgba(168,217,70,1)]"
-                                : "bg-[#a8d946] opacity-100 scale-100"
-                              : "opacity-0 scale-50 group-hover:opacity-100 group-hover:scale-100 group-hover:bg-[#0a0a0a]"
+                              ? "bg-[#a8d946] dark:bg-primary opacity-100 scale-100 dark:shadow-[0_0_10px_rgba(168,217,70,1)]"
+                              : "opacity-0 scale-50 group-hover:opacity-100 group-hover:scale-100 group-hover:bg-[#0a0a0a] dark:group-hover:bg-primary"
                           }`}
                         />
                         <span className="text-xl sm:text-2xl md:text-3xl font-sans font-bold tracking-tight">
@@ -496,17 +480,13 @@ const Header: React.FC<HeaderProps> = ({ scrollToSection }) => {
 
         {/* Bottom: Staggered Socials & Contact Bar (Staggered Menu Concept) */}
         <div
-          className={`w-full px-4 sm:px-6 md:px-8 lg:px-12 pb-6 sm:pb-8 pt-4 shrink-0 border-t ${
-            darkMode ? "border-white/10" : "border-[#0a0a0a]/10"
-          }`}
+          className="w-full px-4 sm:px-6 md:px-8 lg:px-12 pb-6 sm:pb-8 pt-4 shrink-0 border-t border-[#0a0a0a]/10 dark:border-white/10"
         >
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             {/* Socials List with Hover Isolation */}
             <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
               <span
-                className={`text-xs font-mono uppercase tracking-wider font-semibold mr-1 ${
-                  darkMode ? "text-primary" : "text-[#0a0a0a]"
-                }`}
+                className="text-xs font-mono uppercase tracking-wider font-semibold mr-1 text-[#0a0a0a] dark:text-primary"
               >
                 Socials:
               </span>
@@ -517,11 +497,7 @@ const Header: React.FC<HeaderProps> = ({ scrollToSection }) => {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono transition-colors ${
-                        darkMode
-                          ? "bg-white/5 border border-white/10 hover:border-primary/50 text-neutral-300 hover:text-primary"
-                          : "bg-white border border-[#0a0a0a]/15 text-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-[#a8d946] shadow-sm"
-                      }`}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono transition-colors bg-white border border-[#0a0a0a]/15 text-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-[#a8d946] shadow-sm dark:bg-white/5 dark:border-white/10 dark:hover:border-primary/50 dark:text-neutral-300 dark:hover:text-primary"
                     >
                       {social.icon}
                       <span>{social.name}</span>
@@ -533,17 +509,11 @@ const Header: React.FC<HeaderProps> = ({ scrollToSection }) => {
 
             {/* Email Contact link */}
             <div
-              className={`flex items-center gap-4 text-xs font-mono ${
-                darkMode ? "text-neutral-400" : "text-[#0a0a0a]/70"
-              }`}
+              className="flex items-center gap-4 text-xs font-mono text-[#0a0a0a]/70 dark:text-neutral-400"
             >
               <a
                 href="mailto:phattranduy00@gmail.com"
-                className={`inline-flex items-center gap-1.5 transition-colors ${
-                  darkMode
-                    ? "text-neutral-300 hover:text-primary"
-                    : "text-[#0a0a0a] hover:text-[#0a0a0a] font-semibold"
-                }`}
+                className="inline-flex items-center gap-1.5 transition-colors text-[#0a0a0a] hover:text-[#0a0a0a] font-semibold dark:text-neutral-300 dark:hover:text-primary"
               >
                 <FiMail className="w-3.5 h-3.5 text-primary" />
                 <span>phattranduy00@gmail.com</span>

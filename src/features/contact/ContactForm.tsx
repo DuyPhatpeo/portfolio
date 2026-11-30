@@ -88,13 +88,13 @@ export default function ContactForm() {
   );
 
   const fieldClass = (hasError?: boolean) => `
-    w-full bg-background/55 border rounded-xl outline-none px-4.5 py-4 text-base sm:text-lg
+    w-full bg-background/55 border rounded-xl px-4.5 py-4 text-base sm:text-lg
     text-foreground placeholder:text-muted-foreground
-    transition-colors
+    transition-all duration-200 outline-none
     ${
       hasError
-        ? "border-destructive focus:border-destructive"
-        : "border-border focus:border-primary"
+        ? "border-destructive focus:border-destructive focus:ring-2 focus:ring-destructive/30"
+        : "border-border focus:border-primary focus:ring-2 focus:ring-primary/40 focus:ring-offset-2 focus:ring-offset-background"
     }
   `;
 

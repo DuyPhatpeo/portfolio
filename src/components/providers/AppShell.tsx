@@ -9,18 +9,16 @@ import ClickSpark from "@/components/general/ClickSpark";
 import Loading from "@/components/general/Loading";
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
-  const { darkMode } = useThemeStore();
+  const { darkMode, initTheme } = useThemeStore();
   const [mounted, setMounted] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isExiting, setIsExiting] = useState(false);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
+    initTheme();
     setMounted(true);
-    const html = document.documentElement;
-    if (darkMode) html.classList.add("dark");
-    else html.classList.remove("dark");
-  }, [darkMode]);
+  }, [initTheme]);
 
   // Initial page entry / F5 preloader sweep (~360ms with guaranteed safety fallback)
   useEffect(() => {

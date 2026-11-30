@@ -1,19 +1,26 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import { profileData } from "@constants/profileData";
 import { useTranslation } from "react-i18next";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "@components/providers/LanguageProvider";
+import { useThemeStore } from "@stores/themeStore";
 import { motion } from "framer-motion";
 import GradientText from "@components/ui/GradientText";
 
 const Footer = () => {
   const { t } = useTranslation();
   const { lang } = useLanguage();
+  const { darkMode } = useThemeStore();
+  const [mounted, setMounted] = useState(false);
   const router = useRouter();
   const year = new Date().getFullYear();
   const footerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const githubHref =
     profileData.socialLinks.find((l) => l.name.toLowerCase() === "github")
@@ -37,6 +44,7 @@ const Footer = () => {
         {/* Editorial Oversized Brand Wordmark */}
         <div className="pt-4 pb-8 sm:pt-10 sm:pb-14 text-center overflow-hidden flex justify-center items-end">
           <motion.button
+            suppressHydrationWarning
             onClick={() => {
               if (typeof window !== "undefined" && window.location.pathname === `/${lang}`) {
                 window.scrollTo({ top: 0, behavior: "smooth" });
@@ -51,10 +59,14 @@ const Footer = () => {
             className="inline-block will-change-transform text-[16vw] sm:text-[15vw] md:text-[14vw] lg:text-[14.5vw] xl:text-[185px] leading-[0.92] font-sans font-extrabold uppercase tracking-tight whitespace-nowrap cursor-pointer hover:opacity-90 transition-opacity duration-300"
           >
             <GradientText
-              colors={["#a8d946", "#e8f5c8", "#4ade80", "#a8d946"]}
+              colors={
+                mounted && !darkMode
+                  ? ["#141414", "#3f6212", "#65a30d", "#141414"]
+                  : ["#a8d946", "#e8f5c8", "#4ade80", "#a8d946"]
+              }
               animationSpeed={6}
               variant="flow"
-              glow={0.3}
+              glow={mounted && !darkMode ? 0.15 : 0.3}
               followPointer={true}
             >
               {profileData.logo}
