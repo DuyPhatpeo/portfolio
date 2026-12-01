@@ -200,18 +200,20 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 )}
             </div>
 
-            {/* 5. Action Buttons (Responsive flex-col on mobile) */}
+            {/* 5. Action Buttons (Always side-by-side on the same row) */}
             {(project.demo || project.github) && (
-              <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-border/60">
+              <div className="flex flex-row items-center gap-2.5 sm:gap-3 pt-4 border-t border-border/60">
                 {project.demo && (
                   <a
                     href={project.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-7 rounded-full bg-primary text-primary-foreground font-semibold text-sm sm:text-base hover:opacity-95 shadow-[0_0_20px_rgba(168,217,70,0.35)] transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0"
+                    className="flex-1 sm:flex-initial min-w-0 inline-flex items-center justify-center gap-2 h-11 px-3.5 sm:px-7 rounded-full bg-primary text-primary-foreground font-semibold text-sm sm:text-base whitespace-nowrap hover:opacity-95 shadow-[0_0_20px_rgba(168,217,70,0.35)] transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                   >
-                    <FiMonitor className="text-base" />
-                    <span>{t("common.links.live", "Trải nghiệm trực tiếp")}</span>
+                    <FiMonitor className="text-base shrink-0" aria-hidden="true" />
+                    <span className="truncate">
+                      {t("common.links.live", "Trải nghiệm trực tiếp")}
+                    </span>
                   </a>
                 )}
                 {project.github && (
@@ -219,10 +221,12 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-7 rounded-full bg-card hover:bg-muted border border-border hover:border-primary/60 text-foreground hover:text-primary font-semibold text-sm sm:text-base transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0"
+                    className="flex-1 sm:flex-initial min-w-0 inline-flex items-center justify-center gap-2 h-11 px-3.5 sm:px-7 rounded-full bg-card hover:bg-muted border border-border hover:border-primary/60 text-foreground hover:text-primary font-semibold text-sm sm:text-base whitespace-nowrap transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                   >
-                    <FiGithub className="text-base" />
-                    <span>{t("common.links.source", "Xem mã nguồn")}</span>
+                    <FiGithub className="text-base shrink-0" aria-hidden="true" />
+                    <span className="truncate">
+                      {t("common.links.source", "Xem mã nguồn")}
+                    </span>
                   </a>
                 )}
               </div>
