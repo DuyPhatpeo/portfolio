@@ -2,21 +2,16 @@
 
 import { useRef, useState, useEffect } from "react";
 import { profileData } from "@constants/profileData";
-import { useTranslation } from "react-i18next";
-import { useRouter } from "next/navigation";
-import { useLanguage } from "@components/providers/LanguageProvider";
 import { useThemeStore } from "@stores/themeStore";
-import { motion } from "framer-motion";
+import { gsap, useGSAP } from "@lib/gsap";
 import GradientText from "@components/ui/GradientText";
 
 const Footer = () => {
-  const { t } = useTranslation();
-  const { lang } = useLanguage();
   const { darkMode } = useThemeStore();
   const [mounted, setMounted] = useState(false);
-  const router = useRouter();
   const year = new Date().getFullYear();
   const footerRef = useRef<HTMLElement>(null);
+  const wordmarkRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -26,37 +21,60 @@ const Footer = () => {
     profileData.socialLinks.find((l) => l.name.toLowerCase() === "github")
       ?.href || "https://github.com/DuyPhatpeo";
 
-  const handleNavigate = (e: React.MouseEvent, id: string) => {
-    e.preventDefault();
-    if (id === "home") router.push(`/${lang}`);
-    else if (id === "about") router.push(`/${lang}/about`);
-    else if (id === "projects") router.push(`/${lang}/projects`);
-    else if (id === "contact") router.push(`/${lang}/contact`);
-    else router.push(`/${lang}#${id}`);
-  };
+  // GSAP scroll scrub: wordmark scales up & fades in when scrolling into view, shrinks & fades out when scrolling away
+  useGSAP(
+    () => {
+      if (!mounted || !wordmarkRef.current || !footerRef.current) return;
+
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          wordmarkRef.current,
+          {
+            scale: 0.72,
+            opacity: 0.2,
+            y: 50,
+          },
+          {
+            scale: 1,
+            opacity: 1,
+            y: 0,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: footerRef.current,
+              start: "top 95%",
+              end: "bottom 95%",
+              scrub: 1.2,
+            },
+          }
+        );
+      });
+
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        gsap.set(wordmarkRef.current, { scale: 1, opacity: 1, y: 0 });
+      });
+    },
+    { scope: footerRef, dependencies: [mounted] }
+  );
 
   return (
     <footer
       ref={footerRef}
       className="relative z-20 overflow-hidden border-t border-border bg-card/90 backdrop-blur-sm"
     >
-      <div className="max-w-7xl mx-auto w-full px-5 sm:px-8 md:px-12 pt-14 md:pt-20 pb-8 md:pb-12">
-        {/* Editorial Oversized Brand Wordmark */}
-        <div className="pt-4 pb-8 sm:pt-10 sm:pb-14 text-center overflow-hidden flex justify-center items-end">
-          <motion.button
+      {/* Row 1: Grand oversized wordmark signature (full-width padded, scroll-driven scale & opacity) */}
+      <div className="w-full px-4 sm:px-6 md:px-8 lg:px-12 pt-10 sm:pt-14 md:pt-18 pb-6 sm:pb-8 overflow-hidden flex justify-center items-center">
+        <div
+          ref={wordmarkRef}
+          className="w-full flex justify-center items-center will-change-transform origin-center select-none"
+        >
+          <button
             suppressHydrationWarning
-            onClick={() => {
-              if (typeof window !== "undefined" && window.location.pathname === `/${lang}`) {
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              } else {
-                router.push(`/${lang}`);
-              }
-            }}
-            initial={{ y: 36, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true, margin: "-10%" }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-block will-change-transform text-[16vw] sm:text-[15vw] md:text-[14vw] lg:text-[14.5vw] xl:text-[185px] leading-[0.92] font-sans font-extrabold uppercase tracking-tight whitespace-nowrap cursor-pointer hover:opacity-90 transition-opacity duration-300"
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="inline-block text-[16vw] sm:text-[15vw] md:text-[14.5vw] lg:text-[15vw] xl:text-[195px] 2xl:text-[225px] leading-[0.84] font-sans font-extrabold uppercase tracking-tight whitespace-nowrap cursor-pointer hover:opacity-90 transition-opacity duration-300"
+            aria-label="Back to top"
           >
             <GradientText
               colors={
@@ -71,58 +89,42 @@ const Footer = () => {
             >
               {profileData.logo}
             </GradientText>
-          </motion.button>
+          </button>
         </div>
+      </div>
 
-        {/* Bottom Metadata Row */}
-        <div className="flex flex-col items-center text-center md:grid md:grid-cols-3 md:items-center md:text-left gap-6 pt-8 pb-4 border-t border-border">
-          <div className="flex flex-col items-center md:items-start">
-            <button
-              onClick={(e) => handleNavigate(e, "contact")}
-              className="text-base sm:text-lg font-medium text-foreground underline underline-offset-4 decoration-border hover:decoration-primary hover:text-primary transition-colors cursor-pointer"
+      {/* Row 2: Split copyright & socials bar */}
+      <div className="w-full border-t border-border/40">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-12 py-5 sm:py-6 flex flex-col-reverse sm:flex-row items-center justify-between gap-4 sm:gap-6">
+          {/* Left: Copyright */}
+          <p className="text-xs sm:text-sm text-muted-foreground font-mono text-center sm:text-left">
+            © {year}{" "}
+            <a
+              href={githubHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-foreground font-medium hover:text-primary transition-colors underline underline-offset-4 decoration-border/60 hover:decoration-primary"
             >
-              {t("footer.contact_label")}
-            </button>
-            <p className="text-sm sm:text-base text-muted-foreground mt-2 whitespace-nowrap">
-              © {year}{" "}
+              Dino Péo (Trần Duy Phát)
+            </a>
+          </p>
+
+          {/* Right: Social icons row */}
+          <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap justify-center sm:justify-end">
+            {profileData.socialLinks.map((link) => (
               <a
-                href={githubHref}
+                key={link.name}
+                href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-foreground font-medium underline underline-offset-4 decoration-border hover:decoration-primary hover:text-primary transition-colors"
+                aria-label={link.name}
+                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-border/80 bg-card hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/60 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow-2xs"
               >
-                Dino Péo (Trần Duy Phát)
+                <span className="text-base sm:text-lg" aria-hidden="true">
+                  {link.icon}
+                </span>
               </a>
-            </p>
-          </div>
-
-          <div className="flex flex-col items-center">
-            <a
-              href="mailto:phattranduy00@gmail.com"
-              className="text-base sm:text-lg font-mono text-foreground underline underline-offset-4 decoration-border hover:decoration-primary hover:text-primary transition-colors"
-            >
-              phattranduy00@gmail.com
-            </a>
-          </div>
-
-          <div className="flex flex-col items-center md:items-end gap-2.5 md:justify-self-end">
-            <span className="text-sm sm:text-base font-mono text-muted-foreground">
-              {t("footer.follow")}
-            </span>
-            <div className="flex items-center gap-2">
-              {profileData.socialLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={link.name}
-                  className="w-10 h-10 rounded-full border border-border/80 bg-card/50 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-colors"
-                >
-                  <span aria-hidden="true">{link.icon}</span>
-                </a>
-              ))}
-            </div>
+            ))}
           </div>
         </div>
       </div>
