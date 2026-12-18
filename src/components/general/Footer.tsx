@@ -61,10 +61,10 @@ const Footer = () => {
   return (
     <footer
       ref={footerRef}
-      className="relative z-20 overflow-hidden border-t border-border bg-card/90 backdrop-blur-sm"
+      className="relative z-20 overflow-hidden border-t border-border/60 bg-transparent"
     >
       {/* Row 1: Grand oversized wordmark signature (full-width padded, scroll-driven scale & opacity) */}
-      <div className="w-full px-4 sm:px-6 md:px-8 lg:px-12 pt-10 sm:pt-14 md:pt-18 pb-6 sm:pb-8 overflow-hidden flex justify-center items-center">
+      <div className="w-full px-4 sm:px-6 md:px-8 lg:px-12 pt-8 sm:pt-12 md:pt-14 pb-5 sm:pb-7 overflow-x-clip flex justify-center items-center">
         <div
           ref={wordmarkRef}
           className="w-full flex justify-center items-center will-change-transform origin-center select-none"
@@ -73,7 +73,7 @@ const Footer = () => {
             suppressHydrationWarning
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="inline-block text-[16vw] sm:text-[15vw] md:text-[14.5vw] lg:text-[15vw] xl:text-[195px] 2xl:text-[225px] leading-[0.84] font-sans font-extrabold uppercase tracking-tight whitespace-nowrap cursor-pointer hover:opacity-90 transition-opacity duration-300"
+            className="inline-block text-[15.5vw] sm:text-[14.5vw] md:text-[14vw] lg:text-[14.5vw] xl:text-[190px] 2xl:text-[220px] leading-[1.15] font-sans font-extrabold uppercase tracking-tight whitespace-nowrap cursor-pointer hover:opacity-90 transition-opacity duration-300"
             aria-label="Back to top"
           >
             <GradientText
@@ -94,7 +94,7 @@ const Footer = () => {
       </div>
 
       {/* Row 2: Split copyright & socials bar (shares the footer surface for a seamless backdrop) */}
-      <div className="w-full border-t border-border/80">
+      <div className="w-full border-t border-border/60">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-12 py-5 sm:py-6 flex flex-col-reverse sm:flex-row items-center justify-between gap-4 sm:gap-6">
           {/* Left: Copyright */}
           <p className="text-xs sm:text-sm text-muted-foreground font-mono text-center sm:text-left">
