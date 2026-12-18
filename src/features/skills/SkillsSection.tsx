@@ -10,7 +10,6 @@ const SkillsSection: React.FC = () => {
 
   return (
     <section
-      id="skills"
       className="py-20 md:py-28 relative overflow-hidden bg-transparent border-t border-border/60"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-12 mb-10 sm:mb-14">

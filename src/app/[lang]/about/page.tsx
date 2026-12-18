@@ -1,21 +1,15 @@
-import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { isValidLocale, DEFAULT_LOCALE, type Locale } from "@/lib/i18n";
-import { getSeoMetadata } from "@/lib/seo";
-import AboutClient from "./AboutClient";
 
-export async function generateMetadata({
+export default async function AboutPage({
   params,
 }: {
   params: Promise<{ lang: string }> | { lang: string };
-}): Promise<Metadata> {
+}) {
   const resolvedParams = await params;
   const lang: Locale = isValidLocale(resolvedParams.lang)
     ? (resolvedParams.lang as Locale)
     : DEFAULT_LOCALE;
 
-  return getSeoMetadata("about", lang, "/about");
-}
-
-export default function AboutPage() {
-  return <AboutClient />;
+  redirect(`/${lang}#about`);
 }

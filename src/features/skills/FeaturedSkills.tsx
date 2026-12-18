@@ -42,11 +42,11 @@ const FeaturedSkills: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 xs:px-5 sm:px-8 md:px-12 mb-8 sm:mb-12">
         <FadeUp className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-border/50">
           <h2 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-sans font-bold text-foreground tracking-tight leading-tight">
-            {t("skills.title", "Technologies I Work With")}
+            {t("skills.core_stack", "Core Stack")}
           </h2>
 
           <Link
-            href={`/${lang}/about#skills`}
+            href={`/${lang}#skills`}
             className="group self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border/80 hover:border-primary/60 bg-card/60 backdrop-blur-sm text-xs sm:text-sm font-mono text-muted-foreground hover:text-primary transition-all duration-200 cursor-pointer shadow-sm hover:shadow-primary/10 hover:-translate-y-0.5"
           >
             <span>{t("skills.view_all", "View all technologies")}</span>

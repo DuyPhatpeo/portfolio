@@ -69,9 +69,8 @@ export default function ContactSection() {
 
   return (
     <section
-      id="contact"
       ref={sectionRef}
-      className="relative w-full overflow-hidden bg-transparent py-12 sm:py-16 md:py-24"
+      className="relative w-full overflow-hidden bg-transparent border-t border-border/60 py-12 sm:py-16 md:py-24"
     >
       {/* Subtle architectural watermark */}
       <div className="absolute inset-x-0 bottom-4 pointer-events-none overflow-hidden flex items-center">

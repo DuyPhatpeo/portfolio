@@ -277,7 +277,6 @@ export default function ProjectSection({
 
   return (
     <section
-      id="projects"
       ref={sectionRef}
       className={`relative bg-transparent ${
         mode === "all-list" ? "" : "border-t border-border/60"

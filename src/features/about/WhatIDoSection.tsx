@@ -67,7 +67,7 @@ const WhatIDoSection: React.FC = () => {
   ];
 
   return (
-    <section className="w-full bg-card/55 border-y border-border/70 relative overflow-hidden py-20 md:py-28">
+    <section className="w-full bg-transparent relative overflow-hidden py-20 md:py-28">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-12 w-full flex flex-col gap-12 md:gap-14">
         <FadeUp className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-bold text-foreground tracking-tight leading-[1.1]">

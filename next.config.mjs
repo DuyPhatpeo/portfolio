@@ -8,8 +8,8 @@ const nextConfig = {
   allowedDevOrigins: [
     "localhost:2003",
     "127.0.0.1:2003",
-    "192.168.1.10:2003",
-    "192.168.1.10",
+    "192.168.1.8:2003",
+    "192.168.1.8",
   ],
   images: {
     unoptimized: true,

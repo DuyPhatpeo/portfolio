@@ -9,10 +9,6 @@ import { useLanguage } from "@components/providers/LanguageProvider";
 import { RiSunLine, RiMoonLine } from "react-icons/ri";
 import { FiMail } from "react-icons/fi";
 
-interface HeaderProps {
-  scrollToSection?: (id: string) => void;
-}
-
 const toTitleCase = (str: string) =>
   str
     .toLowerCase()
@@ -20,7 +16,7 @@ const toTitleCase = (str: string) =>
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
 
-const Header: React.FC<HeaderProps> = ({ scrollToSection }) => {
+const Header: React.FC = () => {
   const { darkMode, toggleDarkMode } = useThemeStore();
   const { t } = useTranslation();
   const { lang } = useLanguage();
@@ -31,12 +27,21 @@ const Header: React.FC<HeaderProps> = ({ scrollToSection }) => {
   const [showHeader, setShowHeader] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isInitialEntered, setIsInitialEntered] = useState(false);
+  const [hash, setHash] = useState("");
   const [mounted, setMounted] = useState(false);
   const lastScrollY = useRef(0);
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  // Track in-page section anchors on the single-page home
+  useEffect(() => {
+    const syncHash = () => setHash(window.location.hash);
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, [pathname]);
 
   // Entrance slide-down animation on initial page load
   useEffect(() => {
@@ -91,29 +96,35 @@ const Header: React.FC<HeaderProps> = ({ scrollToSection }) => {
         name: t("nav.home", "Home"),
         href: "home",
         path: `/${lang}`,
+        section: null as string | null,
         rotation: -4,
       },
       {
         name: t("nav.about", "About"),
         href: "about",
-        path: `/${lang}/about`,
+        path: `/${lang}`,
+        section: "about" as string | null,
         rotation: 4,
       },
       {
         name: t("nav.projects", "Projects"),
         href: "projects",
         path: `/${lang}/projects`,
+        section: null as string | null,
         rotation: 4,
       },
       {
         name: t("nav.contact", "Contact"),
         href: "contact",
-        path: `/${lang}/contact`,
+        path: `/${lang}`,
+        section: "contact" as string | null,
         rotation: -4,
       },
     ],
     [t, lang]
   );
+
+  const isHome = pathname === `/${lang}` || pathname === `/${lang}/`;
 
   const toggleMenu = useCallback(() => {
     setIsOpen((prev) => {
@@ -170,20 +181,31 @@ const Header: React.FC<HeaderProps> = ({ scrollToSection }) => {
     closeMenu();
 
     if (id === "home") {
-      if (pathname === `/${lang}`) {
+      if (isHome) {
         window.scrollTo({ top: 0, behavior: "smooth" });
+        setHash("");
       } else {
         router.push(`/${lang}`);
       }
       return;
     }
 
-    if (id === "skills" || id === "blog") {
-      if (pathname === `/${lang}`) {
-        const el = document.getElementById("skills");
-        if (el) el.scrollIntoView({ behavior: "smooth" });
+    if (id === "projects") {
+      if (pathname === `/${lang}/projects`) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
-        router.push(`/${lang}#skills`);
+        router.push(`/${lang}/projects`);
+      }
+      return;
+    }
+
+    if (["about", "skills", "experience", "contact"].includes(id)) {
+      if (isHome) {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+        setHash(`#${id}`);
+      } else {
+        router.push(`/${lang}#${id}`);
       }
       return;
     }
@@ -426,7 +448,14 @@ const Header: React.FC<HeaderProps> = ({ scrollToSection }) => {
           <nav className="w-full max-w-[760px] mx-auto">
             <ul className="bubble-pill-list list-none m-0 p-0 flex flex-wrap justify-center w-full">
               {navItems.map((item, index) => {
-                const isActive = pathname === item.path;
+                const hasSectionActive =
+                  isHome &&
+                  ["#about", "#skills", "#experience", "#contact"].includes(hash);
+                const isActive = item.section
+                  ? isHome && hash === `#${item.section}`
+                  : item.href === "home"
+                    ? isHome && !hasSectionActive
+                    : pathname === item.path;
                 const delays = [
                   "delay-[240ms]",
                   "delay-[300ms]",

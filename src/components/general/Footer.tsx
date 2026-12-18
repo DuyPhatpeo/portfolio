@@ -93,8 +93,8 @@ const Footer = () => {
         </div>
       </div>
 
-      {/* Row 2: Split copyright & socials bar */}
-      <div className="w-full border-t border-border/40">
+      {/* Row 2: Split copyright & socials bar (shares the footer surface for a seamless backdrop) */}
+      <div className="w-full border-t border-border/80">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-12 py-5 sm:py-6 flex flex-col-reverse sm:flex-row items-center justify-between gap-4 sm:gap-6">
           {/* Left: Copyright */}
           <p className="text-xs sm:text-sm text-muted-foreground font-mono text-center sm:text-left">

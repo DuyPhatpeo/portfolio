@@ -6,7 +6,7 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://tranduyphat.vercel.app/vi" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tranduyphat.vercel.app/en" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tranduyphat.vercel.app/vi" />
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -15,29 +15,9 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://tranduyphat.vercel.app/vi" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tranduyphat.vercel.app/en" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tranduyphat.vercel.app/vi" />
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-  </url>
-
-  <!-- About -->
-  <url>
-    <loc>https://tranduyphat.vercel.app/vi/about</loc>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://tranduyphat.vercel.app/vi/about" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://tranduyphat.vercel.app/en/about" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tranduyphat.vercel.app/vi/about" />
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://tranduyphat.vercel.app/en/about</loc>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://tranduyphat.vercel.app/vi/about" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://tranduyphat.vercel.app/en/about" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tranduyphat.vercel.app/vi/about" />
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
   </url>
 
   <!-- Projects -->
@@ -46,7 +26,7 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://tranduyphat.vercel.app/vi/projects" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tranduyphat.vercel.app/en/projects" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tranduyphat.vercel.app/vi/projects" />
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -55,28 +35,8 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://tranduyphat.vercel.app/vi/projects" />
     <xhtml:link rel="alternate" hreflang="en" href="https://tranduyphat.vercel.app/en/projects" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tranduyphat.vercel.app/vi/projects" />
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-  </url>
-
-  <!-- Contact -->
-  <url>
-    <loc>https://tranduyphat.vercel.app/vi/contact</loc>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://tranduyphat.vercel.app/vi/contact" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://tranduyphat.vercel.app/en/contact" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tranduyphat.vercel.app/vi/contact" />
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://tranduyphat.vercel.app/en/contact</loc>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://tranduyphat.vercel.app/vi/contact" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://tranduyphat.vercel.app/en/contact" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tranduyphat.vercel.app/vi/contact" />
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
 </urlset>
