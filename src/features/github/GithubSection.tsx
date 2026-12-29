@@ -6,10 +6,13 @@ import { useTranslation } from "react-i18next";
 import { RiGithubFill } from "react-icons/ri";
 import { FiArrowUpRight } from "react-icons/fi";
 import GitHubActivity from "@components/ui/GitHubActivity";
+import ShapeWaves from "@components/ui/ShapeWaves/ShapeWaves";
 import { profileData } from "@constants/profileData";
+import { useThemeStore } from "@stores/themeStore";
 
 const GithubSection: React.FC = () => {
   const { t } = useTranslation();
+  const { darkMode } = useThemeStore();
 
   const githubLink =
     profileData.socialLinks.find((l) => l.name.toLowerCase() === "github")
@@ -19,8 +22,46 @@ const GithubSection: React.FC = () => {
   return (
     <section
       id="activity"
-      className="py-20 md:py-28 relative overflow-hidden bg-transparent border-t border-border/70"
+      className="py-20 md:py-28 relative isolate overflow-hidden bg-transparent border-t border-border/70"
     >
+      {/* ShapeWaves animated background */}
+      <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+        <ShapeWaves
+          text="</>"
+          fontFamily='Space Grotesk, system-ui, sans-serif'
+          fontWeight={700}
+          textSize={0.58}
+          shapes="mixed"
+          cellSize={11}
+          dotSize={0.72}
+          color={darkMode ? "#39422a" : "#c9d3b8"}
+          hoverColor="#a8d946"
+          backgroundColor={darkMode ? "#141414" : "#f5f5f5"}
+          speed={0.8}
+          scale={1.15}
+          contrast={1.05}
+          brightness={0.44}
+          flow={0.18}
+          direction={35}
+          fade={0.35}
+          interactive
+          splashRadius={42}
+          splashStrength={0.4}
+          glow={darkMode ? 0.45 : 0.2}
+          intro
+          introDuration={1.8}
+          paused={false}
+          onError={() => undefined}
+          className="opacity-75"
+        />
+      </div>
+
+      {/* Soft veil so foreground content stays readable over the waves */}
+      <div
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-background/70 via-background/20 to-background/80"
+        aria-hidden="true"
+      />
+
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-12 relative z-10">
         {/* Modern Centered Command-Center Section Header */}
         <motion.div
