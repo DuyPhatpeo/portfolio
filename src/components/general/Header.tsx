@@ -8,6 +8,15 @@ import { useTranslation } from "react-i18next";
 import { useLanguage } from "@components/providers/LanguageProvider";
 import { RiSunLine, RiMoonLine } from "react-icons/ri";
 import { FiMail } from "react-icons/fi";
+import {
+  MENU_SECTIONS,
+  SPY_SECTIONS,
+  SECTION_SCROLL_EVENT,
+  isSectionId,
+  scrollToSection,
+  setPendingSection,
+  type SectionId,
+} from "@/lib/sectionNav";
 
 const toTitleCase = (str: string) =>
   str
@@ -27,21 +36,13 @@ const Header: React.FC = () => {
   const [showHeader, setShowHeader] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isInitialEntered, setIsInitialEntered] = useState(false);
-  const [hash, setHash] = useState("");
+  const [activeSection, setActiveSection] = useState<SectionId>("home");
   const [mounted, setMounted] = useState(false);
   const lastScrollY = useRef(0);
 
   useEffect(() => {
     setMounted(true);
   }, []);
-
-  // Track in-page section anchors on the single-page home
-  useEffect(() => {
-    const syncHash = () => setHash(window.location.hash);
-    syncHash();
-    window.addEventListener("hashchange", syncHash);
-    return () => window.removeEventListener("hashchange", syncHash);
-  }, [pathname]);
 
   // Entrance slide-down animation on initial page load
   useEffect(() => {
@@ -91,40 +92,79 @@ const Header: React.FC = () => {
   }, []);
 
   const navItems = useMemo(
-    () => [
-      {
-        name: t("nav.home", "Home"),
-        href: "home",
-        path: `/${lang}`,
-        section: null as string | null,
-        rotation: -4,
-      },
-      {
-        name: t("nav.about", "About"),
-        href: "about",
-        path: `/${lang}`,
-        section: "about" as string | null,
-        rotation: 4,
-      },
-      {
-        name: t("nav.projects", "Projects"),
-        href: "projects",
-        path: `/${lang}`,
-        section: "projects" as string | null,
-        rotation: 4,
-      },
-      {
-        name: t("nav.contact", "Contact"),
-        href: "contact",
-        path: `/${lang}`,
-        section: "contact" as string | null,
-        rotation: -4,
-      },
-    ],
-    [t, lang]
+    () =>
+      MENU_SECTIONS.map((section, index) => ({
+        section,
+        name: t(`nav.${section}`, section),
+        rotation: index % 2 === 0 ? -4 : 4,
+      })),
+    [t]
   );
 
   const isHome = pathname === `/${lang}` || pathname === `/${lang}/`;
+
+  // Scroll-spy: highlight the current section without writing a hash to the URL
+  useEffect(() => {
+    if (!isHome) {
+      setActiveSection("home");
+      return;
+    }
+
+    let rafId = 0;
+
+    const updateActiveSection = () => {
+      rafId = 0;
+      const offset = 140;
+      let current: SectionId = "home";
+
+      for (const id of SPY_SECTIONS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= offset) {
+          current = id;
+        } else {
+          break;
+        }
+      }
+
+      // Near the very bottom of the page, keep the last section highlighted
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4
+      ) {
+        current = SPY_SECTIONS[SPY_SECTIONS.length - 1];
+      }
+
+      setActiveSection((prev) => (prev === current ? prev : current));
+    };
+
+    const scheduleUpdate = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(updateActiveSection);
+    };
+
+    const handleSectionScroll = (event: Event) => {
+      const id = (event as CustomEvent<SectionId>).detail;
+      if (id && isSectionId(id)) setActiveSection(id);
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener(SECTION_SCROLL_EVENT, handleSectionScroll);
+
+    const timers = [250, 800].map((delay) =>
+      window.setTimeout(updateActiveSection, delay)
+    );
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      timers.forEach((timer) => window.clearTimeout(timer));
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener(SECTION_SCROLL_EVENT, handleSectionScroll);
+    };
+  }, [isHome, pathname]);
 
   const toggleMenu = useCallback(() => {
     setIsOpen((prev) => {
@@ -177,37 +217,33 @@ const Header: React.FC = () => {
     toggleDarkMode();
   };
 
-  const handleNavigate = (id: string) => {
-    closeMenu();
+  const handleNavigate = useCallback(
+    (id: SectionId) => {
+      closeMenu();
 
-    if (id === "home") {
       if (isHome) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        setHash("");
-      } else {
-        router.push(`/${lang}`);
-      }
-      return;
-    }
+        setActiveSection(id);
+        if (id === "home") {
+          scrollToSection("home");
+          return;
+        }
 
-    if (["about", "skills", "experience", "projects", "activity", "contact"].includes(id)) {
-      if (isHome) {
-        const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: "smooth" });
-        setHash(`#${id}`);
-      } else {
-        router.push(`/${lang}#${id}`);
+        // Wait a frame so the menu curtain doesn't block the scroll start
+        requestAnimationFrame(() => {
+          if (!scrollToSection(id)) {
+            // Lazy section may still be mounting
+            window.setTimeout(() => scrollToSection(id), 220);
+          }
+        });
+        return;
       }
-      return;
-    }
 
-    const targetPath = `/${lang}/${id}`;
-    if (pathname === targetPath) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    } else {
-      router.push(targetPath);
-    }
-  };
+      // From another route: remember the target, go home, then scroll there
+      if (id !== "home") setPendingSection(id);
+      router.push(`/${lang}`);
+    },
+    [closeMenu, isHome, lang, router]
+  );
 
   return (
     <>
@@ -439,32 +475,15 @@ const Header: React.FC = () => {
           <nav className="w-full max-w-[760px] mx-auto">
             <ul className="bubble-pill-list list-none m-0 p-0 flex flex-wrap justify-center w-full">
               {navItems.map((item, index) => {
-                const hasSectionActive =
-                  isHome &&
-                  [
-                    "#about",
-                    "#skills",
-                    "#experience",
-                    "#projects",
-                    "#activity",
-                    "#contact",
-                  ].includes(hash);
-                const isActive = item.section
-                  ? isHome && hash === `#${item.section}`
-                  : item.href === "home"
-                    ? isHome && !hasSectionActive
-                    : pathname === item.path;
-                const delays = [
-                  "delay-[240ms]",
-                  "delay-[300ms]",
-                  "delay-[360ms]",
-                  "delay-[420ms]",
-                ];
+                const isActive = isHome && activeSection === item.section;
                 return (
                   <li
-                    key={item.href}
+                    key={item.section}
                     role="none"
-                    className={`bubble-pill-col transition-all duration-500 ease-out ${delays[index]} ${
+                    style={{
+                      transitionDelay: isOpen ? `${180 + index * 55}ms` : "0ms",
+                    }}
+                    className={`bubble-pill-col transition-all duration-500 ease-out ${
                       isOpen
                         ? "opacity-100 translate-y-0 scale-100"
                         : "opacity-0 translate-y-6 scale-90 pointer-events-none"
@@ -472,7 +491,8 @@ const Header: React.FC = () => {
                   >
                     <button
                       type="button"
-                      onClick={() => handleNavigate(item.href)}
+                      onClick={() => handleNavigate(item.section)}
+                      aria-current={isActive ? "true" : undefined}
                       style={
                         {
                           "--pill-rot": `${item.rotation}deg`,

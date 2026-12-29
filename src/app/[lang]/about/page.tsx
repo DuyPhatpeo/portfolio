@@ -11,5 +11,5 @@ export default async function AboutPage({
     ? (resolvedParams.lang as Locale)
     : DEFAULT_LOCALE;
 
-  redirect(`/${lang}#about`);
+  redirect(`/${lang}`);
 }

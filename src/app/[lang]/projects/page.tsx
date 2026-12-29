@@ -11,5 +11,5 @@ export default async function ProjectsPage({
     ? (resolvedParams.lang as Locale)
     : DEFAULT_LOCALE;
 
-  redirect(`/${lang}#projects`);
+  redirect(`/${lang}`);
 }

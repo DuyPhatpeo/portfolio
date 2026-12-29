@@ -11,5 +11,5 @@ export default async function ContactPage({
     ? (resolvedParams.lang as Locale)
     : DEFAULT_LOCALE;
 
-  redirect(`/${lang}#contact`);
+  redirect(`/${lang}`);
 }

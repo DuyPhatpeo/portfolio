@@ -4,10 +4,9 @@ import React, { useMemo } from "react";
 import { TECH } from "@constants/technologies";
 import { FadeUp } from "@components/ui/FadeUp";
 import { useTranslation } from "react-i18next";
-import Link from "next/link";
-import { useLanguage } from "@components/providers/LanguageProvider";
 import LogoLoop, { type LogoItem } from "@components/ui/LogoLoop";
 import TechIcon from "@components/ui/TechIcon";
+import { scrollToSection } from "@/lib/sectionNav";
 
 // Core prominent technologies showcased on the Home page
 const CORE_SKILLS = [
@@ -21,7 +20,6 @@ const CORE_SKILLS = [
 
 const FeaturedSkills: React.FC = () => {
   const { t } = useTranslation();
-  const { lang } = useLanguage();
 
   const logos: LogoItem[] = useMemo(() => {
     return CORE_SKILLS.map((name) => ({
@@ -45,13 +43,14 @@ const FeaturedSkills: React.FC = () => {
             {t("skills.core_stack", "Core Stack")}
           </h2>
 
-          <Link
-            href={`/${lang}#skills`}
+          <button
+            type="button"
+            onClick={() => scrollToSection("skills")}
             className="group self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border/80 hover:border-primary/60 bg-card/60 backdrop-blur-sm text-xs sm:text-sm font-mono text-muted-foreground hover:text-primary transition-all duration-200 cursor-pointer shadow-sm hover:shadow-primary/10 hover:-translate-y-0.5"
           >
             <span>{t("skills.view_all", "View all technologies")}</span>
             <span className="transition-transform duration-200 group-hover:translate-x-1 text-primary">→</span>
-          </Link>
+          </button>
         </FadeUp>
       </div>
 

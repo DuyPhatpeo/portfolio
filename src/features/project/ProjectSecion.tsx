@@ -10,9 +10,7 @@ const ProjectModal = lazy(() => import("./ProjectModal"));
 import { useTranslation } from "react-i18next";
 import type { Project } from "@/types/data";
 import { gsap, useGSAP, ScrollTrigger } from "@lib/gsap";
-import { FiChevronLeft, FiChevronRight, FiArrowRight } from "react-icons/fi";
-import { useRouter } from "next/navigation";
-import { useLanguage } from "@components/providers/LanguageProvider";
+import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
 interface ProjectSectionProps {
   mode?: "featured-only" | "all-list" | "default";
@@ -22,8 +20,6 @@ export default function ProjectSection({
   mode = "default",
 }: ProjectSectionProps) {
   const { t } = useTranslation();
-  const router = useRouter();
-  const { lang } = useLanguage();
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [currentOtherIndex, setCurrentOtherIndex] = useState(0);
 
@@ -134,27 +130,6 @@ export default function ProjectSection({
               }
             );
           });
-
-          const cta = sectionRef.current?.querySelector<HTMLElement>("[data-projects-cta]");
-          if (cta) {
-            gsap.fromTo(
-              cta,
-              { autoAlpha: 0, y: 20 },
-              {
-                autoAlpha: 1,
-                y: 0,
-                duration: 0.6,
-                ease: "power3.out",
-                scrollTrigger: {
-                  trigger: cta,
-                  start: "top 92%",
-                  end: "bottom 8%",
-                  toggleActions: "play reverse play reverse",
-                  invalidateOnRefresh: true,
-                },
-              }
-            );
-          }
         }
       });
 
@@ -302,18 +277,6 @@ export default function ProjectSection({
                 onSelect={setSelectedProject}
               />
             ))}
-          </div>
-        )}
-
-        {mode === "featured-only" && (
-          <div data-projects-cta className="mt-16 flex justify-center will-change-transform">
-            <button
-              onClick={() => router.push(`/${lang}/projects`)}
-              className="group inline-flex items-center justify-center gap-2.5 min-h-12 px-7 py-3 rounded-full bg-card border border-border hover:border-primary/60 text-foreground hover:text-primary font-semibold text-base sm:text-lg transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
-            >
-              <span>{t("projects.view_all", "View All Projects")}</span>
-              <FiArrowRight className="text-base transition-transform duration-200 group-hover:translate-x-1" />
-            </button>
           </div>
         )}
       </div>

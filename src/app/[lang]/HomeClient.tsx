@@ -6,6 +6,12 @@ import "react-toastify/dist/ReactToastify.css";
 import { useThemeStore } from "@stores/themeStore";
 import SeoHead from "@components/general/SeoHead";
 import HeroSection from "@features/hero/HeroSetion";
+import {
+  clearPendingSection,
+  getPendingSection,
+  isSectionId,
+  scrollToSection,
+} from "@/lib/sectionNav";
 
 const AboutSection = lazy(() => import("@features/about/AboutSection"));
 const WhatIDoSection = lazy(() => import("@features/about/WhatIDoSection"));
@@ -16,15 +22,6 @@ const ExperienceSection = lazy(
 const ProjectsSection = lazy(() => import("@features/project/ProjectSecion"));
 const GithubSection = lazy(() => import("@features/github/GithubSection"));
 const ContactSection = lazy(() => import("@features/contact/ContactSection"));
-
-const SECTION_IDS = [
-  "about",
-  "skills",
-  "experience",
-  "projects",
-  "activity",
-  "contact",
-];
 
 function SectionSlot({
   id,
@@ -49,25 +46,43 @@ function SectionSlot({
 export default function HomeClient() {
   const darkMode = useThemeStore((state) => state.darkMode);
 
-  // Support deep links / legacy routes such as /vi#about or /vi#contact
+  // Jump to a section after client navigation (pending) or legacy /vi#section links,
+  // then strip the hash so the URL stays clean.
   useEffect(() => {
-    const scrollToHash = () => {
-      const hash = window.location.hash.replace("#", "");
-      if (!hash || !SECTION_IDS.includes(hash)) return;
-      const el = document.getElementById(hash);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
+    const legacyHash = window.location.hash.replace("#", "");
+    const legacyTarget =
+      legacyHash && isSectionId(legacyHash) && legacyHash !== "home"
+        ? legacyHash
+        : null;
+
+    if (legacyTarget) {
+      window.history.replaceState(
+        null,
+        "",
+        window.location.pathname + window.location.search
+      );
+    }
+
+    if (!getPendingSection() && !legacyTarget) return;
+
+    const delays = [0, 180, 420, 800, 1200];
+    let done = false;
+    const tryScroll = (isLastAttempt: boolean) => {
+      if (done) return;
+      const pending = getPendingSection() ?? legacyTarget;
+      if (!pending) return;
+      if (scrollToSection(pending) || isLastAttempt) {
+        done = true;
+        clearPendingSection();
       }
     };
 
-    const timers = [0, 180, 420, 800].map((delay) =>
-      window.setTimeout(scrollToHash, delay)
+    const timers = delays.map((delay, index) =>
+      window.setTimeout(() => tryScroll(index === delays.length - 1), delay)
     );
-    window.addEventListener("hashchange", scrollToHash);
 
     return () => {
       timers.forEach((timer) => window.clearTimeout(timer));
-      window.removeEventListener("hashchange", scrollToHash);
     };
   }, []);
 

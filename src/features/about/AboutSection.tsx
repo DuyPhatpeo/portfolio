@@ -9,6 +9,7 @@ import { useThemeStore } from "@stores/themeStore";
 import ProfileCard from "@components/ui/ProfileCard";
 import ScrollReveal from "@components/ui/ScrollReveal";
 import { HighlightText } from "@animate-ui/react/primitives/texts/highlight";
+import { scrollToSection } from "@/lib/sectionNav";
 
 const AboutSection: React.FC = () => {
   const { t } = useTranslation();
@@ -231,10 +232,7 @@ const AboutSection: React.FC = () => {
 
                 <button
                   type="button"
-                  onClick={() => {
-                    const el = document.getElementById("contact");
-                    if (el) el.scrollIntoView({ behavior: "smooth" });
-                  }}
+                  onClick={() => scrollToSection("contact")}
                   aria-label={t("nav.contact", "Contact")}
                   className="group relative inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-card hover:bg-muted border border-border hover:border-primary/60 text-foreground hover:text-primary font-semibold text-sm sm:text-base tracking-wide transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
                 >
