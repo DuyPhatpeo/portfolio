@@ -161,16 +161,12 @@ const Header: React.FC = () => {
     (id: SectionId) => {
       if (isHome) {
         setActiveSection(id);
-        if (id === "home") {
-          scrollToSection("home");
-          return;
-        }
-
-        requestAnimationFrame(() => {
+        // Wait until menu unlocks body overflow before scrolling
+        window.setTimeout(() => {
           if (!scrollToSection(id)) {
             window.setTimeout(() => scrollToSection(id), 220);
           }
-        });
+        }, 30);
         return;
       }
 
@@ -216,16 +212,15 @@ const Header: React.FC = () => {
     [t, lang, isHome, activeSection, handleNavigate]
   );
 
-  const menuBg = darkMode ? "#141414" : "#f5f5f5";
-  const menuContentColor = darkMode ? "#f5f5f5" : "#141414";
+  const menuBg = darkMode ? "#141414" : "#f4f6f0";
+  const menuContentColor = darkMode ? "#f5f5f5" : "#0f140c";
   const isVisible = isInitialEntered && (showHeader || isOpen);
-  const socialSplitIndex = Math.ceil(profileData.socialLinks.length / 2);
-  const leftSocialLinks = profileData.socialLinks.slice(0, socialSplitIndex);
-  const rightSocialLinks = profileData.socialLinks.slice(socialSplitIndex);
+  const year = new Date().getFullYear();
 
   const navStyle: React.CSSProperties = {
     transform: isVisible ? "translateY(0)" : "translateY(-160%)",
     opacity: isVisible ? 1 : 0,
+    backgroundColor: "transparent",
     transition: isInitialEntered
       ? "transform 300ms ease-out, opacity 300ms ease-out"
       : "transform 700ms cubic-bezier(0.16, 1, 0.3, 1), opacity 700ms cubic-bezier(0.16, 1, 0.3, 1)",
@@ -234,13 +229,13 @@ const Header: React.FC = () => {
   return (
     <BubbleMenu
       logo={
-        <span className="text-base sm:text-lg font-bold tracking-tight whitespace-nowrap">
-          Dino Péo
+        <span className="text-2xl sm:text-[28px] md:text-[32px] font-sans font-extrabold tracking-tight leading-none whitespace-nowrap">
+          {t("common.brand", "Dino Péo")}
         </span>
       }
       onLogoClick={() => handleNavigate("home")}
       items={navItems}
-      menuAriaLabel={lang === "vi" ? "Mở menu điều hướng" : "Toggle navigation menu"}
+      menuAriaLabel={t("a11y.open_menu", "Toggle navigation menu")}
       menuBg={menuBg}
       menuContentColor={menuContentColor}
       useFixedPosition
@@ -254,32 +249,24 @@ const Header: React.FC = () => {
       style={navStyle}
       footer={
         <>
-          <div className="bubble-menu-socials">
-            {leftSocialLinks.map((social) => (
-              <a
-                key={social.name}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.name}
-                title={social.name}
-                className="bubble-menu-social"
-              >
-                {social.icon}
-              </a>
-            ))}
+          <div className="bubble-menu-footer-meta">
+            <span className="bubble-menu-footer-copy">
+              © {year} {t("footer.copyright_name", "Dino Péo (Trần Duy Phát)")}
+            </span>
+            <span className="hidden sm:inline opacity-35" aria-hidden="true">
+              •
+            </span>
+            <a
+              href="mailto:phattranduy00@gmail.com"
+              className="bubble-menu-footer-mail inline-flex items-center gap-1.5"
+            >
+              <FiMail className="w-3.5 h-3.5 text-primary shrink-0" />
+              <span>phattranduy00@gmail.com</span>
+            </a>
           </div>
 
-          <a
-            href="mailto:phattranduy00@gmail.com"
-            className="bubble-menu-footer-mail inline-flex items-center gap-2"
-          >
-            <FiMail className="w-4 h-4 text-primary" />
-            <span>phattranduy00@gmail.com</span>
-          </a>
-
           <div className="bubble-menu-socials">
-            {rightSocialLinks.map((social) => (
+            {profileData.socialLinks.map((social) => (
               <a
                 key={social.name}
                 href={social.href}
@@ -302,27 +289,22 @@ const Header: React.FC = () => {
           aria-label={
             mounted
               ? darkMode
-                ? "Switch to light mode"
-                : "Switch to dark mode"
-              : "Toggle theme"
+                ? t("theme.switch_to_light", "Switch to light mode")
+                : t("theme.switch_to_dark", "Switch to dark mode")
+              : t("theme.toggle", "Toggle theme")
           }
           suppressHydrationWarning
-          className="w-[52px] h-[52px] md:w-[54px] md:h-[54px] rounded-full border border-primary/25 flex items-center justify-center hover:border-primary hover:text-primary hover:scale-105 transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          style={{
-            background: menuBg,
-            color: menuContentColor,
-            boxShadow: "0 4px 20px rgba(0, 0, 0, 0.25)",
-          }}
+          className="w-11 h-11 rounded-lg flex items-center justify-center text-foreground hover:text-primary hover:scale-105 transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           <span className="flex items-center justify-center" suppressHydrationWarning>
             {mounted ? (
               darkMode ? (
-                <RiSunLine className="w-5 h-5" />
+                <RiSunLine className="w-5 h-5 sm:w-[22px] sm:h-[22px]" />
               ) : (
-                <RiMoonLine className="w-5 h-5" />
+                <RiMoonLine className="w-5 h-5 sm:w-[22px] sm:h-[22px]" />
               )
             ) : (
-              <RiSunLine className="w-5 h-5" />
+              <RiSunLine className="w-5 h-5 sm:w-[22px] sm:h-[22px]" />
             )}
           </span>
         </button>

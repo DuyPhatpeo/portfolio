@@ -1,6 +1,7 @@
 import React from "react";
 import type { Skill } from "@/types/data";
 import { FiArrowUpRight } from "react-icons/fi";
+import { useTranslation } from "react-i18next";
 
 interface SkillNodeProps {
   skill: Skill;
@@ -17,6 +18,7 @@ const CATEGORY_TAG_COLORS: Record<string, string> = {
 };
 
 const SkillNode: React.FC<SkillNodeProps> = ({ skill, className = "" }) => {
+  const { t } = useTranslation();
   const badgeStyle = CATEGORY_TAG_COLORS[skill.category] || "text-muted-foreground bg-muted border-border/60";
 
   const content = (
@@ -45,7 +47,7 @@ const SkillNode: React.FC<SkillNodeProps> = ({ skill, className = "" }) => {
             {skill.name}
           </span>
           <span className={`text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded border w-max mt-0.5 ${badgeStyle}`}>
-            {skill.category}
+            {t(`skills.categories.${skill.category}`, skill.category)}
           </span>
         </div>
       </div>

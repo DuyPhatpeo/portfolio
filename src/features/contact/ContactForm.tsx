@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MdCheckCircle, MdError } from "react-icons/md";
-import { HiArrowLongRight } from "react-icons/hi2";
+import { FiSend } from "react-icons/fi";
 import emailjs from "@emailjs/browser";
 import { useContactStore } from "@stores/contactStore";
 import { useTranslation } from "react-i18next";
@@ -21,24 +21,24 @@ export default function ContactForm() {
       .string()
       .min(
         2,
-        t("contact.validation.full_name", "Vui lòng nhập họ và tên của bạn")
+        t("contact.validation.full_name", "Please enter your full name")
       ),
     email: z
       .string()
       .email(
-        t("contact.validation.email", "Vui lòng nhập đúng định dạng email")
+        t("contact.validation.email", "Please enter a valid email address")
       ),
     mobile: z
       .string()
       .regex(
         /^\d{10}$/,
-        t("contact.validation.mobile", "Số điện thoại phải gồm đúng 10 chữ số")
+        t("contact.validation.mobile", "Phone number must contain 10 digits")
       ),
     message: z
       .string()
       .min(
         10,
-        t("contact.validation.message", "Tin nhắn phải có ít nhất 10 ký tự")
+        t("contact.validation.message", "Message must be at least 10 characters")
       ),
   });
 
@@ -102,7 +102,7 @@ export default function ContactForm() {
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="w-full">
       <div className="mb-6 pb-4 border-b border-border flex items-center justify-between">
         <h3 className="text-2xl sm:text-3xl font-sans font-semibold text-foreground tracking-tight">
-          {t("contact.transmission_log", "Biểu mẫu liên hệ")}
+          {t("contact.transmission_log", "Send a Message")}
         </h3>
       </div>
 
@@ -113,14 +113,14 @@ export default function ContactForm() {
             htmlFor="contact-fullName"
             className="block text-base font-medium text-foreground/95 mb-2"
           >
-            {t("contact.labels.form.full_name", "Họ và tên")}
+            {t("contact.labels.form.full_name", "Full Name / Organization")}
           </label>
           <input
             id="contact-fullName"
             type="text"
             autoComplete="name"
             aria-invalid={!!errors.fullName}
-            placeholder="Nguyễn Văn A"
+            placeholder={t("contact.placeholders.name", "John Doe")}
             {...register("fullName")}
             className={fieldClass(!!errors.fullName)}
           />
@@ -153,7 +153,7 @@ export default function ContactForm() {
             htmlFor="contact-mobile"
             className="block text-base font-medium text-foreground/95 mb-2"
           >
-            {t("contact.labels.form.mobile", "Số điện thoại (10 chữ số)")}
+            {t("contact.labels.form.mobile", "Phone Number (10 digits)")}
           </label>
           <input
             id="contact-mobile"
@@ -173,7 +173,7 @@ export default function ContactForm() {
             htmlFor="contact-message"
             className="block text-base font-medium text-foreground/95 mb-2"
           >
-            {t("contact.labels.form.message_label", "Nội dung tin nhắn")}
+            {t("contact.labels.form.message_label", "Message")}
           </label>
           <textarea
             id="contact-message"
@@ -181,7 +181,7 @@ export default function ContactForm() {
             aria-invalid={!!errors.message}
             placeholder={t(
               "contact.labels.form.message",
-              "Nhập tin nhắn của bạn tại đây..."
+              "Share a few details about the role, project scope, or timeline..."
             )}
             {...register("message")}
             className={`${fieldClass(!!errors.message)} resize-y min-h-40`}
@@ -212,12 +212,12 @@ export default function ContactForm() {
           disabled={loading}
           className="group shrink-0 inline-flex items-center justify-center gap-2.5 px-8 py-3.5 sm:py-4 rounded-full bg-primary text-primary-foreground font-semibold text-base tracking-wide transition-all duration-300 hover:opacity-95 hover:shadow-[0_0_24px_rgba(168,217,70,0.45)] hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:pointer-events-none cursor-pointer w-full sm:w-auto"
         >
+          <FiSend className="w-4.5 h-4.5 shrink-0" aria-hidden="true" />
           <span>
             {loading
               ? t("contact.labels.form.sending")
               : t("contact.labels.form.send")}
           </span>
-          <HiArrowLongRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" />
         </button>
       </div>
     </form>

@@ -24,7 +24,7 @@ export default function ProjectCard({
   );
   const category = t(
     `projects.items.${project.id}.category`,
-    fullTitle.includes(" — ") ? fullTitle.split(" — ")[1] : project.tags[0] || "Web App"
+    fullTitle.includes(" — ") ? fullTitle.split(" — ")[1] : project.tags[0] || t("projects.badges.project", "Project")
   );
 
   return (

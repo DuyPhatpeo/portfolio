@@ -35,16 +35,17 @@ export const projects: Project[] = [
     reverse: false,
   },
 
-  // Web Applications
+  // Mobile Applications
   {
-    id: 3,
-    image: "/assets/projects/restaurant.webp",
-    previewImage: "/assets/projects/restaurant-full.webp",
-    tags: [TECH.REACT, TECH.FIREBASE],
-    github: "https://github.com/DuyPhatpeo/restaurant",
-    demo: "https://restaurant-phat.vercel.app/",
+    id: 9,
+    image: "/assets/projects/pokedex.webp",
+    tags: [TECH.REACT_NATIVE, TECH.EXPO, TECH.TS, TECH.NATIVEWIND, TECH.ZUSTAND],
+    github: "https://github.com/DuyPhatpeo/pokedex",
+    demo: null,
     featured: false,
   },
+
+  // Web Applications
   {
     id: 5,
     image: "/assets/projects/dinocine.webp",
@@ -55,22 +56,21 @@ export const projects: Project[] = [
     featured: false,
   },
   {
+    id: 3,
+    image: "/assets/projects/restaurant.webp",
+    previewImage: "/assets/projects/restaurant-full.webp",
+    tags: [TECH.REACT, TECH.FIREBASE],
+    github: "https://github.com/DuyPhatpeo/restaurant",
+    demo: "https://restaurant-phat.vercel.app/",
+    featured: false,
+  },
+  {
     id: 6,
     image: "/assets/projects/dinostore.webp",
     previewImage: "/assets/projects/dinostore-full.webp",
     tags: [TECH.REACT, TECH.TAILWIND],
     github: "https://github.com/DuyPhatpeo/dinostore",
     demo: "https://dinostorevn.vercel.app/",
-    featured: false,
-  },
-
-  // Mobile Applications
-  {
-    id: 9,
-    image: "/assets/projects/pokedex.webp",
-    tags: [TECH.REACT_NATIVE, TECH.EXPO, TECH.TS, TECH.NATIVEWIND, TECH.ZUSTAND],
-    github: "https://github.com/DuyPhatpeo/pokedex",
-    demo: null,
     featured: false,
   },
 

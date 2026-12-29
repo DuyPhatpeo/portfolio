@@ -6,8 +6,10 @@ import { profileData } from "@constants/profileData";
 import { useThemeStore } from "@stores/themeStore";
 import { gsap, useGSAP, ScrollTrigger } from "@lib/gsap";
 import GradientText from "@components/ui/GradientText";
+import { useTranslation } from "react-i18next";
 
 const Footer = () => {
+  const { t } = useTranslation();
   const { darkMode } = useThemeStore();
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
@@ -100,20 +102,20 @@ const Footer = () => {
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="inline-block text-[15.5vw] sm:text-[14.5vw] md:text-[14vw] lg:text-[14.5vw] xl:text-[190px] 2xl:text-[220px] leading-[1.15] font-sans font-extrabold uppercase tracking-tight whitespace-nowrap cursor-pointer hover:opacity-90 transition-opacity duration-300"
-            aria-label="Back to top"
+            aria-label={t("common.scroll_top", "Back to top")}
           >
             <GradientText
               colors={
                 mounted && !darkMode
-                  ? ["#141414", "#3f6212", "#65a30d", "#141414"]
+                  ? ["#3f6212", "#65a30d", "#a8d946", "#4d7c0f"]
                   : ["#a8d946", "#e8f5c8", "#4ade80", "#a8d946"]
               }
               animationSpeed={6}
               variant="flow"
-              glow={mounted && !darkMode ? 0.15 : 0.3}
+              glow={mounted && !darkMode ? 0.14 : 0.3}
               followPointer={true}
             >
-              {profileData.logo}
+              {t("hero.title", "DINO PÉO")}
             </GradientText>
           </button>
         </div>
@@ -131,7 +133,7 @@ const Footer = () => {
               rel="noopener noreferrer"
               className="text-foreground font-medium hover:text-primary transition-colors underline underline-offset-4 decoration-border/60 hover:decoration-primary"
             >
-              Dino Péo (Trần Duy Phát)
+              {t("footer.copyright_name", "Dino Peo (Tran Duy Phat)")}
             </a>
           </p>
 

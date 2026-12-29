@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ArrowRight } from "lucide-react";
+import { Mail } from "lucide-react";
 import { FadeUp } from "@components/ui/FadeUp";
 import { useTranslation } from "react-i18next";
 import GlassSurface from "@components/ui/GlassSurface";
@@ -17,7 +17,7 @@ const ContactCTA: React.FC = () => {
           borderRadius={28}
           blur={18}
           opacity={0.88}
-          className="p-8 sm:p-12 md:p-16 text-center border border-primary/25 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.4)] bg-card/90 dark:bg-[#172012]/80"
+          className="p-8 sm:p-12 md:p-16 text-center border border-primary/25 shadow-[0_24px_60px_-15px_rgba(20,30,12,0.1)] dark:shadow-[0_24px_60px_-15px_rgba(0,0,0,0.4)] bg-card/90 dark:bg-[#172012]/80"
         >
           <FadeUp delay={0.08}>
             <h2 className="text-3xl sm:text-5xl md:text-6xl font-sans font-bold tracking-normal leading-tight sm:leading-snug text-foreground mb-6 sm:mb-7">
@@ -35,8 +35,8 @@ const ContactCTA: React.FC = () => {
               onClick={() => scrollToSection("contact")}
               className="group inline-flex items-center gap-3 px-8 sm:px-10 py-4 sm:py-5 bg-primary text-primary-foreground font-semibold text-base sm:text-lg rounded-full hover:opacity-95 shadow-[0_4px_24px_rgba(168,217,70,0.35)] transition-all duration-300 hover:shadow-[0_6px_32px_rgba(168,217,70,0.55)] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
             >
+              <Mail className="w-5 h-5 shrink-0" aria-hidden="true" />
               <span>{t("cta.button", "Get in Touch")}</span>
-              <ArrowRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" />
             </button>
           </FadeUp>
         </GlassSurface>

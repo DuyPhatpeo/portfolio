@@ -57,48 +57,48 @@
   }
 
   /* RBP SaaS Light Mode:
-     Clean neutral light grey backdrop (#f5f5f5) with solid Lime Accent (#a8d946)
-     pop accents, crisp white cards, and deep black (#0a0a0a) typography. */
+     Soft sage-alabaster backdrop (#f4f6f0) with crisp white elevated cards,
+     solid Lime Accent (#a8d946) fills, and high-contrast botanical lime ink (#4d7c0f). */
   :root:not(.dark) {
-    --background: #f5f5f5;
-    --foreground: #0a0a0a;
-    --card: rgba(255, 255, 255, 0.96);
-    --card-foreground: #0a0a0a;
+    --background: #f4f6f0;
+    --foreground: #0f140c;
+    --card: #ffffff;
+    --card-foreground: #0f140c;
     --popover: #ffffff;
-    --popover-foreground: #0a0a0a;
+    --popover-foreground: #0f140c;
 
     --primary: #a8d946;
     --primary-rgb: 168, 217, 70;
     --primary-foreground: #0a0a0a;
 
-    --secondary: #0a0a0a;
-    --secondary-rgb: 10, 10, 10;
+    --secondary: #0f140c;
+    --secondary-rgb: 15, 20, 12;
     --secondary-foreground: #fafafa;
 
-    --muted: #eaeaea;
-    --muted-foreground: #525252;
+    --muted: #e8ece1;
+    --muted-foreground: #465043;
 
     --accent: #a8d946;
     --accent-foreground: #0a0a0a;
 
     --card-primary: #a8d946;
-    --card-secondary: #e8f5c8;
-    --card-foreground-muted: #525252;
+    --card-secondary: #e2f2be;
+    --card-foreground-muted: #465043;
 
     --destructive: #ef4444;
     --destructive-foreground: #fafafa;
 
-    --border: rgba(10, 10, 10, 0.12);
+    --border: rgba(18, 28, 12, 0.13);
     --input: #ffffff;
-    --ring: #a8d946;
+    --ring: #65a30d;
 
     --accent-secondary: #a8d946;
-    --accent-tertiary: #e8f5c8;
+    --accent-tertiary: #e2f2be;
 
     --selection-bg: #a8d946;
     --selection-text: #0a0a0a;
 
-    --background-alt: #eaeaea;
+    --background-alt: #eaf0e2;
     --frame: #ffffff;
   }
 
@@ -114,18 +114,20 @@
 :root:not(.dark) .bg-primary\/10 {
   background-color: #a8d946 !important;
   color: #0a0a0a !important;
-  border-color: rgba(10, 10, 10, 0.22) !important;
+  border-color: rgba(15, 20, 12, 0.2) !important;
   font-weight: 700 !important;
-  box-shadow: 0 2px 8px rgba(168, 217, 70, 0.35);
+  box-shadow: 0 2px 8px rgba(101, 163, 13, 0.22);
 }
 
 :root:not(.dark) .border-primary\/20,
 :root:not(.dark) .border-primary\/25 {
-  border-color: rgba(10, 10, 10, 0.16) !important;
+  border-color: rgba(77, 124, 15, 0.22) !important;
 }
 
-/* Ensure bare text elements with text-primary have high readability in light mode */
-:root:not(.dark) p.text-primary,
-:root:not(.dark) div.text-primary:not([class*="bg-primary"]) {
-  color: #0a0a0a;
+/* High-contrast botanical lime ink for text-primary on light surfaces (WCAG AA) */
+:root:not(.dark) .text-primary:not([class*="bg-primary"]),
+:root:not(.dark) .text-primary\/90:not([class*="bg-primary"]),
+:root:not(.dark) .hover\:text-primary:hover,
+:root:not(.dark) .group:hover .group-hover\:text-primary {
+  color: #4d7c0f;
 }

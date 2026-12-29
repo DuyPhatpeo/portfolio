@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState, useRef, useEffect, type CSSProperties, type ReactNode } from 'react';
+import React, { useState, useRef, useEffect, useCallback, type CSSProperties, type ReactNode } from 'react';
 import { gsap } from '@/lib/gsap';
+import { useTranslation } from 'react-i18next';
 
 import './BubbleMenu.css';
 
@@ -88,14 +89,19 @@ export default function BubbleMenu({
   desktopOnly = false,
   onLogoClick
 }: BubbleMenuProps) {
+  const { t } = useTranslation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showOverlay, setShowOverlay] = useState(false);
 
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const bubblesRef = useRef<(HTMLAnchorElement | null)[]>([]);
   const labelRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const isOpenRef = useRef(isMenuOpen);
+  isOpenRef.current = isMenuOpen;
 
   const menuItems = items?.length ? items : DEFAULT_ITEMS;
+  const menuItemsRef = useRef(menuItems);
+  menuItemsRef.current = menuItems;
   const containerClassName = [
     'bubble-menu',
     useFixedPosition ? 'fixed' : 'absolute',
@@ -105,17 +111,24 @@ export default function BubbleMenu({
     .filter(Boolean)
     .join(' ');
 
-  const handleToggle = () => {
-    const nextState = !isMenuOpen;
-    if (nextState) setShowOverlay(true);
-    setIsMenuOpen(nextState);
-    onMenuClick?.(nextState);
-  };
+  const handleToggle = useCallback(() => {
+    setIsMenuOpen(prev => {
+      const nextState = !prev;
+      if (nextState) {
+        setShowOverlay(true);
+      } else {
+        document.body.style.overflow = '';
+      }
+      onMenuClick?.(nextState);
+      return nextState;
+    });
+  }, [onMenuClick]);
 
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
+    document.body.style.overflow = '';
     setIsMenuOpen(false);
     onMenuClick?.(false);
-  };
+  }, [onMenuClick]);
 
   // Keyboard navigation: Escape key closes menu
   useEffect(() => {
@@ -126,7 +139,7 @@ export default function BubbleMenu({
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isMenuOpen]);
+  }, [isMenuOpen, handleClose]);
 
   // Lock body scroll when overlay is active
   useEffect(() => {
@@ -153,7 +166,7 @@ export default function BubbleMenu({
 
       const isDesktop = typeof window !== 'undefined' && window.innerWidth >= 900;
       bubbles.forEach((bubble, i) => {
-        const item = menuItems[i];
+        const item = menuItemsRef.current[i];
         const rot = isDesktop ? (item?.rotation ?? 0) : 0;
         gsap.set(bubble, { scale: 0, rotation: rot, transformOrigin: '50% 50%' });
       });
@@ -194,6 +207,7 @@ export default function BubbleMenu({
         duration: 0.2,
         ease: 'power3.in',
         onComplete: () => {
+          if (isOpenRef.current) return;
           gsap.set(overlay, { display: 'none' });
           setShowOverlay(false);
         }
@@ -222,38 +236,42 @@ export default function BubbleMenu({
   }, [isMenuOpen, menuItems]);
 
   const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (e.target === overlayRef.current) {
+    const target = e.target as HTMLElement | null;
+    if (
+      target === overlayRef.current ||
+      target?.classList?.contains('pill-list')
+    ) {
       handleClose();
     }
   };
 
   return (
     <>
-      <nav className={containerClassName} style={style} aria-label="Main navigation">
+      <nav className={containerClassName} style={style} aria-label={t("a11y.main_nav", "Main navigation")}>
         {onLogoClick ? (
           <button
             type="button"
             className="bubble logo-bubble"
-            aria-label="Go to homepage"
+            aria-label={t("a11y.go_home", "Go to homepage")}
             onClick={() => {
               handleClose();
               onLogoClick();
             }}
-            style={{ background: menuBg, color: menuContentColor }}
+            style={{ color: menuContentColor }}
           >
             <span className="logo-content">
-              {typeof logo === 'string' ? <img src={logo} alt="Logo" className="bubble-logo" /> : logo}
+              {typeof logo === 'string' ? <img src={logo} alt={t("a11y.logo", "Logo")} className="bubble-logo" /> : logo}
             </span>
           </button>
         ) : (
-          <div className="bubble logo-bubble" aria-label="Logo" style={{ background: menuBg }}>
+          <div className="bubble logo-bubble" aria-label={t("a11y.logo", "Logo")} style={{ color: menuContentColor }}>
             <span className="logo-content">
-              {typeof logo === 'string' ? <img src={logo} alt="Logo" className="bubble-logo" /> : logo}
+              {typeof logo === 'string' ? <img src={logo} alt={t("a11y.logo", "Logo")} className="bubble-logo" /> : logo}
             </span>
           </div>
         )}
 
-        <div className="flex items-center gap-2 pointer-events-auto">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 pointer-events-auto">
           {rightControls}
 
           <button
@@ -262,7 +280,7 @@ export default function BubbleMenu({
             onClick={handleToggle}
             aria-label={menuAriaLabel}
             aria-pressed={isMenuOpen}
-            style={{ background: menuBg }}
+            style={{ color: menuContentColor }}
           >
             <span className="menu-line" style={{ background: menuContentColor }} />
             <span className="menu-line short" style={{ background: menuContentColor }} />
@@ -283,7 +301,7 @@ export default function BubbleMenu({
             className="pill-list"
             data-count={menuItems.length}
             role="menu"
-            aria-label="Menu links"
+            aria-label={t("a11y.menu_links", "Menu links")}
           >
             {menuItems.map((item, idx) => (
               <li key={idx} role="none" className="pill-col">
@@ -291,8 +309,8 @@ export default function BubbleMenu({
                   role="menuitem"
                   href={item.href}
                   onClick={e => {
-                    item.onClick?.(e);
                     handleClose();
+                    item.onClick?.(e);
                   }}
                   aria-label={item.ariaLabel || item.label}
                   aria-current={item.active ? "true" : undefined}

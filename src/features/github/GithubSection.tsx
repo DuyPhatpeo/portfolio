@@ -4,9 +4,8 @@ import React from "react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { RiGithubFill } from "react-icons/ri";
-import { FiArrowUpRight } from "react-icons/fi";
 import GitHubActivity from "@components/ui/GitHubActivity";
-import ShapeWaves from "@components/ui/ShapeWaves/ShapeWaves";
+import GradientASCII from "@components/ui/GradientASCII/GradientASCII";
 import { profileData } from "@constants/profileData";
 import { useThemeStore } from "@stores/themeStore";
 
@@ -22,43 +21,47 @@ const GithubSection: React.FC = () => {
   return (
     <section
       id="activity"
-      className="py-20 md:py-28 relative isolate overflow-hidden bg-transparent border-t border-border/70"
+      className="py-20 md:py-28 relative isolate overflow-hidden bg-background border-t border-border/70"
     >
-      {/* ShapeWaves animated background */}
+      {/* GradientASCII animated background */}
       <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
-        <ShapeWaves
-          text="</>"
-          fontFamily='Space Grotesk, system-ui, sans-serif'
-          fontWeight={700}
-          textSize={0.58}
-          shapes="mixed"
-          cellSize={11}
-          dotSize={0.72}
-          color={darkMode ? "#39422a" : "#c9d3b8"}
-          hoverColor="#a8d946"
-          backgroundColor={darkMode ? "#141414" : "#f5f5f5"}
+        <GradientASCII
+          colors={
+            darkMode
+              ? ["#2b3a14", "#5f8424", "#a8d946", "#e8f8bc"]
+              : ["#f4f6f0", "#d9edc0", "#a8d946", "#4d7c0f"]
+          }
+          shape="horizon"
+          characters=" =+xX0S8#@"
+          cellSize={16}
+          density={0.78}
+          glyphOpacity={darkMode ? 0.6 : 0.44}
+          gradientOpacity={darkMode ? 0.55 : 0.28}
+          glow={darkMode ? 0.45 : 0.16}
+          depthOfField={0.12}
+          flicker={0.25}
+          softness={0.55}
+          scale={1.1}
+          flow={0.6}
           speed={0.8}
-          scale={1.15}
-          contrast={1.05}
-          brightness={0.44}
-          flow={0.18}
-          direction={35}
-          fade={0.35}
-          interactive
-          splashRadius={42}
-          splashStrength={0.4}
-          glow={darkMode ? 0.45 : 0.2}
+          grain={0.06}
+          variation={2}
+          mouseInteraction
+          scrambleRadius={0.1}
+          clickEffect="wave"
           intro
-          introDuration={1.8}
-          paused={false}
-          onError={() => undefined}
-          className="opacity-75"
+          lightMode={!darkMode}
         />
       </div>
 
-      {/* Soft veil so foreground content stays readable over the waves */}
+      {/* Soft veil so foreground content stays readable over the ASCII glow */}
       <div
-        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-background/70 via-background/20 to-background/80"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-background/60 via-background/10 to-background/70"
+        aria-hidden="true"
+      />
+      {/* Localized scrim behind the heading copy */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-72 bg-[radial-gradient(ellipse_75%_60%_at_50%_20%,var(--background)_0%,transparent_75%)]"
         aria-hidden="true"
       />
 
@@ -70,14 +73,14 @@ const GithubSection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.2 }}
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-muted/60 border border-border/70 font-mono text-xs text-primary font-medium tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-background/85 border border-border/70 font-mono text-xs text-primary font-medium tracking-wider">
             <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-            <span>ACTIVITY & COMMITS</span>
+            <span>{t("activity.eyebrow")}</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-bold text-foreground tracking-tight leading-[1.1]">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-bold text-foreground tracking-tight leading-[1.1] [text-shadow:0_1px_18px_var(--background)]">
             {t("activity.title")}
           </h2>
-          <p className="text-muted-foreground text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl text-balance">
+          <p className="text-foreground/80 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl text-balance [text-shadow:0_1px_12px_var(--background)]">
             {t("activity.description")}
           </p>
         </motion.div>
@@ -86,7 +89,7 @@ const GithubSection: React.FC = () => {
         <div className="flex flex-col items-center justify-center gap-6 sm:gap-8">
           <div className="w-full flex flex-col items-center">
             <span className="sm:hidden text-xs font-mono text-muted-foreground mb-2 flex items-center gap-1.5">
-              ← {t("common.scroll_hint", "Vuốt ngang để xem")} →
+              ← {t("common.scroll_hint", "Swipe horizontally to view")} →
             </span>
 
             <motion.div
@@ -97,10 +100,15 @@ const GithubSection: React.FC = () => {
             >
               <GitHubActivity
                 username={username}
+                accent={
+                  darkMode
+                    ? undefined
+                    : ["#d9f09f", "#a8d946", "#65a30d", "#3f6212"]
+                }
                 label={t("activity.top_contributions")}
                 showMonths={true}
                 months={12}
-                className="mx-auto shadow-2xl border-primary/25"
+                className="mx-auto shadow-[0_18px_45px_rgba(20,30,12,0.08)] dark:shadow-2xl border-primary/25"
               />
             </motion.div>
           </div>
@@ -117,9 +125,8 @@ const GithubSection: React.FC = () => {
               rel="noopener noreferrer"
               className="group inline-flex items-center justify-center gap-2.5 min-h-12 px-7 py-3 rounded-full bg-card border border-border hover:border-primary/60 text-foreground hover:text-primary transition-colors duration-200 font-medium text-base w-full sm:w-auto"
             >
-              <RiGithubFill className="size-5 text-primary transition-colors" />
+              <RiGithubFill className="size-5 text-primary transition-colors shrink-0" aria-hidden="true" />
               <span>{t("activity.view_github")}</span>
-              <FiArrowUpRight className="size-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
             </a>
           </motion.div>
         </div>

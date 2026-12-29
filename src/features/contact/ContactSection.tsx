@@ -158,7 +158,7 @@ export default function ContactSection() {
               borderRadius={24}
               blur={16}
               opacity={0.88}
-              className="p-6 sm:p-8 md:p-10 w-full bg-card/75 border border-primary/20 shadow-[0_20px_50px_rgba(0,0,0,0.35)]"
+              className="p-6 sm:p-8 md:p-10 w-full bg-card/95 dark:bg-card/75 border border-primary/20 shadow-[0_18px_44px_rgba(20,30,12,0.08)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.35)]"
             >
               <ContactForm />
             </GlassSurface>

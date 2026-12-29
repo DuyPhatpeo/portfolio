@@ -3,6 +3,7 @@
 // Inspired by https://vercel.com/labs
 import { useEffect, useRef, useState } from 'react';
 import { effect, frame, init, sampler, storage, surface, target, uniforms } from 'vgpu';
+import { prepareShader } from '@vgpu/wgsl/prepare';
 
 import './ShapeWaves.css';
 
@@ -294,7 +295,7 @@ export default function ShapeWaves({
   introDuration = 1.6,
   introKey = 0,
   paused = false,
-  onError,
+  onError = undefined,
   className = ''
 }) {
   const rootRef = useRef(null);
@@ -506,6 +507,7 @@ export default function ShapeWaves({
         });
         const createMaskTexture = (maskWidth, maskHeight) =>
           gpu.device.createTexture({
+            kind: '2d',
             size: [maskWidth, maskHeight],
             format: 'rgba8unorm',
             usage: ['texture_binding', 'copy_dst', 'render_attachment'],
@@ -515,7 +517,7 @@ export default function ShapeWaves({
         chargeBuffer = storage(gpu, 4, 'read');
         chargeBuffer.write(charges);
 
-        const scene = effect(gpu, SCENE_SHADER, {
+        const scene = effect(gpu, prepareShader(SCENE_SHADER, 'shape-waves-scene.wgsl'), {
           label: 'shape-waves-scene',
           set: { params, maskTexture, maskSampler: linearSampler, charges: chargeBuffer }
         });
@@ -525,16 +527,17 @@ export default function ShapeWaves({
         const glowB = target(gpu, { size: glowSize(initialSize), format: 'rgba8unorm', label: 'shape-waves-glow-b' });
         const blurParamsX = uniforms(gpu, { direction: [0, 0, 4, 1] });
         const blurParamsY = uniforms(gpu, { direction: [0, 0, 4, 0] });
-        const blurX = effect(gpu, BLUR_SHADER, {
+        const blurSource = prepareShader(BLUR_SHADER, 'shape-waves-blur.wgsl');
+        const blurX = effect(gpu, blurSource, {
           label: 'shape-waves-glow-x',
           set: { blur: blurParamsX, sourceTexture: sceneTarget, sourceSampler: linearSampler }
         });
-        const blurY = effect(gpu, BLUR_SHADER, {
+        const blurY = effect(gpu, blurSource, {
           label: 'shape-waves-glow-y',
           set: { blur: blurParamsY, sourceTexture: glowA, sourceSampler: linearSampler }
         });
         const compositeParams = uniforms(gpu, { strength: [2, 0, 0, 0] });
-        const composite = effect(gpu, COMPOSITE_SHADER, {
+        const composite = effect(gpu, prepareShader(COMPOSITE_SHADER, 'shape-waves-composite.wgsl'), {
           label: 'shape-waves-composite',
           set: { composite: compositeParams, sceneTexture: sceneTarget, glowTexture: glowB, linearSampler }
         });

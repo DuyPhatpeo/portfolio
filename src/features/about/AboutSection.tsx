@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { gsap, useGSAP } from "@lib/gsap";
 import { useTranslation } from "react-i18next";
 import { profileData } from "@constants/profileData";
-import { ArrowUpRight } from "lucide-react";
+import { FileText, Mail } from "lucide-react";
 import { useThemeStore } from "@stores/themeStore";
 import ProfileCard from "@components/ui/ProfileCard";
 import ScrollReveal from "@components/ui/ScrollReveal";
@@ -79,7 +79,7 @@ const AboutSection: React.FC = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full overflow-hidden bg-card/55 py-20 md:py-28 border-y border-border/70"
+      className="relative w-full overflow-hidden bg-[#eaf0e2] dark:bg-[#171717] py-20 md:py-28 border-y border-border/70"
       aria-labelledby="about-heading"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-12 w-full">
@@ -96,12 +96,12 @@ const AboutSection: React.FC = () => {
                 miniIcon={
                   <img
                     src="/assets/icons/icon-192.png"
-                    alt="Dino Péo"
+                    alt={t("common.brand", "Dino Péo")}
                     className="w-full h-full object-contain select-none"
                     draggable={false}
                   />
                 }
-                name={profileData.name}
+                name={t("common.brand", "Dino Péo")}
                 title=""
                 handle="DuyPhatpeo"
                 status={t("about.status", "Available for work")}
@@ -160,14 +160,14 @@ const AboutSection: React.FC = () => {
                   className="text-4xl sm:text-5xl md:text-[54px] font-sans font-bold tracking-tight text-foreground leading-[1.12] mb-3.5 flex flex-wrap items-baseline gap-x-3 gap-y-1"
                 >
                   <HighlightText
-                    text={profileData.name}
+                    text={t("common.brand", "Dino Péo")}
                     className="bg-linear-to-r from-primary/30 via-primary/50 to-primary/20 dark:from-primary/25 dark:via-primary/45 dark:to-primary/15 text-foreground px-2 py-0.5 rounded-lg"
                     inView
                     delay={150}
                     transition={{ duration: 1.6, ease: "easeInOut" }}
                   />
                   <span className="text-2xl sm:text-3xl font-normal text-muted-foreground inline-block">
-                    (Trần Duy Phát)
+                    ({t("about.real_name", "Tran Duy Phat")})
                   </span>
                 </h2>
               </ScrollReveal>
@@ -226,8 +226,8 @@ const AboutSection: React.FC = () => {
                   rel="noopener noreferrer"
                   className="group relative inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-primary text-primary-foreground hover:opacity-95 font-semibold text-sm sm:text-base tracking-wide transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 hover:shadow-[0_0_24px_rgba(168,217,70,0.45)] cursor-pointer"
                 >
+                  <FileText className="w-4.5 h-4.5 shrink-0" aria-hidden="true" />
                   <span>{t("hero.banner.resume", "View Résumé")}</span>
-                  <ArrowUpRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
 
                 <button
@@ -236,8 +236,8 @@ const AboutSection: React.FC = () => {
                   aria-label={t("nav.contact", "Contact")}
                   className="group relative inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-card hover:bg-muted border border-border hover:border-primary/60 text-foreground hover:text-primary font-semibold text-sm sm:text-base tracking-wide transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
                 >
+                  <Mail className="w-4.5 h-4.5 shrink-0" aria-hidden="true" />
                   <span>{t("nav.contact", "Contact")}</span>
-                  <ArrowUpRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </button>
               </div>
 

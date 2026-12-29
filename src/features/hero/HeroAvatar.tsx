@@ -2,30 +2,47 @@
 
 import { useTranslation } from "react-i18next";
 import { profileData } from "@constants/profileData";
+import { useThemeStore } from "@stores/themeStore";
+import Orb from "@components/ui/Orb/Orb";
 
 export default function HeroAvatar() {
   const { t } = useTranslation();
+  const { darkMode } = useThemeStore();
 
   return (
     <div
       className="relative isolate min-w-0 w-[calc(100%_+_90px)] -ml-12 self-end pt-[35px] max-[1100px]:w-[calc(100%_+_50px)] max-[1100px]:-ml-[25px] max-[760px]:w-full max-[760px]:max-w-[460px] max-[760px]:mx-auto max-[760px]:mt-5 max-[760px]:justify-self-center max-[760px]:pt-[15px]"
       data-hero-avatar
     >
-      {/* Neutral translucent planetary disc – keeps monochrome starlight visible */}
-      <span
-        data-hero-disc
-        className="absolute -z-2 w-[70%] aspect-square right-[2%] bottom-[6%] rounded-full bg-card/80 backdrop-blur-sm border border-border shadow-[0_0_40px_rgba(var(--primary-rgb,168,217,70),0.08)] max-[760px]:right-[4%] will-change-transform"
+      {/* React Bits Orb replacing the static planetary disc and orbit ring */}
+      <div
+        data-hero-orb
         aria-hidden="true"
-      />
-
-      {/* Subtle monochrome celestial orbit ring */}
-      <span
-        data-hero-orbit
-        className="absolute -z-1 w-[74%] aspect-square left-[4%] top-[2%] rounded-full border border-dashed border-foreground/20 will-change-transform"
-        aria-hidden="true"
+        className="pointer-events-none absolute -z-2 w-[82%] aspect-square right-[-3%] bottom-[-2%] max-[760px]:right-[-4%] max-[760px]:bottom-[-4%]"
       >
-        <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_10px_rgba(var(--primary-rgb,168,217,70),0.8)]" />
-      </span>
+        <Orb
+          colors={
+            darkMode
+              ? ["#a8d946", "#e8f7c0", "#1c2a0a"]
+              : ["#a8d946", "#4d7c0f", "#d9f99d"]
+          }
+          backgroundColor={darkMode ? "#141414" : "#f4f6f0"}
+          size={0.95}
+          glow={darkMode ? 1.15 : 1.0}
+          bleed={0.8}
+          wobble={0.8}
+          highlight={darkMode ? 1.15 : 0.95}
+          trail={1}
+          speed={0.85}
+          hoverIntensity={1}
+          rotateOnHover
+          followCursor
+          clickPulse
+          intro
+          opacity={darkMode ? 0.95 : 0.9}
+          dpr={2}
+        />
+      </div>
 
       <img
         data-hero-portrait

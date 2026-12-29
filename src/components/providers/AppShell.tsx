@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { useThemeStore } from "@/stores/themeStore";
 import DarkModeAnimation from "@/components/theme/DarkModeAnimation";
-import Particles from "@/components/theme/Particles";
+import Particles from "@/components/ui/Particles/Particles";
 import ScrollToTop from "@/components/general/ScrollToTop";
 import ClickSpark from "@/components/general/ClickSpark";
 import Loading from "@/components/general/Loading";
@@ -69,12 +69,45 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-transparent">
+    <div className="relative isolate min-h-screen bg-transparent">
       {/* Page Loading Preloader */}
       {isLoading && <Loading progress={progress} exiting={isExiting} />}
 
-      {/* Subtle Ambient Atmosphere Layer */}
-      {mounted && <Particles quantity={darkMode ? 45 : 15} zIndex={1} />}
+      {/* Site-wide React Bits Particles background (lowest layer) */}
+      {mounted && (
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 z-0 h-screen w-screen overflow-hidden pointer-events-none"
+        >
+          <Particles
+            particleColors={
+              darkMode
+                ? ["#ffffff", "#a8d946"]
+                : ["#2d3a22", "#65a30d"]
+            }
+            particleCount={220}
+            particleSpread={12}
+            speed={0.15}
+            particleBaseSize={100}
+            sizeRandomness={1}
+            cameraDistance={20}
+            shape="circle"
+            glow={darkMode ? 0.55 : 0.25}
+            twinkle={0.35}
+            depthOfField={0.25}
+            moveParticlesOnHover
+            hoverEffect="parallax"
+            particleHoverFactor={0.6}
+            clickBurst
+            drift="none"
+            variation={3}
+            intro
+            opacity={darkMode ? 0.9 : 0.72}
+            lightMode={!darkMode}
+            pixelRatio={1.75}
+          />
+        </div>
+      )}
 
       {/* Dark Mode Circular Transition Wipe */}
       {mounted && <DarkModeAnimation isDark={darkMode} />}

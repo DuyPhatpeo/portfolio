@@ -89,8 +89,8 @@ export default function HorizontalProjectCard({
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                title="View Source Code"
-                aria-label="View Source Code"
+                title={t("common.links.source", "Source Code")}
+                aria-label={t("common.links.source", "Source Code")}
                 className="w-9 h-9 flex items-center justify-center rounded-lg bg-muted hover:bg-primary hover:text-primary-foreground text-foreground transition-colors"
               >
                 <FiGithub className="text-base" />
@@ -101,8 +101,8 @@ export default function HorizontalProjectCard({
                 href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                title="Live Demo"
-                aria-label="Live Demo"
+                title={t("common.links.live", "Live Demo")}
+                aria-label={t("common.links.live", "Live Demo")}
                 className="w-9 h-9 flex items-center justify-center rounded-lg bg-muted hover:bg-primary hover:text-primary-foreground text-foreground transition-colors"
               >
                 <FiExternalLink className="text-base" />

@@ -300,7 +300,7 @@ export default function ProjectSection({
                   <button
                     onClick={() => handleStepNavigate("prev")}
                     disabled={currentOtherIndex === 0}
-                    aria-label="Previous project"
+                    aria-label={t("projects.aria.previous", "Previous project")}
                     className="w-10 h-10 flex items-center justify-center rounded-full bg-card hover:bg-primary hover:text-primary-foreground border border-border text-foreground disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
                   >
                     <FiChevronLeft className="text-lg" />
@@ -308,7 +308,7 @@ export default function ProjectSection({
                   <button
                     onClick={() => handleStepNavigate("next")}
                     disabled={currentOtherIndex === otherProjects.length - 1}
-                    aria-label="Next project"
+                    aria-label={t("projects.aria.next", "Next project")}
                     className="w-10 h-10 flex items-center justify-center rounded-full bg-card hover:bg-primary hover:text-primary-foreground border border-border text-foreground disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
                   >
                     <FiChevronRight className="text-lg" />
@@ -366,7 +366,7 @@ export default function ProjectSection({
           fallback={
             <div
               role="status"
-              aria-label="Loading project details"
+              aria-label={t("projects.loading_details", "Loading project details")}
               className="fixed inset-0 z-[220] grid place-items-center bg-black/70 backdrop-blur-sm"
             >
               <div className="w-9 h-9 rounded-full border-2 border-border border-t-primary animate-spin" />

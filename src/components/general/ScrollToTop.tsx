@@ -1,8 +1,12 @@
+"use client";
+
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { HiArrowUp } from "react-icons/hi2";
+import { useTranslation } from "react-i18next";
 
 const ScrollToTop: React.FC = () => {
+  const { t } = useTranslation();
   const [visible, setVisible] = useState<boolean>(false);
 
   useEffect(() => {
@@ -43,7 +47,7 @@ const ScrollToTop: React.FC = () => {
         >
           <button
             onClick={scrollToTop}
-            aria-label="Scroll to top"
+            aria-label={t("common.scroll_top", "Scroll to top")}
             className="group relative flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-card/90 hover:bg-card backdrop-blur-xl border border-border/80 hover:border-primary/60 text-foreground hover:text-primary transition-all duration-300 cursor-pointer shadow-lg hover:-translate-y-1 active:translate-y-0"
           >
             <HiArrowUp className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 group-hover:-translate-y-0.5" />

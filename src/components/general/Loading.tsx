@@ -1,4 +1,7 @@
+"use client";
+
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 interface LoadingProps {
   progress: number;
@@ -6,12 +9,13 @@ interface LoadingProps {
 }
 
 const Loading: React.FC<LoadingProps> = ({ progress, exiting = false }) => {
+  const { t } = useTranslation();
   const clamped = Math.min(100, Math.max(0, Math.round(progress)));
 
   return (
     <div
       role="status"
-      aria-label="Loading portfolio"
+      aria-label={t("common.loading", "Loading portfolio")}
       style={{
         animation: exiting
           ? undefined
@@ -33,7 +37,7 @@ const Loading: React.FC<LoadingProps> = ({ progress, exiting = false }) => {
       {/* Crisp single-color brand wordmark + GPU-composited progress sweep */}
       <div className="relative z-10 w-full max-w-4xl px-6 flex flex-col items-center justify-center gap-6">
         <span className="font-sans font-black uppercase tracking-[0.05em] text-5xl sm:text-7xl md:text-8xl text-foreground leading-none">
-          DINO PÉO
+          {t("hero.title", "DINO PÉO")}
         </span>
 
         <div className="w-48 sm:w-64 h-1.5 rounded-full bg-muted overflow-hidden">

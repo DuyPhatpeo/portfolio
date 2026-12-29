@@ -18,7 +18,7 @@ export default function FeaturedProjectRow({
   onSelect,
 }: FeaturedProjectRowProps) {
   const { t } = useTranslation();
-  const reverse = index % 2 === 1;
+  const reverse = project.reverse ?? index % 2 === 1;
 
   return (
     <article
@@ -61,7 +61,7 @@ export default function FeaturedProjectRow({
         </div>
 
         <span className="inline-flex items-center gap-2 text-base sm:text-lg font-medium text-foreground group-hover:text-primary transition-colors">
-          <span>{t("projects.modal.view_details", "Xem chi tiết")}</span>
+          <span>{t("projects.modal.view_details", "View Project Details")}</span>
           <FiArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>
       </div>

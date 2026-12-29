@@ -36,7 +36,7 @@ export default function NotFoundContent() {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
           </span>
-          <span>{t("not_found.badge", "Lỗi 404 • Tín hiệu thất lạc")}</span>
+          <span>{t("not_found.badge", "Error 404 • Signal Lost")}</span>
         </div>
 
         {/* Interactive React Bits FuzzyText */}
@@ -64,12 +64,12 @@ export default function NotFoundContent() {
         {/* Headline & Description */}
         <div className="flex flex-col gap-3 max-w-lg">
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-sans font-bold text-foreground tracking-tight">
-            {t("not_found.title", "Trang này không tồn tại")}
+            {t("not_found.title", "This page does not exist")}
           </h1>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
             {t(
               "not_found.description",
-              "Đường dẫn bạn vừa truy cập có thể đã bị gỡ bỏ, đổi tên hoặc vũ trụ tạm thời chưa định tuyến được."
+              "The link you followed may have been removed, renamed, or is temporarily unavailable."
             )}
           </p>
         </div>
@@ -81,7 +81,7 @@ export default function NotFoundContent() {
             className="inline-flex items-center gap-2.5 h-12 px-6 rounded-full bg-primary text-primary-foreground font-mono text-sm font-semibold hover:opacity-90 active:scale-95 transition-all shadow-md group"
           >
             <FiHome className="text-base group-hover:-translate-y-0.5 transition-transform" />
-            <span>{t("not_found.back_home", "Về trang chủ")}</span>
+            <span>{t("not_found.back_home", "Back to Home")}</span>
             <span className="inline-flex items-center justify-center min-w-[26px] h-5 px-1.5 rounded-full bg-primary-foreground/15 text-xs font-bold font-mono">
               {countdown}s
             </span>

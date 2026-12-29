@@ -41,12 +41,12 @@ const ExperienceSection: React.FC = () => {
         >
           <div className="flex items-center gap-3">
             <span className="font-mono text-xs sm:text-sm font-semibold text-primary tracking-widest uppercase">
-              // CAREER TIMELINE
+              // {t("experience.eyebrow")}
             </span>
             <div className="h-px flex-1 bg-border/60" />
             <div className="hidden sm:flex items-center gap-2 text-xs font-mono text-muted-foreground">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              <span>Active Career</span>
+              <span>{t("experience.active_label")}</span>
             </div>
           </div>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">

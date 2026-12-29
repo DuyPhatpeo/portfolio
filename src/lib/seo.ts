@@ -18,21 +18,20 @@ export const SEO_DATA: Record<
     keywords: [
       "Trần Duy Phát",
       "Dino Péo",
-      "Frontend Developer",
-      "Full-Stack Web Developer",
-      "Kỹ sư phần mềm",
-      "React Developer Vietnam",
+      "lập trình viên Frontend",
+      "lập trình viên Full-Stack",
+      "kỹ sư phần mềm",
+      "lập trình viên React",
       "TypeScript",
       "Next.js",
       "Laravel",
       "React Native",
-      "Thiết kế website chuẩn SEO",
-      "Lập trình web Nha Trang",
-      "Portfolio Developer",
+      "thiết kế website chuẩn SEO",
+      "lập trình web Nha Trang",
     ],
     home: {
       title: "Portfolio | Trần Duy Phát (Dino Péo)",
-      description: "Lập trình viên Frontend & Full-Stack Developer.",
+      description: "Lập trình viên Frontend & Full-Stack.",
     },
     about: {
       title: "Giới thiệu | Trần Duy Phát (Dino Péo)",
@@ -100,14 +99,17 @@ export function getSeoMetadata(
   const ogLocale = lang === "en" ? "en_US" : "vi_VN";
   const alternateLocale = lang === "en" ? "vi_VN" : "en_US";
 
+  const personName =
+    lang === "en" ? "Tran Duy Phat (Dino Peo)" : "Trần Duy Phát (Dino Péo)";
+
   return {
     metadataBase: new URL(SITE_URL),
     title: pageData.title,
     description: pageData.description,
     keywords: data.keywords,
-    authors: [{ name: "Trần Duy Phát (Dino Péo)", url: SITE_URL }],
-    creator: "Trần Duy Phát (Dino Péo)",
-    publisher: "Trần Duy Phát (Dino Péo)",
+    authors: [{ name: personName, url: SITE_URL }],
+    creator: personName,
+    publisher: personName,
     formatDetection: {
       telephone: false,
       address: false,
@@ -126,7 +128,7 @@ export function getSeoMetadata(
       locale: ogLocale,
       alternateLocale: [alternateLocale],
       url: canonicalUrl,
-      siteName: "Trần Duy Phát (Dino Péo) Portfolio",
+      siteName: `${personName} Portfolio`,
       title: pageData.title,
       description: pageData.description,
       images: [
@@ -177,14 +179,16 @@ export function getSeoMetadata(
 
 export function getStructuredData(lang: Locale = "vi") {
   const isEn = lang === "en";
+  const personName = isEn ? "Tran Duy Phat" : "Trần Duy Phát";
+  const alternateName = isEn ? "Dino Peo" : "Dino Péo";
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Person",
         "@id": `${SITE_URL}/#person`,
-        name: "Trần Duy Phát",
-        alternateName: "Dino Péo",
+        name: personName,
+        alternateName,
         url: SITE_URL,
         image: `${SITE_URL}/assets/profile/hero.png`,
         jobTitle: "Frontend & Full-Stack Developer",
@@ -217,7 +221,7 @@ export function getStructuredData(lang: Locale = "vi") {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
         url: SITE_URL,
-        name: "Trần Duy Phát (Dino Péo) — Developer Portfolio",
+        name: `${personName} (${alternateName}) — Developer Portfolio`,
         publisher: {
           "@id": `${SITE_URL}/#person`,
         },

@@ -1,9 +1,9 @@
 {
   "seo": {
-    "keywords": "Trần Duy Phát, Dino Péo, Frontend Developer, Full-Stack Web Developer, Kỹ sư phần mềm, React Developer Vietnam, TypeScript, Next.js, Laravel, React Native, Thiết kế website chuẩn SEO, Lập trình web Nha Trang",
+    "keywords": "Trần Duy Phát, Dino Péo, lập trình viên Frontend, lập trình viên Full-Stack, kỹ sư phần mềm, lập trình viên React, TypeScript, Next.js, Laravel, React Native, thiết kế website chuẩn SEO, lập trình web Nha Trang",
     "home": {
       "title": "Portfolio | Trần Duy Phát (Dino Péo)",
-      "description": "Lập trình viên Frontend & Full-Stack Developer."
+      "description": "Lập trình viên Frontend & Full-Stack."
     },
     "about": {
       "title": "Giới thiệu | Trần Duy Phát (Dino Péo)",
@@ -28,7 +28,10 @@
     "contact": "Liên hệ",
     "theme": {
       "light": "Sáng",
-      "dark": "Tối"
+      "dark": "Tối",
+      "switch_to_light": "Chuyển sang chế độ sáng",
+      "switch_to_dark": "Chuyển sang chế độ tối",
+      "toggle": "Đổi giao diện"
     }
   },
   "cta": {
@@ -55,10 +58,10 @@
     "title": "DINO PÉO",
     "subtitle": "",
     "roles": [
-      "Frontend Developer",
-      "Full-Stack Web Developer",
-      "Mobile App Developer",
-      "Software Engineer"
+      "Lập trình viên Frontend",
+      "Lập trình viên Full-Stack",
+      "Lập trình viên Mobile",
+      "Kỹ sư phần mềm"
     ],
     "system_initialized": "Sẵn sàng",
     "cta": "Xem dự án",
@@ -69,7 +72,8 @@
     }
   },
   "about": {
-    "eyebrow": "GIỚI THIỆU · ABOUT ME",
+    "eyebrow": "GIỚI THIỆU · HỒ SƠ CÁ NHÂN",
+    "real_name": "Trần Duy Phát",
     "subtitle": "Giới thiệu",
     "title": "Câu Chuyện & Triết Lý Phát Triển",
     "lead": "Hiện đang sinh sống và làm việc tại Nha Trang, mình theo đuổi con đường phát triển phần mềm với mong muốn biến những bài toán nghiệp vụ phức tạp thành sản phẩm số gọn gàng, dễ dùng và bền bỉ.",
@@ -107,14 +111,14 @@
     "services": [
       {
         "title": "Phát Triển Ứng Dụng Web",
-        "description": "Xây dựng website thương hiệu, landing page chiến dịch và trang quản trị với cấu trúc phân tầng rõ ràng, dễ bảo trì và mở rộng."
+        "description": "Xây dựng website thương hiệu, trang đích cho chiến dịch và trang quản trị với cấu trúc phân tầng rõ ràng, dễ bảo trì và mở rộng."
       },
       {
         "title": "Giao Diện & Chuyển Động UI",
         "description": "Chuyển hóa bản vẽ thiết kế thành giao diện sắc nét, tương thích mọi kích thước màn hình cùng hiệu ứng chuyển động mượt mà."
       },
       {
-        "title": "Xây Dựng Backend & API",
+        "title": "Xây Dựng Máy Chủ & API",
         "description": "Thiết kế cơ sở dữ liệu, cổng kết nối RESTful API, phân quyền xác thực người dùng và đồng bộ dữ liệu thời gian thực an toàn."
       },
       {
@@ -135,31 +139,31 @@
     "eyebrow": "Công Nghệ & Kỹ Năng",
     "subtitle": "Công cụ kỹ thuật",
     "title": "Hệ Công Nghệ Sử Dụng",
-    "description": "Các ngôn ngữ, framework và cơ sở dữ liệu cốt lõi mình sử dụng trong các dự án thực tế.",
+    "description": "Các ngôn ngữ, khung phát triển và cơ sở dữ liệu cốt lõi mình sử dụng trong các dự án thực tế.",
     "core_stack": "Công nghệ chủ lực",
     "core_description": "Các công nghệ chủ lực được tinh chọn và áp dụng xuyên suốt trong các sản phẩm thực tế.",
     "categories": {
       "all": "Tất cả",
-      "frontend": "Frontend",
-      "backend": "Backend",
-      "database": "Database",
-      "tools": "Tools & DevOps",
-      "ai": "AI & Agents",
-      "design": "Design"
+      "frontend": "Giao diện",
+      "backend": "Máy chủ",
+      "database": "Cơ sở dữ liệu",
+      "tools": "Công cụ & Vận hành",
+      "ai": "Trí tuệ nhân tạo & Trợ lý",
+      "design": "Thiết kế"
     },
     "architecture": {
-      "tier_1_badge": "01 · CLIENT ARCHITECTURE",
-      "tier_1_title": "Tầng Giao Diện & Client",
+      "tier_1_badge": "01 · KIẾN TRÚC GIAO DIỆN",
+      "tier_1_title": "Tầng Giao Diện Người Dùng",
       "tier_1_desc": "Xây dựng giao diện web phản hồi tức thì, tối ưu Core Web Vitals và trải nghiệm vuốt chạm di động.",
-      "tier_2_badge": "02 · SERVER & API ARCHITECTURE",
-      "tier_2_title": "Tầng Dịch Vụ & Xử Lý Server",
+      "tier_2_badge": "02 · KIẾN TRÚC MÁY CHỦ & API",
+      "tier_2_title": "Tầng Dịch Vụ & Xử Lý Máy Chủ",
       "tier_2_desc": "Kiến trúc RESTful API, logic máy chủ bảo mật và các dịch vụ tự động hóa ổn định.",
-      "tier_3_badge": "03 · DATA & PERSISTENCE LAYER",
+      "tier_3_badge": "03 · TẦNG DỮ LIỆU & LƯU TRỮ",
       "tier_3_title": "Tầng Dữ Liệu & Điện Toán Đám Mây",
       "tier_3_desc": "Mô hình hóa SQL quan hệ, NoSQL và đồng bộ trạng thái thời gian thực an toàn.",
-      "tier_4_badge": "04 · WORKFLOW & INFRASTRUCTURE",
+      "tier_4_badge": "04 · QUY TRÌNH & HẠ TẦNG",
       "tier_4_title": "Tầng Công Cụ, Vận Hành & Thiết Kế",
-      "tier_4_desc": "Kiểm soát mã nguồn Git Flow, tối ưu bundle build, tự động triển khai và thiết kế UI/UX."
+      "tier_4_desc": "Kiểm soát mã nguồn Git Flow, tối ưu gói triển khai, tự động hóa triển khai và thiết kế giao diện."
     },
     "view_all": "Xem tất cả công nghệ"
   },
@@ -168,22 +172,23 @@
     "subtitle": "Kinh nghiệm",
     "title": "Quá Trình Làm Việc",
     "description": "Các cột mốc công tác thực tế và vai trò đảm nhiệm tại doanh nghiệp.",
+    "active_label": "Hành trình nghề nghiệp",
     "present": "Hiện tại",
     "items": [
       {
-        "role": "Lập trình viên Thiết kế Website",
+        "role": "Lập trình viên thiết kế trang web",
         "company": "Kiều Gia Media",
         "period": "10/2026 – 12/2026",
         "type": "Toàn thời gian",
-        "summary": "Thiết kế và phát triển website cho doanh nghiệp, tối ưu chuẩn SEO, giao diện responsive và hiệu suất tải trang.",
+        "summary": "Thiết kế và phát triển website cho doanh nghiệp, tối ưu chuẩn SEO, giao diện thích ứng mọi thiết bị và hiệu suất tải trang.",
         "tech": "HTML5, CSS3, JavaScript, PHP"
       },
       {
-        "role": "Lập trình viên Web & Kỹ thuật Sự kiện",
+        "role": "Lập trình viên trang web & Kỹ thuật sự kiện",
         "company": "GTO Media",
         "period": "06/2026 – 09/2026",
         "type": "Toàn thời gian",
-        "summary": "Phát triển Landing Page, nâng cấp và bảo trì website công ty; hỗ trợ kỹ thuật và xử lý sự cố trực tiếp tại sự kiện.",
+        "summary": "Phát triển trang chiến dịch, nâng cấp và bảo trì website công ty; hỗ trợ kỹ thuật và xử lý sự cố trực tiếp tại sự kiện.",
         "tech": "PHP, Laravel, ReactJS, JavaScript, MySQL, RESTful API"
       },
       {
@@ -202,8 +207,14 @@
     "title": "Dự Án Đã Làm",
     "description": "Các sản phẩm web và ứng dụng di động do mình trực tiếp thiết kế và lập trình.",
     "all_badge": "Dự án hoàn thiện",
+    "featured_badge": "Dự án tiêu biểu",
     "page_intro": "Các sản phẩm web và ứng dụng di động do mình trực tiếp thiết kế và lập trình.",
     "other_title": "Các Dự Án Khác",
+    "aria": {
+      "previous": "Dự án trước",
+      "next": "Dự án tiếp theo"
+    },
+    "loading_details": "Đang tải chi tiết dự án",
     "badges": {
       "featured": "Tiêu biểu",
       "project": "Dự án"
@@ -213,149 +224,150 @@
       "technologies": "Công nghệ sử dụng",
       "view_details": "Xem chi tiết dự án",
       "screenshots": "Giao diện chi tiết",
+      "screenshot_alt": "Ảnh chụp giao diện dự án",
       "features": "Chức năng chính"
     },
     "items": {
       "1": {
-        "title": "Dino Péo Portfolio",
-        "short_title": "Dino Péo Portfolio",
-        "category": "Portfolio cá nhân",
-        "description": "Website hồ sơ cá nhân giới thiệu năng lực lập trình và sản phẩm thực tế, tích hợp hiệu ứng tương tác 3D và chuyển đổi đa ngôn ngữ.",
+        "title": "Hồ Sơ Lập Trình Viên",
+        "short_title": "Hồ Sơ Cá Nhân",
+        "category": "Website Cá Nhân",
+        "description": "Website hồ sơ cá nhân được xây dựng nhằm giới thiệu nền tảng, kỹ năng kỹ thuật và các dự án phát triển của mình. Trang web có bố cục thích ứng mọi thiết bị, các yếu tố tương tác và nội dung song ngữ Việt – Anh.",
         "case_study": {
           "sections": [
             {
-              "heading": "Giao diện & Trải nghiệm tương tác",
-              "content": "• Bầu trời sao 2D Canvas chuyển động theo chuột, tự động tối ưu để tiết kiệm pin trên điện thoại.\\n• Xem trước cuộn dọc: Rê chuột vào card dự án để lướt xem toàn bộ trang web trực quan từ đầu đến cuối.\\n• Chuyển đổi ngôn ngữ Tiếng Việt – Tiếng Anh tức thì, tự động ghi nhớ cài đặt của người dùng."
+              "heading": "Giao diện & Tương tác",
+              "content": "Xây dựng giao diện thích ứng với các chuyển cảnh có hoạt ảnh, xem trước dự án tương tác và hiệu ứng hình ảnh giúp việc điều hướng và trình bày trực quan hơn."
             },
             {
-              "heading": "Tính năng liên hệ & Trình bày kỹ năng",
-              "content": "• Form gửi thư trực tiếp: Người dùng gửi thông điệp và nhận phản hồi trực tiếp qua EmailJS.\\n• Cây công nghệ tương tác: Phân chia hệ kỹ năng phân tầng theo giao diện, máy chủ, dữ liệu và vận hành.\\n• Báo cáo hoạt động mã nguồn: Tự động tổng hợp dữ liệu đóng góp từ tài khoản GitHub."
+              "heading": "Thông tin cá nhân & Tích hợp",
+              "content": "Sắp xếp kỹ năng kỹ thuật, thông tin dự án và kinh nghiệm nghề nghiệp cùng khả năng hỗ trợ song ngữ, biểu mẫu liên hệ EmailJS và tích hợp hoạt động GitHub."
             }
           ]
         }
       },
       "3": {
-        "title": "Website Nhà Hàng & Đặt Món",
-        "short_title": "Website Nhà Hàng",
-        "category": "Đặt món & Nhà hàng",
-        "description": "Website ẩm thực và đặt bàn trực tuyến, cung cấp thực đơn chi tiết theo nhóm món và hệ thống tiếp nhận đặt bàn nhanh chóng.",
+        "title": "Nhà Hàng",
+        "short_title": "Nhà Hàng",
+        "category": "Website doanh nghiệp",
+        "description": "Website nhà hàng được thiết kế để giới thiệu thực đơn, trình bày các món ăn và cho phép khách hàng đặt bàn trực tuyến.",
         "case_study": {
           "sections": [
             {
-              "heading": "Khám phá thực đơn ẩm thực",
-              "content": "• Thực đơn phân nhóm rõ ràng: Khai vị, món chính, món nướng, tráng miệng và đồ uống.\\n• Xem chi tiết từng món ăn gồm thành phần nguyên liệu, mức giá và hình ảnh thực tế."
+              "heading": "Thực đơn & Thông tin món ăn",
+              "content": "Phân loại món ăn theo nhóm và hiển thị thông tin chi tiết từng món, giúp khách hàng khám phá thực đơn nhà hàng."
             },
             {
-              "heading": "Hệ thống đặt bàn trực tuyến",
-              "content": "• Form đặt bàn nhanh: Chọn ngày giờ dùng bữa, số lượng người và gửi yêu cầu đặc biệt.\\n• Bản đồ chỉ đường vị trí nhà hàng và nút gọi điện đặt tiệc trực tiếp trên giao diện."
+              "heading": "Đặt bàn trực tuyến",
+              "content": "Cung cấp biểu mẫu đặt bàn để khách hàng gửi ngày, giờ, số lượng khách và các yêu cầu bổ sung mong muốn."
             }
           ]
         }
       },
       "4": {
-        "title": "ThoiTiet24h — Xem Thời Tiết",
-        "short_title": "ThoiTiet24h",
-        "category": "Ứng dụng thời tiết",
-        "description": "Ứng dụng tra cứu thông tin thời tiết trực tuyến, cung cấp dữ liệu khí tượng chuẩn xác theo thời gian thực cho mọi tỉnh thành.",
+        "title": "Ứng Dụng Thời Tiết",
+        "short_title": "Thời Tiết",
+        "category": "Ứng dụng Web",
+        "description": "Ứng dụng thời tiết cung cấp điều kiện thời tiết hiện tại và dự báo cho nhiều địa điểm, giúp người dùng nhanh chóng nắm bắt thông tin thời tiết cần thiết.",
         "case_study": {
           "sections": [
             {
-              "heading": "Tra cứu & Dữ liệu thời tiết tức thì",
-              "content": "• Tìm kiếm thời tiết theo tên thành phố hoặc tự động nhận diện vị trí hiện tại của người dùng.\\n• Hiển thị đầy đủ thông số môi trường: Nhiệt độ, độ ẩm, tốc độ gió, chỉ số UV và áp suất không khí."
+              "heading": "Thời tiết hiện tại & Tìm kiếm địa điểm",
+              "content": "Tìm kiếm địa điểm và xem thông tin thời tiết hiện tại, gồm nhiệt độ, độ ẩm, tốc độ gió, chỉ số UV và áp suất không khí."
             },
             {
-              "heading": "Dự báo chi tiết theo giờ & theo ngày",
-              "content": "• Dự báo chi tiết thời tiết 24 giờ tiếp theo theo từng khung giờ trong ngày.\\n• Dự báo xu hướng thời tiết 7 ngày tới với biểu đồ trực quan, giúp người dùng chủ động lịch trình."
+              "heading": "Dự báo & Trực quan hóa thời tiết",
+              "content": "Hiển thị dự báo theo giờ và 7 ngày với biểu đồ thời tiết, giúp theo dõi diễn biến thời tiết dễ dàng hơn."
             }
           ]
         }
       },
       "5": {
-        "title": "DinoCine — Kho Phim Trực Tuyến",
+        "title": "DinoCine",
         "short_title": "DinoCine",
-        "category": "Kho phim trực tuyến",
-        "description": "Nền tảng tra cứu và khám phá điện ảnh kết nối trực tiếp với TMDB API, cung cấp dữ liệu hàng ngàn bộ phim bom tấn.",
+        "category": "Website giải trí",
+        "description": "Website khám phá phim sử dụng API TMDB, cung cấp bộ sưu tập phim, chức năng tìm kiếm và thông tin chi tiết về các bộ phim.",
         "case_study": {
           "sections": [
             {
-              "heading": "Khám phá danh mục điện ảnh",
-              "content": "• Phân loại phim phong phú: Phim đang chiếu rạp, phim thịnh hành (Trending) và phim được đánh giá cao.\\n• Tìm kiếm phim theo tên, lọc theo thể loại (Hành động, Viễn tưởng, Hoạt hình, Kinh dị)."
+              "heading": "Khám phá phim",
+              "content": "Truy xuất bộ sưu tập phim từ TMDB, duyệt phim thịnh hành và đánh giá cao, tìm phim theo tên hoặc thể loại."
             },
             {
-              "heading": "Thông tin chi tiết & Xem Trailer",
-              "content": "• Xem thông tin chi tiết: Tóm tắt cốt truyện, điểm IMDb, thời lượng, đạo diễn và dàn diễn viên.\\n• Xem video trailer chính thức từ YouTube trực tiếp trên giao diện mà không cần chuyển trang."
+              "heading": "Chi tiết phim",
+              "content": "Hiển thị thông tin phim, đánh giá, ngày phát hành, thời lượng, dàn diễn viên và các đoạn giới thiệu."
             }
           ]
         }
       },
       "6": {
-        "title": "DinoStore — Cửa Hàng Online",
+        "title": "DinoStore",
         "short_title": "DinoStore",
-        "category": "Cửa hàng online",
-        "description": "Cửa hàng thời trang trực tuyến với giao diện tối giản, tập trung vào trải nghiệm lựa chọn mẫu mã và mua sắm tiện lợi.",
+        "category": "Website thương mại điện tử",
+        "description": "Website thương mại điện tử thời trang với các tính năng duyệt sản phẩm, xem chi tiết sản phẩm, quản lý giỏ hàng và giao diện thanh toán trực tuyến.",
         "case_study": {
           "sections": [
             {
-              "heading": "Trải nghiệm mua sắm & Lọc sản phẩm",
-              "content": "• Danh mục thời trang phong phú, hỗ trợ lọc nhanh theo kích cỡ (Size S/M/L/XL) và màu sắc.\\n• Thư viện ảnh sản phẩm đa góc chụp kèm hướng dẫn chọn kích cỡ chuẩn cho từng dáng người."
+              "heading": "Danh mục sản phẩm",
+              "content": "Hiển thị sản phẩm thời trang với thông tin chi tiết, hình ảnh, lựa chọn kích cỡ và màu sắc cùng chức năng lọc."
             },
             {
-              "heading": "Giỏ hàng & Thanh toán đơn hàng",
-              "content": "• Giỏ hàng lưu trữ tự động trên trình duyệt (LocalStorage), không bị mất sản phẩm khi tải lại trang.\\n• Form đặt mua tinh gọn, xác nhận thông tin nhận hàng và phương thức giao hàng nhanh chóng."
+              "heading": "Giỏ hàng & Thanh toán",
+              "content": "Thực hiện các thao tác giỏ hàng với bộ nhớ trình duyệt để lưu sản phẩm đã chọn và cung cấp giao diện gửi đơn hàng."
             }
           ]
         }
       },
       "7": {
-        "title": "DinoBot — Bot Quản Lý Discord",
-        "short_title": "DinoBot Discord",
-        "category": "Bot quản lý Discord",
-        "description": "Bot tiện ích quản trị và giải trí dành cho máy chủ Discord, tích hợp hệ thống lệnh tự động hóa và quản lý thành viên.",
+        "title": "DinoBot",
+        "short_title": "DinoBot",
+        "category": "Trợ lý Discord",
+        "description": "Trợ lý Discord được phát triển nhằm hỗ trợ quản trị máy chủ và tương tác cộng đồng thông qua kiểm duyệt tự động, quản lý thành viên, lệnh phát nhạc và các tính năng giải trí.",
         "case_study": {
           "sections": [
             {
-              "heading": "Quản trị & Bảo vệ máy chủ",
-              "content": "• Tự động gửi tin nhắn chào đón thành viên mới và tự động gán vai trò (Auto-role).\\n• Hệ thống kiểm duyệt tin nhắn: Tự động phát hiện, cảnh báo và xóa từ cấm, chống spam tin nhắn."
+              "heading": "Quản trị & Kiểm duyệt máy chủ",
+              "content": "Triển khai tin nhắn chào mừng tự động, quản lý vai trò, lọc từ cấm và chống spam để hỗ trợ quản trị máy chủ."
             },
             {
-              "heading": "Âm nhạc & Mini-game giải trí",
-              "content": "• Phát nhạc trực tuyến theo yêu cầu từ YouTube và SoundCloud trong kênh đàm thoại (Voice).\\n• Bộ lệnh giải trí, mini-game tương tác vui nhộn và trang web tra cứu cú pháp lệnh đầy đủ."
+              "heading": "Lệnh âm nhạc & Giải trí",
+              "content": "Cung cấp lệnh phát nhạc, trò chơi nhỏ tương tác và website đồng hành ghi lại đầy đủ các lệnh của trợ lý."
             }
           ]
         }
       },
       "9": {
-        "title": "Pokédex — Ứng Dụng Mobile",
-        "short_title": "Pokédex Mobile",
+        "title": "Pokédex",
+        "short_title": "Pokédex",
         "category": "Ứng dụng di động",
-        "description": "Ứng dụng di động tra cứu thông tin Pokémon toàn diện xây dựng bằng React Native & Expo, chạy mượt mà trên iOS và Android.",
+        "description": "Ứng dụng di động bách khoa Pokémon xây dựng bằng React Native, giúp người dùng khám phá Pokémon, tìm hiểu đặc điểm và xem thông tin tiến hóa từ dữ liệu PokéAPI.",
         "case_study": {
           "sections": [
             {
-              "heading": "Cơ sở dữ liệu Pokémon toàn diện",
-              "content": "• Tra cứu hơn 800+ loài Pokémon từ PokéAPI với hình ảnh minh họa chất lượng cao.\\n• Xem biểu đồ chỉ số chiến đấu chi tiết: Máu (HP), Tấn công, Phòng thủ, Tốc độ và Tổng điểm."
+              "heading": "Thông tin & Chỉ số Pokémon",
+              "content": "Truy xuất và hiển thị dữ liệu Pokémon, gồm hình ảnh, hệ, khả năng và chỉ số chiến đấu chi tiết."
             },
             {
-              "heading": "Tìm kiếm & Chuỗi tiến hóa",
-              "content": "• Tìm kiếm nhanh theo tên hoặc số thứ tự, lọc theo hệ nguyên tố (Lửa, Nước, Cỏ, Sấm sét,...).\\n• Sơ đồ chuỗi tiến hóa trực quan, hiển thị điều kiện và cấp độ tiến hóa của từng loài."
+              "heading": "Tìm kiếm & Tiến hóa",
+              "content": "Tìm Pokémon theo tên hoặc mã số, lọc theo hệ và khám phá chuỗi tiến hóa."
             }
           ]
         }
       },
       "10": {
-        "title": "LinkSnap — Rút Gọn Link & Bio",
+        "title": "LinkSnap",
         "short_title": "LinkSnap",
-        "category": "Rút gọn link & Bio",
-        "description": "Nền tảng web rút gọn liên kết thông minh và tạo trang Bio cá nhân, tích hợp hệ thống đo lường lượt nhấp chi tiết.",
+        "category": "Ứng dụng Web toàn diện",
+        "description": "Ứng dụng web quản lý và chia sẻ liên kết, kết hợp rút gọn đường dẫn, trang cá nhân tùy biến, tạo mã QR và theo dõi hiệu suất liên kết.",
         "case_study": {
           "sections": [
             {
-              "heading": "Rút gọn link & Mã QR tự động",
-              "content": "• Rút gọn liên kết siêu tốc, hỗ trợ đặt tên đuôi tùy chỉnh theo ý muốn (Custom Alias).\\n• Tự động tạo mã QR chất lượng cao cho mọi link rút gọn để chia sẻ và quét trên điện thoại."
+              "heading": "Liên kết rút gọn & Mã QR",
+              "content": "Tạo đường dẫn rút gọn với tên đuôi tùy chỉnh, tự động tạo mã QR và quản lý các liên kết đã tạo từ một bảng điều khiển tập trung."
             },
             {
-              "heading": "Trang Bio cá nhân & Báo cáo thống kê",
-              "content": "• Tạo trang cá nhân (Link-in-Bio) tổng hợp các liên kết mạng xã hội chỉ trong 1 phút.\\n• Bảng thống kê chi tiết: Đo lường tổng số lượt nhấp chuột và biểu đồ truy cập theo thời gian thực."
+              "heading": "Trang cá nhân & Phân tích",
+              "content": "Xây dựng trang cá nhân với nhiều liên kết và theo dõi hoạt động liên kết qua thống kê lượt nhấp cùng thông tin khách truy cập."
             }
           ]
         }
@@ -369,7 +381,9 @@
     "title": "Hoạt Động GitHub",
     "description": "Lịch sử đóng góp mã nguồn và tần suất commit trong 12 tháng qua.",
     "view_github": "Mở trang GitHub (@DuyPhatpeo)",
-    "top_contributions": "Kho mã nguồn hoạt động nổi bật:"
+    "top_contributions": "Kho mã nguồn hoạt động nổi bật:",
+    "show_repos": "Hiện kho mã nguồn nổi bật",
+    "hide_repos": "Ẩn kho mã nguồn nổi bật"
   },
   "contact": {
     "tag": "Liên hệ",
@@ -384,6 +398,9 @@
       "email": "Vui lòng nhập địa chỉ email hợp lệ",
       "mobile": "Số điện thoại cần gồm đúng 10 chữ số",
       "message": "Nội dung tin nhắn cần ít nhất 10 ký tự"
+    },
+    "placeholders": {
+      "name": "Nguyễn Văn A"
     },
     "labels": {
       "email": "Email",
@@ -414,6 +431,7 @@
   },
   "footer": {
     "rights": "Thiết kế & phát triển bởi Dino Péo (Trần Duy Phát).",
+    "copyright_name": "Dino Péo (Trần Duy Phát)",
     "built_by": "Thiết kế & phát triển bởi",
     "transmission": "Cuối trang",
     "navigation": "Điều hướng",
@@ -427,8 +445,18 @@
   "loading": {
     "percentage": "%"
   },
+  "a11y": {
+    "main_nav": "Điều hướng chính",
+    "go_home": "Về trang chủ",
+    "logo": "Biểu trưng",
+    "menu_links": "Liên kết menu",
+    "open_menu": "Mở menu điều hướng"
+  },
   "common": {
+    "brand": "Dino Péo",
     "scroll_hint": "Vuốt ngang để xem lịch sử",
+    "scroll_top": "Lên đầu trang",
+    "loading": "Đang tải hồ sơ",
     "links": {
       "source": "Mã nguồn",
       "live": "Xem thực tế"

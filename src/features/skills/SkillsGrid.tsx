@@ -6,12 +6,14 @@ import { skills } from "@constants/skillsData";
 import type { Skill } from "@/types/data";
 import { FiArrowUpRight } from "react-icons/fi";
 import { Badge } from "@/components/ui/badge";
+import { useTranslation } from "react-i18next";
 
 interface LargeSkillCardProps {
   skill: Skill;
 }
 
 const LargeSkillCard: React.FC<LargeSkillCardProps> = ({ skill }) => {
+  const { t } = useTranslation();
   const cardContent = (
     <div className="group relative w-full h-full pt-3.5 sm:pt-4 px-4 sm:px-5 pb-5 sm:pb-6 rounded-2xl sm:rounded-3xl bg-card/75 hover:bg-card border border-border/80 hover:border-primary/60 transition-all duration-300 flex flex-col items-center justify-between text-center min-h-[205px] sm:min-h-[235px] hover:-translate-y-1.5 cursor-pointer overflow-hidden">
       {/* Top Row: Category tag and External Link Arrow */}
@@ -20,7 +22,7 @@ const LargeSkillCard: React.FC<LargeSkillCardProps> = ({ skill }) => {
           variant="outline"
           className="px-2 py-0.5 rounded-md bg-muted/80 text-[10px] font-mono text-muted-foreground uppercase tracking-wider group-hover:text-primary transition-colors border-0"
         >
-          {skill.category}
+          {t(`skills.categories.${skill.category}`, skill.category)}
         </Badge>
         <FiArrowUpRight className="w-4 h-4 text-muted-foreground/30 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200" />
       </div>

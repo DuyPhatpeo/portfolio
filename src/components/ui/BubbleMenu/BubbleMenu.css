@@ -3,14 +3,29 @@
 .bubble-menu {
   left: 0;
   right: 0;
-  top: 1.5rem;
+  top: 0;
+  height: 68px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 0 2rem;
+  padding: 0 1.25rem;
+  background: transparent;
   pointer-events: none;
   z-index: 1001;
+}
+
+@media (min-width: 640px) {
+  .bubble-menu {
+    height: 76px;
+    padding: 0 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .bubble-menu {
+    padding: 0 3rem;
+  }
 }
 
 .bubble-menu.fixed {
@@ -22,22 +37,23 @@
 }
 
 .bubble-menu .bubble {
-  --bubble-size: 52px;
+  --bubble-size: 44px;
   width: var(--bubble-size);
   height: var(--bubble-size);
-  border-radius: 50%;
-  background: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  border-radius: 0.5rem;
+  background: transparent;
+  border: none;
+  box-shadow: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   pointer-events: auto;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.25s ease, color 0.2s ease, opacity 0.2s ease;
 }
 
 .bubble-menu .bubble:hover {
-  transform: scale(1.05);
+  transform: scale(1.04);
+  color: var(--primary, #a8d946) !important;
 }
 
 .bubble-menu .logo-bubble,
@@ -49,8 +65,8 @@
   width: auto;
   min-height: var(--bubble-size);
   height: var(--bubble-size);
-  padding: 0 20px;
-  border-radius: calc(var(--bubble-size) / 2);
+  padding: 0;
+  border-radius: 0.5rem;
   gap: 8px;
   text-decoration: none;
   font: inherit;
@@ -63,7 +79,7 @@
 }
 
 .bubble-menu .bubble-logo {
-  max-height: 60%;
+  max-height: 70%;
   max-width: 100%;
   object-fit: contain;
   display: block;
@@ -72,7 +88,7 @@
 .bubble-menu .logo-content {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   width: auto;
   min-width: 60px;
   height: 100%;
@@ -81,13 +97,13 @@
 .bubble-menu .logo-content > .bubble-logo,
 .bubble-menu .logo-content > img,
 .bubble-menu .logo-content > svg {
-  max-height: 60%;
+  max-height: 70%;
   max-width: 100%;
 }
 
 .bubble-menu .menu-btn {
   border: none;
-  background: #fff;
+  background: transparent;
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -99,14 +115,19 @@
 .bubble-menu .menu-line {
   width: 24px;
   height: 2px;
-  background: #111;
+  background: currentColor;
   border-radius: 2px;
   display: block;
   margin: 0 auto;
   transition:
     transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.2s ease;
   transform-origin: center;
+}
+
+.bubble-menu .menu-btn:hover .menu-line {
+  background: var(--primary, #a8d946) !important;
 }
 
 .bubble-menu .menu-line + .menu-line {
@@ -123,11 +144,7 @@
 
 @media (min-width: 768px) {
   .bubble-menu .bubble {
-    --bubble-size: 54px;
-  }
-
-  .bubble-menu .logo-bubble {
-    padding: 0 22px;
+    --bubble-size: 46px;
   }
 }
 
@@ -139,14 +156,14 @@
   justify-content: center;
   pointer-events: auto;
   z-index: 1000;
-  background: rgba(20, 20, 20, 0.72);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(16, 16, 16, 0.94);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
   isolation: isolate;
 }
 
 :root:not(.dark) .bubble-menu-items {
-  background: rgba(245, 245, 245, 0.78);
+  background: rgba(244, 246, 240, 0.94);
 }
 
 .bubble-menu-items.fixed {
@@ -326,6 +343,20 @@
   outline: none;
 }
 
+.bubble-menu-footer-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  color: rgba(245, 245, 245, 0.7);
+}
+
+.bubble-menu-footer-copy {
+  white-space: nowrap;
+}
+
 .bubble-menu-footer-mail {
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 0.75rem;
@@ -353,8 +384,9 @@
   border-color: #a8d946;
 }
 
+:root:not(.dark) .bubble-menu-footer-meta,
 :root:not(.dark) .bubble-menu-footer-mail {
-  color: rgba(20, 20, 20, 0.65);
+  color: rgba(20, 20, 20, 0.68);
 }
 
 :root:not(.dark) .bubble-menu-footer-mail:hover {
@@ -365,11 +397,14 @@
   .bubble-menu-items {
     align-items: flex-start;
     padding-top: 100px;
-    padding-bottom: 96px;
+    padding-bottom: 120px;
   }
 
   .bubble-menu-footer {
-    padding: 16px 20px 20px;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px 18px;
   }
 
   .bubble-menu-footer-mail {

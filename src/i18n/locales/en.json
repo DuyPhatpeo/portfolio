@@ -28,7 +28,10 @@
     "contact": "Contact",
     "theme": {
       "light": "Light",
-      "dark": "Dark"
+      "dark": "Dark",
+      "switch_to_light": "Switch to light mode",
+      "switch_to_dark": "Switch to dark mode",
+      "toggle": "Toggle theme"
     }
   },
   "cta": {
@@ -39,20 +42,20 @@
   },
   "hero": {
     "tagline": "Tran Duy Phat",
-    "seo_h1": "Trần Duy Phát (Dino Péo) — Frontend & Full-Stack Web and Mobile Developer",
-    "identity": "Dino Péo · Trần Duy Phát",
+    "seo_h1": "Tran Duy Phat (Dino Peo) — Frontend & Full-Stack Web and Mobile Developer",
+    "identity": "Dino Peo · Tran Duy Phat",
     "banner": {
       "greeting": "Hello, I’m",
       "description": "I build <strong>fast, responsive web applications</strong> designed for clarity on every screen.",
       "work": "View Projects",
       "contact": "Contact",
       "resume": "View Résumé",
-      "imageAlt": "3D portrait of Trần Duy Phát (Dino Péo) coding on a laptop",
+      "imageAlt": "3D portrait of Tran Duy Phat (Dino Peo) coding on a laptop",
       "about": "Read Full Profile"
     },
     "description_full": "I design and build modern web platforms and mobile applications centered on fast response times, intuitive layouts, and dependable day-to-day performance for both businesses and end users.",
     "greeting": "Hello, I am",
-    "title": "DINO PÉO",
+    "title": "DINO PEO",
     "subtitle": "",
     "roles": [
       "Frontend Developer",
@@ -70,6 +73,7 @@
   },
   "about": {
     "eyebrow": "ABOUT ME",
+    "real_name": "Tran Duy Phat",
     "subtitle": "Profile",
     "title": "Background & Philosophy",
     "lead": "Based in Nha Trang, Vietnam, I focus on turning complex operational and product requirements into clean, approachable, and resilient digital software.",
@@ -95,7 +99,7 @@
         "desc": "Structured codebase, Git Flow discipline, scalable and easy to maintain."
       }
     },
-    "arrow_text": "Dino Péo (Trần Duy Phát) ✨"
+    "arrow_text": "Dino Peo (Tran Duy Phat) ✨"
   },
   "whatIDo": {
     "title": "Capabilities & Solutions",
@@ -168,6 +172,7 @@
     "subtitle": "Experience",
     "title": "Work History",
     "description": "Professional milestones and engineering roles across organizations.",
+    "active_label": "Active Career",
     "present": "Present",
     "items": [
       {
@@ -202,8 +207,14 @@
     "title": "Selected Projects",
     "description": "Web platforms and mobile apps designed and engineered end-to-end.",
     "all_badge": "Completed Works",
+    "featured_badge": "Featured Works",
     "page_intro": "Web platforms and mobile apps designed and engineered end-to-end.",
     "other_title": "More Projects",
+    "aria": {
+      "previous": "Previous project",
+      "next": "Next project"
+    },
+    "loading_details": "Loading project details",
     "badges": {
       "featured": "Featured",
       "project": "Project"
@@ -213,149 +224,150 @@
       "technologies": "Built With",
       "view_details": "View Project Details",
       "screenshots": "Full Interface Preview",
+      "screenshot_alt": "Project Screenshot",
       "features": "Key Features"
     },
     "items": {
       "1": {
-        "title": "Dino Péo Portfolio",
-        "short_title": "Dino Péo Portfolio",
-        "category": "Personal Portfolio",
-        "description": "Personal developer portfolio presenting technical skills and completed works with interactive visual effects and instant bilingual switching.",
+        "title": "Developer Portfolio",
+        "short_title": "My Portfolio",
+        "category": "Personal Website",
+        "description": "A personal portfolio built to introduce my background, technical skills, and development projects. The website features a responsive layout, interactive elements, and bilingual content in Vietnamese and English.",
         "case_study": {
           "sections": [
             {
-              "heading": "Interactive Experience & Visuals",
-              "content": "• Interactive 2D Canvas starfield reacting to cursor movement, auto-optimized to conserve mobile battery.\\n• Vertical Scroll Preview: Live hover scroll on project cards allowing visitors to preview full interfaces without navigating away.\\n• Instant Bilingual Localization: Seamless switching between Vietnamese and English, auto-persisting user preference."
+              "heading": "Interface & Interaction",
+              "content": "Developed a responsive interface with animated transitions, interactive project previews, and visual effects to improve navigation and presentation."
             },
             {
-              "heading": "Contact & Architecture Showcase",
-              "content": "• Direct Contact Form: Send messages directly to personal inbox via EmailJS with instant status alerts.\\n• Architectural Bento Stack: Interactive skill grouping by Client, Server, Database, and DevOps layers.\\n• Open Source Activity: Real-time commit history and contributions fetched from GitHub."
+              "heading": "Personal Information & Integration",
+              "content": "Organized technical skills, project information, and professional experience with bilingual support, an EmailJS contact form, and GitHub activity integration."
             }
           ]
         }
       },
       "3": {
-        "title": "Restaurant & Ordering Web",
-        "short_title": "Restaurant Web",
-        "category": "Restaurant & Ordering",
-        "description": "Culinary showcase and online reservation website featuring a categorised menu and rapid table booking system.",
+        "title": "Restaurant",
+        "short_title": "Restaurant",
+        "category": "Business Website",
+        "description": "A restaurant website designed to showcase the menu, present food offerings, and allow customers to make table reservations online.",
         "case_study": {
           "sections": [
             {
-              "heading": "Menu Exploration",
-              "content": "• Categorised menu: Appetizers, Main Courses, Grilled dishes, Desserts, and Beverages.\\n• Detailed dish previews with ingredients, pricing, and high-resolution photography."
+              "heading": "Menu & Dish Information",
+              "content": "Organize food items into different categories and display detailed dish information, helping customers explore the restaurant's menu."
             },
             {
-              "heading": "Online Reservation",
-              "content": "• Quick booking form: Select dining date, time, party size, and special requests.\\n• Integrated location map and direct phone ordering buttons."
+              "heading": "Online Table Reservation",
+              "content": "Provide a reservation form where customers can submit their preferred date, time, number of guests, and additional requests."
             }
           ]
         }
       },
       "4": {
-        "title": "ThoiTiet24h — Weather App",
-        "short_title": "ThoiTiet24h",
-        "category": "Weather App",
-        "description": "Live weather forecast platform providing accurate real-time meteorological data for cities and provinces.",
+        "title": "Weather Application",
+        "short_title": "Weather App",
+        "category": "Web Application",
+        "description": "A weather application that provides current weather conditions and forecasts for different locations, helping users quickly access essential weather information.",
         "case_study": {
           "sections": [
             {
-              "heading": "Real-Time Weather Queries",
-              "content": "• Search weather by city name or automatic browser geolocation detection.\\n• Complete environmental indicators: Temperature, humidity, wind velocity, UV index, and atmospheric pressure."
+              "heading": "Current Weather & Location Search",
+              "content": "Search for locations and view current weather information, including temperature, humidity, wind speed, UV index, and atmospheric pressure."
             },
             {
-              "heading": "Hourly & Multi-Day Forecasts",
-              "content": "• Detailed 24-hour hourly outlook displaying weather trends throughout the day.\\n• 7-day extended forecast with visual temperature charts for proactive scheduling."
+              "heading": "Weather Forecast & Visualization",
+              "content": "Display hourly and 7-day forecasts with weather charts, making changes in weather conditions easier to follow."
             }
           ]
         }
       },
       "5": {
-        "title": "DinoCine — Online Movie Hub",
+        "title": "DinoCine",
         "short_title": "DinoCine",
-        "category": "Online Cinema",
-        "description": "Film discovery and lookup platform connected to TMDB API, offering rich metadata for thousands of cinema releases.",
+        "category": "Entertainment Website",
+        "description": "A movie discovery website powered by the TMDB API, providing access to movie collections, search functionality, and detailed information about films.",
         "case_study": {
           "sections": [
             {
-              "heading": "Movie Catalog & Discovery",
-              "content": "• Curated sections: Now Playing in theatres, Trending weekly, and Top Rated classics.\\n• Keyword search and genre filtering (Action, Sci-Fi, Animation, Horror)."
+              "heading": "Movie Discovery",
+              "content": "Retrieve movie collections from TMDB, browse trending and top-rated films, and search for movies by title or genre."
             },
             {
-              "heading": "Metadata & Trailer Streaming",
-              "content": "• In-depth movie overviews, IMDb ratings, runtime, directors, and full cast lists.\\n• Stream official YouTube video trailers directly within the web interface."
+              "heading": "Movie Details",
+              "content": "Display movie information, ratings, release dates, runtime, cast details, and available trailers."
             }
           ]
         }
       },
       "6": {
-        "title": "DinoStore — Online Shop",
+        "title": "DinoStore",
         "short_title": "DinoStore",
-        "category": "Online Shop",
-        "description": "Minimalist fashion retail web app focused on streamlined apparel browsing and frictionless cart ordering.",
+        "category": "E-commerce Website",
+        "description": "A fashion e-commerce website featuring product browsing, product details, shopping cart management, and an online checkout interface.",
         "case_study": {
           "sections": [
             {
-              "heading": "Apparel Browsing & Sizing",
-              "content": "• Categorised collection with fast filtering by size (S/M/L/XL) and colorways.\\n• Multi-angle product imagery paired with body measurement sizing guides."
+              "heading": "Product Catalog",
+              "content": "Display fashion products with detailed information, product images, size and color options, and filtering functionality."
             },
             {
-              "heading": "Cart & Checkout",
-              "content": "• LocalStorage cart persistence preserving selected items across page reloads.\\n• Streamlined checkout form capturing delivery address and order details."
+              "heading": "Shopping Cart & Checkout",
+              "content": "Implement shopping cart operations with LocalStorage to preserve selected items and provide an interface for submitting orders."
             }
           ]
         }
       },
       "7": {
-        "title": "DinoBot — Discord Utility Bot",
-        "short_title": "DinoBot Discord",
+        "title": "DinoBot",
+        "short_title": "DinoBot",
         "category": "Discord Bot",
-        "description": "Administration and entertainment bot for Discord communities, featuring automated moderation and member management.",
+        "description": "A Discord bot developed to support server administration and community interaction through automated moderation, member management, music commands, and entertainment features.",
         "case_study": {
           "sections": [
             {
-              "heading": "Server Moderation & Safety",
-              "content": "• Automated newcomer greeting messages and instant auto-role assignment.\\n• Message filtering: Auto-detect and purge profanity, antispam defense rules."
+              "heading": "Server Administration & Moderation",
+              "content": "Implement automated welcome messages, role management, prohibited word filtering, and spam prevention to support server administration."
             },
             {
-              "heading": "Music & Entertainment",
-              "content": "• On-demand music playback from YouTube and SoundCloud in voice channels.\\n• Fun interactive mini-games and a dedicated web landing page for command syntax."
+              "heading": "Music & Entertainment Commands",
+              "content": "Provide music playback commands, interactive mini-games, and a companion website documenting the bot's available commands."
             }
           ]
         }
       },
       "9": {
-        "title": "Pokédex — Mobile App",
-        "short_title": "Pokédex Mobile",
-        "category": "Mobile App",
-        "description": "Comprehensive mobile Pokédex app developed with React Native & Expo, running smoothly on iOS and Android.",
+        "title": "Pokédex",
+        "short_title": "Pokédex",
+        "category": "Mobile Application",
+        "description": "A Pokémon encyclopedia mobile application built with React Native, allowing users to discover Pokémon, explore their characteristics, and view evolution information using data from PokéAPI.",
         "case_study": {
           "sections": [
             {
-              "heading": "Extensive PokéAPI Database",
-              "content": "• Explore 800+ Pokémon species with official high-res artwork.\\n• Stat radar charts: HP, Attack, Defense, Special Attack, Special Defense, and Speed."
+              "heading": "Pokémon Information & Statistics",
+              "content": "Retrieve and display Pokémon data, including images, types, abilities, and detailed combat statistics."
             },
             {
-              "heading": "Search & Evolution Tracking",
-              "content": "• Instant search by name or ID, elemental type filtering (Fire, Water, Grass, Electric).\\n• Visual evolution chain diagrams showing level and item evolutionary conditions."
+              "heading": "Search & Evolution",
+              "content": "Find Pokémon by name or ID, filter entries by type, and explore their evolution chains."
             }
           ]
         }
       },
       "10": {
-        "title": "LinkSnap — URL & Bio Shortener",
+        "title": "LinkSnap",
         "short_title": "LinkSnap",
-        "category": "Link Shortener & Bio",
-        "description": "Smart URL shortener and custom Bio link platform with automated QR generation and live click analytics.",
+        "category": "Full-stack Application",
+        "description": "A web application for managing and sharing links, combining URL shortening, customizable Bio pages, QR code generation, and link performance tracking.",
         "case_study": {
           "sections": [
             {
-              "heading": "Rapid Link Shortening & QR",
-              "content": "• Instant URL compression with custom alias branding.\\n• Auto-generated high-resolution QR codes for physical scan-to-open distribution."
+              "heading": "Short Links & QR Codes",
+              "content": "Create shortened URLs with custom aliases, generate QR codes automatically, and manage created links from a centralized dashboard."
             },
             {
-              "heading": "Bio Page & Live Analytics",
-              "content": "• 1-minute Link-in-Bio mobile landing page aggregating social links.\\n• Real-time analytics dashboard tracking total clicks and device distributions."
+              "heading": "Bio Pages & Analytics",
+              "content": "Build personalized Bio pages with multiple links and monitor link activity through click statistics and visitor information."
             }
           ]
         }
@@ -369,7 +381,9 @@
     "title": "GitHub Activity",
     "description": "Open-source contributions and commit consistency over the past 12 months.",
     "view_github": "Open GitHub (@DuyPhatpeo)",
-    "top_contributions": "Active repositories:"
+    "top_contributions": "Active repositories:",
+    "show_repos": "Show top repositories",
+    "hide_repos": "Hide top repositories"
   },
   "contact": {
     "tag": "Contact",
@@ -384,6 +398,9 @@
       "email": "Please enter a valid email address",
       "mobile": "Phone number must contain 10 digits",
       "message": "Message must be at least 10 characters"
+    },
+    "placeholders": {
+      "name": "John Doe"
     },
     "labels": {
       "email": "Email",
@@ -413,7 +430,8 @@
     }
   },
   "footer": {
-    "rights": "Designed & built by Dino Péo (Trần Duy Phát).",
+    "rights": "Designed & built by Dino Peo (Tran Duy Phat).",
+    "copyright_name": "Dino Peo (Tran Duy Phat)",
     "built_by": "Designed & built by",
     "transmission": "End of page",
     "navigation": "Navigation",
@@ -427,8 +445,18 @@
   "loading": {
     "percentage": "%"
   },
+  "a11y": {
+    "main_nav": "Main navigation",
+    "go_home": "Go to homepage",
+    "logo": "Logo",
+    "menu_links": "Menu links",
+    "open_menu": "Toggle navigation menu"
+  },
   "common": {
+    "brand": "Dino Peo",
     "scroll_hint": "Swipe horizontally to view history",
+    "scroll_top": "Scroll to top",
+    "loading": "Loading portfolio",
     "links": {
       "source": "Source Code",
       "live": "Live Demo"
