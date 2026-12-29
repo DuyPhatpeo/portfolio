@@ -53,6 +53,8 @@
   border-radius: calc(var(--bubble-size) / 2);
   gap: 8px;
   text-decoration: none;
+  font: inherit;
+  cursor: pointer;
 }
 
 .bubble-menu .toggle-bubble {
@@ -137,13 +139,13 @@
   justify-content: center;
   pointer-events: auto;
   z-index: 1000;
-  background: rgba(17, 18, 28, 0.76);
+  background: rgba(10, 10, 10, 0.8);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
 
 :root:not(.dark) .bubble-menu-items {
-  background: rgba(240, 242, 245, 0.85);
+  background: rgba(245, 245, 245, 0.92);
 }
 
 .bubble-menu-items.fixed {
@@ -256,6 +258,14 @@
   .bubble-menu-items .pill-link:active {
     transform: rotate(var(--item-rot)) scale(0.96);
   }
+
+  .bubble-menu-items .pill-link.is-active {
+    transform: rotate(var(--item-rot));
+    background: #a8d946;
+    color: #0a0a0a;
+    border-color: #a8d946;
+    box-shadow: 0 10px 30px -6px rgba(168, 217, 70, 0.35);
+  }
 }
 
 .bubble-menu-items .pill-link .pill-label {
@@ -298,5 +308,11 @@
 
   .bubble-menu-items .pill-link:active {
     transform: scale(0.96);
+  }
+
+  .bubble-menu-items .pill-link.is-active {
+    background: #a8d946;
+    color: #0a0a0a;
+    border-color: #a8d946;
   }
 }

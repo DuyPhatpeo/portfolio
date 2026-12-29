@@ -17,6 +17,7 @@ export interface BubbleMenuItem {
   rotation?: number;
   hoverStyles?: BubbleMenuItemHoverStyles;
   onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+  active?: boolean;
 }
 
 export interface BubbleMenuProps {
@@ -34,6 +35,7 @@ export interface BubbleMenuProps {
   staggerDelay?: number;
   rightControls?: ReactNode;
   desktopOnly?: boolean;
+  onLogoClick?: () => void;
 }
 
 const DEFAULT_ITEMS: BubbleMenuItem[] = [
@@ -81,7 +83,8 @@ export default function BubbleMenu({
   animationDuration = 0.5,
   staggerDelay = 0.12,
   rightControls,
-  desktopOnly = false
+  desktopOnly = false,
+  onLogoClick
 }: BubbleMenuProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showOverlay, setShowOverlay] = useState(false);
@@ -225,11 +228,28 @@ export default function BubbleMenu({
   return (
     <>
       <nav className={containerClassName} style={style} aria-label="Main navigation">
-        <div className="bubble logo-bubble" aria-label="Logo" style={{ background: menuBg }}>
-          <span className="logo-content">
-            {typeof logo === 'string' ? <img src={logo} alt="Logo" className="bubble-logo" /> : logo}
-          </span>
-        </div>
+        {onLogoClick ? (
+          <button
+            type="button"
+            className="bubble logo-bubble"
+            aria-label="Go to homepage"
+            onClick={() => {
+              handleClose();
+              onLogoClick();
+            }}
+            style={{ background: menuBg, color: menuContentColor }}
+          >
+            <span className="logo-content">
+              {typeof logo === 'string' ? <img src={logo} alt="Logo" className="bubble-logo" /> : logo}
+            </span>
+          </button>
+        ) : (
+          <div className="bubble logo-bubble" aria-label="Logo" style={{ background: menuBg }}>
+            <span className="logo-content">
+              {typeof logo === 'string' ? <img src={logo} alt="Logo" className="bubble-logo" /> : logo}
+            </span>
+          </div>
+        )}
 
         <div className="flex items-center gap-2 pointer-events-auto">
           {rightControls}
@@ -273,7 +293,8 @@ export default function BubbleMenu({
                     handleClose();
                   }}
                   aria-label={item.ariaLabel || item.label}
-                  className="pill-link"
+                  aria-current={item.active ? "true" : undefined}
+                  className={`pill-link${item.active ? " is-active" : ""}`}
                   style={
                     {
                       '--item-rot': `${item.rotation ?? 0}deg`,

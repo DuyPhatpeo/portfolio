@@ -12,8 +12,8 @@ export type SectionId = (typeof SECTION_IDS)[number];
 
 /** Ordered section pills shown in the header menu. */
 export const MENU_SECTIONS: SectionId[] = [
+  "home",
   "about",
-  "skills",
   "projects",
   "contact",
 ];
