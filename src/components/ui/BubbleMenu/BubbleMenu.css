@@ -139,13 +139,12 @@
   justify-content: center;
   pointer-events: auto;
   z-index: 1000;
-  background: rgba(10, 10, 10, 0.8);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: #141414;
+  isolation: isolate;
 }
 
 :root:not(.dark) .bubble-menu-items {
-  background: rgba(245, 245, 245, 0.92);
+  background: #f5f5f5;
 }
 
 .bubble-menu-items.fixed {
