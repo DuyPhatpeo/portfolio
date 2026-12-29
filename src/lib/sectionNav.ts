@@ -12,17 +12,14 @@ export type SectionId = (typeof SECTION_IDS)[number];
 
 /** Ordered section pills shown in the header menu. */
 export const MENU_SECTIONS: SectionId[] = [
-  "home",
   "about",
   "skills",
-  "experience",
   "projects",
-  "activity",
   "contact",
 ];
 
 /** Sections that can be used as scroll-spy targets (excludes "home"). */
-export const SPY_SECTIONS = SECTION_IDS.filter(
+export const SPY_SECTIONS = MENU_SECTIONS.filter(
   (id): id is Exclude<SectionId, "home"> => id !== "home"
 );
 
