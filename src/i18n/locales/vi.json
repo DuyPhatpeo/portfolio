@@ -324,24 +324,6 @@
           ]
         }
       },
-      "8": {
-        "title": "ShopFSTYLE — Web Thời Trang",
-        "short_title": "ShopFSTYLE",
-        "category": "Web thời trang",
-        "description": "Hệ thống website thương mại điện tử hoàn chỉnh viết bằng PHP & MySQL, gồm giao diện mua sắm và trang quản trị Admin.",
-        "case_study": {
-          "sections": [
-            {
-              "heading": "Giao diện khách hàng mua sắm",
-              "content": "• Duyệt sản phẩm theo danh mục thời trang, chọn màu sắc và kích cỡ theo ý muốn.\\n• Quản lý giỏ hàng, đặt mua trực tuyến và xem lại lịch sử đơn hàng đã đặt."
-            },
-            {
-              "heading": "Trang quản trị (Admin Dashboard)",
-              "content": "• Quản lý sản phẩm: Thêm mới, chỉnh sửa thông tin, giá bán, ảnh chụp và số lượng tồn kho.\\n• Quản lý đơn đặt hàng: Cập nhật trạng thái xử lý đơn (Chờ duyệt, Đang giao, Đã giao) và thống kê."
-            }
-          ]
-        }
-      },
       "9": {
         "title": "Pokédex — Ứng Dụng Mobile",
         "short_title": "Pokédex Mobile",

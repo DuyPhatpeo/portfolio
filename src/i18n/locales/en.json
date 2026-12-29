@@ -324,24 +324,6 @@
           ]
         }
       },
-      "8": {
-        "title": "ShopFSTYLE — Fashion E-Commerce",
-        "short_title": "ShopFSTYLE",
-        "category": "Fashion Web",
-        "description": "Complete e-commerce platform built with PHP & MySQL, featuring customer shopping flows and an Admin dashboard.",
-        "case_study": {
-          "sections": [
-            {
-              "heading": "Customer Shopping Experience",
-              "content": "• Browse apparel by categories, select color/size variations, and add to cart.\\n• Order placement and customer purchase history tracking."
-            },
-            {
-              "heading": "Admin Management Dashboard",
-              "content": "• Product inventory management: Add, edit, remove products, stock levels, and prices.\\n• Order processing pipeline: Update status (Pending, Shipping, Delivered) and sales reports."
-            }
-          ]
-        }
-      },
       "9": {
         "title": "Pokédex — Mobile App",
         "short_title": "Pokédex Mobile",

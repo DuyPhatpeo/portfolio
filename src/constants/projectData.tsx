@@ -2,6 +2,7 @@ import type { Project } from "../types/data";
 import { TECH } from "./technologies";
 
 export const projects: Project[] = [
+  // Featured Projects
   {
     id: 1,
     image: "/assets/projects/portfolio.webp",
@@ -34,15 +35,7 @@ export const projects: Project[] = [
     reverse: false,
   },
 
-  // Other Projects
-  {
-    id: 9,
-    image: "/assets/projects/pokedex.webp",
-    tags: [TECH.REACT_NATIVE, TECH.EXPO, TECH.TS, TECH.NATIVEWIND, TECH.ZUSTAND],
-    github: "https://github.com/DuyPhatpeo/pokedex",
-    demo: null,
-    featured: false,
-  },
+  // Web Applications
   {
     id: 3,
     image: "/assets/projects/restaurant.webp",
@@ -70,6 +63,18 @@ export const projects: Project[] = [
     demo: "https://dinostorevn.vercel.app/",
     featured: false,
   },
+
+  // Mobile Applications
+  {
+    id: 9,
+    image: "/assets/projects/pokedex.webp",
+    tags: [TECH.REACT_NATIVE, TECH.EXPO, TECH.TS, TECH.NATIVEWIND, TECH.ZUSTAND],
+    github: "https://github.com/DuyPhatpeo/pokedex",
+    demo: null,
+    featured: false,
+  },
+
+  // Bots & Tools
   {
     id: 7,
     image: "/assets/projects/dinobot.webp",
@@ -77,14 +82,6 @@ export const projects: Project[] = [
     tags: [TECH.NODE_JS, TECH.DISCORD_JS],
     github: "https://github.com/DuyPhatpeo/DinoBotDiscord",
     demo: "https://dinobotvn.vercel.app/",
-    featured: false,
-  },
-  {
-    id: 8,
-    image: "/assets/projects/shopfstyle.webp",
-    tags: [TECH.PHP, TECH.HTML, TECH.CSS, TECH.JS, TECH.MYSQL, TECH.TAILWIND],
-    github: "https://github.com/DuyPhatpeo/ShopFSTYLE",
-    demo: null,
     featured: false,
   },
 ];
