@@ -34,6 +34,7 @@ export interface BubbleMenuProps {
   animationDuration?: number;
   staggerDelay?: number;
   rightControls?: ReactNode;
+  footer?: ReactNode;
   desktopOnly?: boolean;
   onLogoClick?: () => void;
 }
@@ -83,6 +84,7 @@ export default function BubbleMenu({
   animationDuration = 0.5,
   staggerDelay = 0.12,
   rightControls,
+  footer,
   desktopOnly = false,
   onLogoClick
 }: BubbleMenuProps) {
@@ -320,6 +322,8 @@ export default function BubbleMenu({
               </li>
             ))}
           </ul>
+
+          {footer && <div className="bubble-menu-footer">{footer}</div>}
         </div>
       )}
     </>

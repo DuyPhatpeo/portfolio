@@ -6,7 +6,9 @@ import { useThemeStore } from "@stores/themeStore";
 import { useTranslation } from "react-i18next";
 import { useLanguage } from "@components/providers/LanguageProvider";
 import { RiSunLine, RiMoonLine } from "react-icons/ri";
+import { FiMail } from "react-icons/fi";
 import BubbleMenu, { type BubbleMenuItem } from "@components/ui/BubbleMenu";
+import { profileData } from "@constants/profileData";
 import {
   MENU_SECTIONS,
   SPY_SECTIONS,
@@ -217,6 +219,9 @@ const Header: React.FC = () => {
   const menuBg = darkMode ? "#141414" : "#f5f5f5";
   const menuContentColor = darkMode ? "#f5f5f5" : "#141414";
   const isVisible = isInitialEntered && (showHeader || isOpen);
+  const socialSplitIndex = Math.ceil(profileData.socialLinks.length / 2);
+  const leftSocialLinks = profileData.socialLinks.slice(0, socialSplitIndex);
+  const rightSocialLinks = profileData.socialLinks.slice(socialSplitIndex);
 
   const navStyle: React.CSSProperties = {
     transform: isVisible ? "translateY(0)" : "translateY(-160%)",
@@ -247,6 +252,49 @@ const Header: React.FC = () => {
         if (open) setShowHeader(true);
       }}
       style={navStyle}
+      footer={
+        <>
+          <div className="bubble-menu-socials">
+            {leftSocialLinks.map((social) => (
+              <a
+                key={social.name}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.name}
+                title={social.name}
+                className="bubble-menu-social"
+              >
+                {social.icon}
+              </a>
+            ))}
+          </div>
+
+          <a
+            href="mailto:phattranduy00@gmail.com"
+            className="bubble-menu-footer-mail inline-flex items-center gap-2"
+          >
+            <FiMail className="w-4 h-4 text-primary" />
+            <span>phattranduy00@gmail.com</span>
+          </a>
+
+          <div className="bubble-menu-socials">
+            {rightSocialLinks.map((social) => (
+              <a
+                key={social.name}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.name}
+                title={social.name}
+                className="bubble-menu-social"
+              >
+                {social.icon}
+              </a>
+            ))}
+          </div>
+        </>
+      }
       rightControls={
         <button
           type="button"
