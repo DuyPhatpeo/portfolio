@@ -40,19 +40,23 @@ export default function ContactSection() {
 
         const tl = gsap.timeline({
           defaults: { duration: 0.6, ease: "power3.out" },
-          delay: 0.08,
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 85%",
+            end: "bottom 10%",
+            toggleActions: "play reverse play reverse",
+            invalidateOnRefresh: true,
+          },
         });
 
-        tl.from(".contact-reveal-item", {
-          autoAlpha: 0,
-          y: 20,
-          stagger: 0.08,
-        }).from(
+        tl.fromTo(
+          ".contact-reveal-item",
+          { autoAlpha: 0, y: 20 },
+          { autoAlpha: 1, y: 0, stagger: 0.08 }
+        ).fromTo(
           "[data-contact-form]",
-          {
-            autoAlpha: 0,
-            y: 24,
-          },
+          { autoAlpha: 0, y: 24 },
+          { autoAlpha: 1, y: 0 },
           "<0.12"
         );
       });

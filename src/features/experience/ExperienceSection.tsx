@@ -4,6 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import TechIcon from "@components/ui/TechIcon";
+import { getTechBrandColor } from "@constants/technologies";
 import ScrollStack, {
   ScrollStackItem,
 } from "@components/ui/ScrollStack/ScrollStack";
@@ -35,7 +36,7 @@ const ExperienceSection: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          viewport={{ once: true }}
+          viewport={{ once: false, amount: 0.2 }}
           className="mb-14 sm:mb-18 flex flex-col gap-4"
         >
           <div className="flex items-center gap-3">
@@ -103,15 +104,28 @@ const ExperienceSection: React.FC = () => {
                     <div className="flex flex-wrap lg:justify-end gap-2 max-w-md">
                       {techList
                         .filter((tech) => !tech.toLowerCase().includes("rest"))
-                        .map((tech) => (
-                          <span
-                            key={tech}
-                            className="group/tech inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-muted text-muted-foreground font-mono text-xs sm:text-sm hover:text-foreground hover:bg-muted/80 transition-colors"
-                          >
-                            <TechIcon name={tech} className="w-3.5 h-3.5" monochrome />
-                            <span>{tech}</span>
-                          </span>
-                        ))}
+                        .map((tech) => {
+                          const brandColor = getTechBrandColor(tech);
+                          return (
+                            <span
+                              key={tech}
+                              style={
+                                {
+                                  "--pill-accent": brandColor ?? "var(--primary)",
+                                } as React.CSSProperties
+                              }
+                              className="group/tech inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-border/50 bg-muted text-muted-foreground font-mono text-xs sm:text-sm hover:text-foreground hover:border-[color-mix(in_srgb,var(--pill-accent)_55%,transparent)] hover:bg-[color-mix(in_srgb,var(--pill-accent)_12%,transparent)] transition-all duration-200"
+                            >
+                              <TechIcon
+                                name={tech}
+                                className="w-3.5 h-3.5"
+                                monochrome
+                                colorOnHover
+                              />
+                              <span>{tech}</span>
+                            </span>
+                          );
+                        })}
                     </div>
                   )}
                 </div>

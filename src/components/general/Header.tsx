@@ -109,8 +109,8 @@ const Header: React.FC = () => {
       {
         name: t("nav.projects", "Projects"),
         href: "projects",
-        path: `/${lang}/projects`,
-        section: null as string | null,
+        path: `/${lang}`,
+        section: "projects" as string | null,
         rotation: 4,
       },
       {
@@ -190,16 +190,7 @@ const Header: React.FC = () => {
       return;
     }
 
-    if (id === "projects") {
-      if (pathname === `/${lang}/projects`) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else {
-        router.push(`/${lang}/projects`);
-      }
-      return;
-    }
-
-    if (["about", "skills", "experience", "contact"].includes(id)) {
+    if (["about", "skills", "experience", "projects", "activity", "contact"].includes(id)) {
       if (isHome) {
         const el = document.getElementById(id);
         if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -450,7 +441,14 @@ const Header: React.FC = () => {
               {navItems.map((item, index) => {
                 const hasSectionActive =
                   isHome &&
-                  ["#about", "#skills", "#experience", "#contact"].includes(hash);
+                  [
+                    "#about",
+                    "#skills",
+                    "#experience",
+                    "#projects",
+                    "#activity",
+                    "#contact",
+                  ].includes(hash);
                 const isActive = item.section
                   ? isHome && hash === `#${item.section}`
                   : item.href === "home"

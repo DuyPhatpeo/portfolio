@@ -19,17 +19,26 @@ const AboutSection: React.FC = () => {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from("[data-about-reveal]", {
-          autoAlpha: 0,
-          y: 28,
-          duration: 0.75,
-          stagger: 0.12,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "clamp(top 82%)",
-            once: true,
-          },
+        const blocks = gsap.utils.toArray<HTMLElement>("[data-about-reveal]");
+        blocks.forEach((el, idx) => {
+          gsap.fromTo(
+            el,
+            { autoAlpha: 0, y: 28 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.7,
+              delay: idx * 0.08,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: el,
+                start: "top 88%",
+                end: "bottom 12%",
+                toggleActions: "play reverse play reverse",
+                invalidateOnRefresh: true,
+              },
+            }
+          );
         });
       });
     },

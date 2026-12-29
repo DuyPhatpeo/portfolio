@@ -47,65 +47,6 @@ export default function ProjectSection({
       // Coordinated GSAP reveals for all project cards & sections
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         if (mode === "all-list") {
-          // Dedicated /projects page: Coordinated cascade for above-the-fold cards + scroll batches for rest
-          const gridCards = gsap.utils.toArray<HTMLElement>("[data-project-grid-card]");
-          if (gridCards.length > 0) {
-            const initialCards: HTMLElement[] = [];
-            const scrollCards: HTMLElement[] = [];
-            const viewportThreshold = window.innerHeight * 0.95;
-
-            gridCards.forEach((card) => {
-              const rect = card.getBoundingClientRect();
-              if (rect.top < viewportThreshold) {
-                initialCards.push(card);
-              } else {
-                scrollCards.push(card);
-              }
-            });
-
-            // Above-the-fold cards: smooth cascaded entrance right after PageHero
-            if (initialCards.length > 0) {
-              gsap.fromTo(
-                initialCards,
-                { autoAlpha: 0, y: 32, scale: 0.98 },
-                {
-                  autoAlpha: 1,
-                  y: 0,
-                  scale: 1,
-                  duration: 0.7,
-                  stagger: 0.08,
-                  ease: "power3.out",
-                  delay: 0.18,
-                  clearProps: "transform,opacity",
-                }
-              );
-            }
-
-            // Cards below the fold: professional batch reveals as user scrolls down
-            if (scrollCards.length > 0) {
-              gsap.set(scrollCards, { autoAlpha: 0, y: 36, scale: 0.98 });
-              ScrollTrigger.batch(scrollCards, {
-                interval: 0.08,
-                batchMax: 3,
-                start: "clamp(top 88%)",
-                once: true,
-                onEnter: (batch) => {
-                  gsap.to(batch, {
-                    autoAlpha: 1,
-                    y: 0,
-                    scale: 1,
-                    duration: 0.65,
-                    stagger: 0.09,
-                    ease: "power3.out",
-                    overwrite: "auto",
-                    clearProps: "transform,opacity",
-                  });
-                },
-              });
-            }
-          }
-        } else {
-          // Home page featured section reveals: Header, Rows, and CTA
           const header = sectionRef.current?.querySelector<HTMLElement>("[data-projects-header]");
           if (header) {
             gsap.fromTo(
@@ -116,52 +57,83 @@ export default function ProjectSection({
                 y: 0,
                 duration: 0.7,
                 ease: "power3.out",
-                clearProps: "transform,opacity",
                 scrollTrigger: {
                   trigger: header,
-                  start: "clamp(top 88%)",
-                  once: true,
+                  start: "top 88%",
+                  end: "bottom 12%",
+                  toggleActions: "play reverse play reverse",
+                  invalidateOnRefresh: true,
+                },
+              }
+            );
+          }
+
+          // 3x3 project grid cards: bidirectional scroll-reveal
+          const gridCards = gsap.utils.toArray<HTMLElement>("[data-project-grid-card]");
+          gridCards.forEach((card, idx) => {
+            gsap.fromTo(
+              card,
+              { autoAlpha: 0, y: 32, scale: 0.98 },
+              {
+                autoAlpha: 1,
+                y: 0,
+                scale: 1,
+                duration: 0.6,
+                delay: (idx % 3) * 0.06,
+                ease: "power3.out",
+                scrollTrigger: {
+                  trigger: card,
+                  start: "top 90%",
+                  end: "bottom 10%",
+                  toggleActions: "play reverse play reverse",
+                  invalidateOnRefresh: true,
+                },
+              }
+            );
+          });
+        } else {
+          // Home page featured section reveals: bidirectional Header, Rows, and CTA
+          const header = sectionRef.current?.querySelector<HTMLElement>("[data-projects-header]");
+          if (header) {
+            gsap.fromTo(
+              header,
+              { autoAlpha: 0, y: 28 },
+              {
+                autoAlpha: 1,
+                y: 0,
+                duration: 0.7,
+                ease: "power3.out",
+                scrollTrigger: {
+                  trigger: header,
+                  start: "top 88%",
+                  end: "bottom 12%",
+                  toggleActions: "play reverse play reverse",
+                  invalidateOnRefresh: true,
                 },
               }
             );
           }
 
           const rows = gsap.utils.toArray<HTMLElement>("[data-featured-row]");
-          if (rows.length > 0) {
-            rows.forEach((row) => {
-              const rect = row.getBoundingClientRect();
-              if (rect.top < window.innerHeight * 0.9) {
-                gsap.fromTo(
-                  row,
-                  { autoAlpha: 0, y: 32 },
-                  {
-                    autoAlpha: 1,
-                    y: 0,
-                    duration: 0.75,
-                    ease: "power3.out",
-                    clearProps: "transform,opacity",
-                  }
-                );
-              } else {
-                gsap.fromTo(
-                  row,
-                  { autoAlpha: 0, y: 38 },
-                  {
-                    autoAlpha: 1,
-                    y: 0,
-                    duration: 0.75,
-                    ease: "power3.out",
-                    clearProps: "transform,opacity",
-                    scrollTrigger: {
-                      trigger: row,
-                      start: "clamp(top 85%)",
-                      once: true,
-                    },
-                  }
-                );
+          rows.forEach((row) => {
+            gsap.fromTo(
+              row,
+              { autoAlpha: 0, y: 36 },
+              {
+                autoAlpha: 1,
+                y: 0,
+                duration: 0.7,
+                ease: "power3.out",
+                scrollTrigger: {
+                  trigger: row,
+                  start: "top 88%",
+                  end: "bottom 12%",
+                  toggleActions: "play reverse play reverse",
+                  invalidateOnRefresh: true,
+                },
               }
-            });
-          }
+            );
+          });
 
           const cta = sectionRef.current?.querySelector<HTMLElement>("[data-projects-cta]");
           if (cta) {
@@ -173,11 +145,12 @@ export default function ProjectSection({
                 y: 0,
                 duration: 0.6,
                 ease: "power3.out",
-                clearProps: "transform,opacity",
                 scrollTrigger: {
                   trigger: cta,
-                  start: "clamp(top 92%)",
-                  once: true,
+                  start: "top 92%",
+                  end: "bottom 8%",
+                  toggleActions: "play reverse play reverse",
+                  invalidateOnRefresh: true,
                 },
               }
             );
@@ -278,39 +251,34 @@ export default function ProjectSection({
   return (
     <section
       ref={sectionRef}
-      className={`relative bg-transparent ${
-        mode === "all-list" ? "" : "border-t border-border/60"
-      }`}
+      className="relative bg-transparent border-t border-border/60"
     >
       {/* Featured / All Projects Section */}
-      <div
-        className={`max-w-7xl mx-auto relative z-10 ${
-          mode === "all-list"
-            ? "px-5 sm:px-8 md:px-12 pt-8 pb-20 md:pt-12 md:pb-28"
-            : "px-5 sm:px-8 md:px-12 py-20 md:py-28"
-        }`}
-      >
+      <div className="max-w-7xl mx-auto relative z-10 px-5 sm:px-8 md:px-12 py-20 md:py-28">
         {/* Modern Section Header */}
-        {mode !== "all-list" && (
-          <div
-            data-projects-header
-            className="mb-14 md:mb-20 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end will-change-transform"
-          >
-            <div className="lg:col-span-7 flex flex-col justify-end">
-              <h2 className="text-4xl sm:text-5xl md:text-6xl font-sans font-extrabold text-foreground tracking-tight leading-[1.05]">
-                {t("projects.title")}
-              </h2>
-            </div>
-            <div className="lg:col-span-5 border-l-2 border-primary/50 pl-5 sm:pl-6 py-1">
-              <p className="text-muted-foreground text-sm sm:text-base md:text-lg leading-relaxed">
-                {t("projects.description")}
-              </p>
-              <span className="inline-block mt-2.5 font-mono text-xs font-semibold text-primary/90 tracking-wider uppercase">
-                [ {featuredProjects.length} {t("projects.featured_badge", "Featured Works")} ]
-              </span>
-            </div>
+        <div
+          data-projects-header
+          className="mb-14 md:mb-20 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end will-change-transform"
+        >
+          <div className="lg:col-span-7 flex flex-col justify-end">
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-sans font-extrabold text-foreground tracking-tight leading-[1.05]">
+              {t("projects.title")}
+            </h2>
           </div>
-        )}
+          <div className="lg:col-span-5 border-l-2 border-primary/50 pl-5 sm:pl-6 py-1">
+            <p className="text-muted-foreground text-sm sm:text-base md:text-lg leading-relaxed">
+              {t("projects.description")}
+            </p>
+            <span className="inline-block mt-2.5 font-mono text-xs font-semibold text-primary/90 tracking-wider uppercase">
+              [{" "}
+              {featuredProjects.length}{" "}
+              {mode === "all-list"
+                ? t("projects.all_badge", "Completed Works")
+                : t("projects.featured_badge", "Featured Works")}{" "}
+              ]
+            </span>
+          </div>
+        </div>
 
         {/* Projects Rendering: 1 col mobile / 2 cols sm / 3 cols lg on /projects */}
         {mode === "all-list" ? (

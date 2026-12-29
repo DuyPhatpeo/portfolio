@@ -1,55 +1,40 @@
 import { skills } from "@constants/skillsData";
-import { TECH_ICONS, TECH_BRAND_COLORS } from "@constants/technologies";
+import {
+  TECH_ICONS,
+  TECH_BRAND_COLORS,
+  resolveTechName,
+} from "@constants/technologies";
 
 interface TechIconProps {
   name: string;
   className?: string;
   monochrome?: boolean;
+  /** Reveal brand color on parent `.group/tech` hover when `monochrome` is enabled */
+  colorOnHover?: boolean;
 }
-
-const ALIASES: Record<string, string> = {
-  reactjs: "React",
-  react: "React",
-  nextjs: "Next.js",
-  "next.js": "Next.js",
-  javascript: "JavaScript",
-  js: "JavaScript",
-  typescript: "TypeScript",
-  ts: "TypeScript",
-  html: "HTML",
-  html5: "HTML",
-  css: "CSS",
-  css3: "CSS",
-  tailwind: "Tailwind CSS",
-  tailwindcss: "Tailwind CSS",
-  laravel: "Laravel",
-  php: "PHP",
-  mysql: "MySQL",
-  "c#": "C#",
-  ".net": ".NET",
-  "c# .net": ".NET",
-  "c# / .net": ".NET",
-  node: "Node.js",
-  nodejs: "Node.js",
-  "node.js": "Node.js",
-};
 
 export default function TechIcon({
   name,
   className = "w-4 h-4",
   monochrome = false,
+  colorOnHover = false,
 }: TechIconProps) {
   const cleanName = (name || "").trim();
-  const canonicalName = ALIASES[cleanName.toLowerCase()] || cleanName;
+  const canonicalName = resolveTechName(cleanName);
 
   const skill = skills.find(
     (s) =>
       s.name.toLowerCase() === canonicalName.toLowerCase() ||
       s.name.toLowerCase() === cleanName.toLowerCase()
   );
-  const brandColor = monochrome ? undefined : TECH_BRAND_COLORS[canonicalName];
+  const rawBrandColor = TECH_BRAND_COLORS[canonicalName];
+  const brandColor = monochrome ? undefined : rawBrandColor;
 
-  const monoClass = monochrome ? "grayscale opacity-75" : "";
+  const monoClass = monochrome
+    ? colorOnHover
+      ? "grayscale opacity-75 group-hover/tech:grayscale-0 group-hover/tech:opacity-100 transition-all duration-200"
+      : "grayscale opacity-75"
+    : "";
 
   if (skill?.logo) {
     return (
@@ -81,10 +66,21 @@ export default function TechIcon({
   const FallbackIcon =
     TECH_ICONS[canonicalName] || TECH_ICONS[cleanName];
   if (FallbackIcon) {
+    const hoverStyle =
+      monochrome && colorOnHover && rawBrandColor
+        ? ({ "--tech-hover-color": rawBrandColor } as React.CSSProperties)
+        : brandColor
+          ? { color: brandColor }
+          : undefined;
+
     return (
       <FallbackIcon
-        className={`${className} ${monoClass} shrink-0`}
-        style={brandColor ? { color: brandColor } : undefined}
+        className={`${className} ${monoClass} ${
+          monochrome && colorOnHover && rawBrandColor
+            ? "group-hover/tech:text-[var(--tech-hover-color)]"
+            : ""
+        } shrink-0`}
+        style={hoverStyle}
       />
     );
   }

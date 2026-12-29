@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { motion } from "framer-motion";
 import { skills } from "@constants/skillsData";
 import type { Skill } from "@/types/data";
 import { FiArrowUpRight } from "react-icons/fi";
@@ -73,10 +74,20 @@ const SkillsGrid: React.FC = () => {
     <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-12">
       {/* Grid of Skill Cards */}
       <div className="grid grid-cols-2 xs:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3.5 sm:gap-4 md:gap-5">
-        {skills.map((skill) => (
-          <div key={skill.name}>
+        {skills.map((skill, idx) => (
+          <motion.div
+            key={skill.name}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.15 }}
+            transition={{
+              duration: 0.45,
+              delay: (idx % 6) * 0.04,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+          >
             <LargeSkillCard skill={skill} />
-          </div>
+          </motion.div>
         ))}
       </div>
     </div>

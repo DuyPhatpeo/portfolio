@@ -16,7 +16,7 @@ export function FadeUp({ children, delay = 0, y = 30, duration = 0.6, className 
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10%" }}
+      viewport={{ once: false, amount: 0.15 }}
       transition={{ delay, duration, ease: [0.16, 1, 0.3, 1] }}
       className={className}
     >

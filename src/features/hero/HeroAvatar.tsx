@@ -8,13 +8,13 @@ export default function HeroAvatar() {
 
   return (
     <div
-      className="relative isolate min-w-0 w-[calc(100%_+_90px)] -ml-12 self-end pt-[35px] max-[1100px]:w-[calc(100%_+_50px)] max-[1100px]:-ml-[25px] max-[760px]:w-[min(560px,calc(100%_+_20px))] max-[760px]:ml-0 max-[760px]:mt-5 max-[760px]:justify-self-center max-[760px]:pt-[15px]"
+      className="relative isolate min-w-0 w-[calc(100%_+_90px)] -ml-12 self-end pt-[35px] max-[1100px]:w-[calc(100%_+_50px)] max-[1100px]:-ml-[25px] max-[760px]:w-full max-[760px]:max-w-[460px] max-[760px]:mx-auto max-[760px]:mt-5 max-[760px]:justify-self-center max-[760px]:pt-[15px]"
       data-hero-avatar
     >
       {/* Neutral translucent planetary disc – keeps monochrome starlight visible */}
       <span
         data-hero-disc
-        className="absolute -z-2 w-[70%] aspect-square right-[2%] bottom-[6%] rounded-full bg-card/80 backdrop-blur-sm border border-border shadow-[0_0_40px_rgba(var(--primary-rgb,168,217,70),0.08)] max-[760px]:right-[-4%] will-change-transform"
+        className="absolute -z-2 w-[70%] aspect-square right-[2%] bottom-[6%] rounded-full bg-card/80 backdrop-blur-sm border border-border shadow-[0_0_40px_rgba(var(--primary-rgb,168,217,70),0.08)] max-[760px]:right-[4%] will-change-transform"
         aria-hidden="true"
       />
 

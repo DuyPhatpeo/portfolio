@@ -185,3 +185,41 @@ export const TECH_BRAND_COLORS: Record<string, string> = {
   [TECH.CSHARP]: "#9B4F96",
   [TECH.EXPRESS]: "#000000",
 };
+
+const TECH_ALIASES: Record<string, string> = {
+  reactjs: TECH.REACT,
+  react: TECH.REACT,
+  nextjs: TECH.NEXT_JS,
+  "next.js": TECH.NEXT_JS,
+  javascript: TECH.JS,
+  js: TECH.JS,
+  typescript: TECH.TS,
+  ts: TECH.TS,
+  html: TECH.HTML,
+  html5: TECH.HTML,
+  css: TECH.CSS,
+  css3: TECH.CSS,
+  tailwind: TECH.TAILWIND,
+  tailwindcss: TECH.TAILWIND,
+  laravel: TECH.LARAVEL,
+  php: TECH.PHP,
+  mysql: TECH.MYSQL,
+  "c#": TECH.CSHARP,
+  ".net": TECH.DOTNET,
+  "c# .net": TECH.DOTNET,
+  "c# / .net": TECH.DOTNET,
+  node: TECH.NODE_JS,
+  nodejs: TECH.NODE_JS,
+  "node.js": TECH.NODE_JS,
+};
+
+/** Resolve canonical technology key from a label or alias. */
+export function resolveTechName(name: string): string {
+  const cleanName = (name || "").trim();
+  return TECH_ALIASES[cleanName.toLowerCase()] || cleanName;
+}
+
+/** Resolve canonical brand color for a technology label or alias. */
+export function getTechBrandColor(name: string): string | undefined {
+  return TECH_BRAND_COLORS[resolveTechName(name)];
+}

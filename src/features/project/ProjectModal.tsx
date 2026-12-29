@@ -57,7 +57,13 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
   return (
     <Dialog open={true} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="w-[calc(100%-1.25rem)] sm:w-[calc(100%-2.5rem)] md:w-[90vw] max-w-4xl lg:max-w-5xl max-h-[92dvh] sm:max-h-[88vh] p-0 overflow-hidden flex flex-col bg-card/95 backdrop-blur-xl border border-border shadow-2xl rounded-2xl sm:rounded-3xl">
+      <DialogContent
+        onOpenAutoFocus={(e) => {
+          e.preventDefault();
+          (e.currentTarget as HTMLElement).focus({ preventScroll: true });
+        }}
+        className="w-[calc(100%-1.25rem)] sm:w-[calc(100%-2.5rem)] md:w-[90vw] max-w-4xl lg:max-w-5xl max-h-[92dvh] sm:max-h-[88vh] p-0 overflow-hidden flex flex-col bg-card/95 backdrop-blur-xl border border-border shadow-2xl rounded-2xl sm:rounded-3xl"
+      >
         <DialogHeader className="sr-only">
           <DialogTitle>{t(`projects.items.${project.id}.title`)}</DialogTitle>
           <DialogDescription>
@@ -106,7 +112,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         </div>
 
         {/* Modal Body */}
-        <div className="flex flex-col flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6 [scrollbar-width:thin]">
+        <div className="flex flex-col flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6">
           <div className="max-w-4xl mx-auto w-full flex flex-col gap-5 sm:gap-6">
             {/* 1. Project Preview Image */}
             <div className="w-full aspect-[16/10] sm:aspect-[16/9] max-h-[260px] sm:max-h-[380px] md:max-h-[480px] rounded-xl sm:rounded-2xl overflow-hidden border border-border shadow-lg bg-card shrink-0">
@@ -134,12 +140,12 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               )}
             </div>
 
-            {/* 3. Technologies Used - Interactive React Bits Dock */}
-            <div className="flex flex-col gap-2">
-              <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+            {/* 3. Technologies Used - Interactive React Bits Dock (inline row) */}
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-6 pt-2 pb-1">
+              <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground shrink-0">
                 {t("projects.modal.technologies", "Công nghệ sử dụng")}
               </span>
-              <div className="relative w-full pt-12 pb-4 flex items-center justify-start overflow-visible">
+              <div className="pt-5 sm:pt-4 flex-1 min-w-0 flex items-center justify-start sm:justify-end overflow-visible">
                 <Dock
                   items={dockItems}
                   position="relative"
@@ -150,11 +156,12 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   gap={10}
                   roundness={0.65}
                   theme="dark"
+                  accentColor="#a8d946"
                   bounce={true}
                   showLabels={true}
                   showIndicators={false}
                   showBadges={false}
-                  className="!relative !left-0 !bottom-0 !transform-none"
+                  className="!relative !left-0 !bottom-0 !mx-0 !transform-none"
                 />
               </div>
             </div>

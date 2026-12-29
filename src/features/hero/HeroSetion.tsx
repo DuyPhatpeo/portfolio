@@ -162,13 +162,13 @@ export default function HeroSection() {
     >
       <div className="mx-auto grid w-[min(1280px,calc(100%_-_96px))] grid-cols-[1.05fr_1fr] gap-0 items-center max-[1100px]:w-[calc(100%_-_64px)] max-[760px]:w-[calc(100%_-_40px)] max-[760px]:grid-cols-1 max-[760px]:gap-4 max-[380px]:w-[calc(100%_-_32px)]">
         <div
-          className="relative z-2 min-w-0 py-6 flex flex-col justify-center items-start max-[760px]:pt-[12px] max-[760px]:pb-0"
+          className="relative z-2 min-w-0 py-6 flex flex-col justify-center items-start max-[760px]:items-center max-[760px]:text-center max-[760px]:pt-[12px] max-[760px]:pb-0"
           data-hero-copy
         >
           <h1
             id="hero-heading"
             data-hero-heading
-            className="relative w-max max-w-full m-0 font-['Baloo_2','Space_Grotesk',sans-serif] font-bold [font-synthesis:none] text-[clamp(92px,12.2vw,168px)] leading-[0.82] tracking-[-0.03em] uppercase text-foreground will-change-transform max-[1100px]:text-[12vw] max-[760px]:text-[clamp(84px,21vw,140px)] max-[380px]:text-[23vw]"
+            className="relative w-max max-w-full m-0 font-['Baloo_2','Space_Grotesk',sans-serif] font-bold [font-synthesis:none] text-[clamp(92px,12.2vw,168px)] leading-[0.82] tracking-[-0.03em] uppercase text-foreground will-change-transform max-[1100px]:text-[12vw] max-[760px]:mx-auto max-[760px]:flex max-[760px]:flex-col max-[760px]:items-center max-[760px]:text-[clamp(84px,21vw,140px)] max-[380px]:text-[23vw]"
           >
             <span className="sr-only">
               {t(
@@ -189,7 +189,7 @@ export default function HeroSection() {
             </span>
             <span
               data-hero-word
-              className="block relative isolate mt-[8px] ml-[clamp(32px,5vw,80px)] max-[760px]:mt-[6px]"
+              className="block relative isolate mt-[8px] ml-[clamp(32px,5vw,80px)] max-[760px]:mt-[6px] max-[760px]:ml-0"
               aria-hidden="true"
             >
               FOLIO
@@ -198,7 +198,7 @@ export default function HeroSection() {
 
           <p
             data-hero-tagline
-            className="mt-7 sm:mt-9 font-mono text-base sm:text-xl md:text-2xl text-foreground/85 flex items-center gap-3.5"
+            className="mt-7 sm:mt-9 font-mono text-base sm:text-xl md:text-2xl text-foreground/85 flex items-center gap-3.5 max-[760px]:justify-center"
           >
             <span className="w-8 h-0.5 bg-primary/80 inline-block shadow-[0_0_8px_rgba(var(--primary-rgb,168,217,70),0.6)]" aria-hidden="true" />
             <span>

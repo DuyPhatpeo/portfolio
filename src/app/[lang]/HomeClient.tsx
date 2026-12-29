@@ -14,9 +14,17 @@ const ExperienceSection = lazy(
   () => import("@features/experience/ExperienceSection")
 );
 const ProjectsSection = lazy(() => import("@features/project/ProjectSecion"));
+const GithubSection = lazy(() => import("@features/github/GithubSection"));
 const ContactSection = lazy(() => import("@features/contact/ContactSection"));
 
-const SECTION_IDS = ["about", "skills", "experience", "projects", "contact"];
+const SECTION_IDS = [
+  "about",
+  "skills",
+  "experience",
+  "projects",
+  "activity",
+  "contact",
+];
 
 function SectionSlot({
   id,
@@ -82,8 +90,11 @@ export default function HomeClient() {
           <SectionSlot id="experience" minHeight={900}>
             <ExperienceSection />
           </SectionSlot>
-          <SectionSlot id="projects" minHeight={1400}>
-            <ProjectsSection mode="featured-only" />
+          <SectionSlot id="projects" minHeight={1200}>
+            <ProjectsSection mode="all-list" />
+          </SectionSlot>
+          <SectionSlot id="activity" minHeight={480}>
+            <GithubSection />
           </SectionSlot>
           <SectionSlot id="contact" minHeight={760}>
             <ContactSection />

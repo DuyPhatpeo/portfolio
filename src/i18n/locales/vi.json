@@ -135,7 +135,7 @@
     "eyebrow": "Công Nghệ & Kỹ Năng",
     "subtitle": "Công cụ kỹ thuật",
     "title": "Hệ Công Nghệ Sử Dụng",
-    "description": "Các ngôn ngữ, framework và công cụ phân nhóm theo tầng kiến trúc.",
+    "description": "Các ngôn ngữ, framework và cơ sở dữ liệu cốt lõi mình sử dụng trong các dự án thực tế.",
     "core_stack": "Công nghệ chủ lực",
     "core_description": "Các công nghệ chủ lực được tinh chọn và áp dụng xuyên suốt trong các sản phẩm thực tế.",
     "categories": {
@@ -171,27 +171,27 @@
     "present": "Hiện tại",
     "items": [
       {
-        "role": "Chuyên viên IT & Kỹ thuật Hệ thống Sự kiện",
-        "company": "Công ty Cổ phần Truyền thông GTO",
-        "period": "06/2026 – Hiện tại",
+        "role": "Lập trình viên Thiết kế Website",
+        "company": "Kiều Gia Media",
+        "period": "10/2026 – 12/2026",
         "type": "Toàn thời gian",
-        "summary": "Phát triển, vận hành website chiến dịch và công cụ quản lý nội bộ; trực tiếp đảm bảo hạ tầng kỹ thuật ổn định cho các sự kiện truyền thông quy mô lớn.",
-        "tech": "ReactJS, Laravel, PHP, MySQL, JavaScript"
+        "summary": "Thiết kế và phát triển website cho doanh nghiệp, tối ưu chuẩn SEO, giao diện responsive và hiệu suất tải trang.",
+        "tech": "HTML5, CSS3, JavaScript, PHP"
       },
       {
-        "role": "Học việc Frontend Developer",
-        "company": "Công ty Cổ phần SweetSoft",
-        "period": "10/2025 – 12/2025",
-        "type": "Học việc",
-        "summary": "Tham gia xây dựng các phân hệ giao diện người dùng, kết nối dữ liệu qua RESTful API và làm việc nhóm theo quy trình kiểm soát mã nguồn Git Flow.",
-        "tech": "ReactJS, JavaScript, HTML5, CSS3"
+        "role": "Lập trình viên Web & Kỹ thuật Sự kiện",
+        "company": "GTO Media",
+        "period": "06/2026 – 09/2026",
+        "type": "Toàn thời gian",
+        "summary": "Phát triển Landing Page, nâng cấp và bảo trì website công ty; hỗ trợ kỹ thuật và xử lý sự cố trực tiếp tại sự kiện.",
+        "tech": "PHP, Laravel, ReactJS, JavaScript, MySQL, RESTful API"
       },
       {
-        "role": "Thực tập sinh Frontend",
-        "company": "Công ty Cổ phần SweetSoft",
+        "role": "Thực tập sinh",
+        "company": "SweetSoft",
         "period": "12/2024 – 01/2025",
         "type": "Thực tập",
-        "summary": "Thực hành cắt giao diện chuẩn ngữ nghĩa, tối ưu hiển thị đa trình duyệt và hỗ trợ kiểm thử tính năng trên các dự án web .NET.",
+        "summary": "Xây dựng giao diện quản lý yêu cầu kỹ thuật, kiểm thử chức năng và sửa lỗi giao diện trên các dự án web .NET.",
         "tech": "HTML5, CSS3, JavaScript, C#, .NET"
       }
     ]
@@ -199,8 +199,9 @@
   "projects": {
     "eyebrow": "Sản Phẩm Tiêu Biểu",
     "subtitle": "Dự án",
-    "title": "Dự Án Tiêu Biểu",
-    "description": "Những sản phẩm tiêu biểu thể hiện tư duy kiến trúc và trải nghiệm giao diện.",
+    "title": "Dự Án Đã Làm",
+    "description": "Các sản phẩm web và ứng dụng di động do mình trực tiếp thiết kế và lập trình.",
+    "all_badge": "Dự án hoàn thiện",
     "page_intro": "Các sản phẩm web và ứng dụng di động do mình trực tiếp thiết kế và lập trình.",
     "other_title": "Các Dự Án Khác",
     "badges": {

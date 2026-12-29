@@ -27,8 +27,7 @@ const GithubSection: React.FC = () => {
           className="mb-12 sm:mb-16 flex flex-col items-center text-center max-w-2xl mx-auto gap-3"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          viewport={{ once: true }}
+          viewport={{ once: false, amount: 0.2 }}
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-muted/60 border border-border/70 font-mono text-xs text-primary font-medium tracking-wider">
             <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
@@ -37,7 +36,7 @@ const GithubSection: React.FC = () => {
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-bold text-foreground tracking-tight leading-[1.1]">
             {t("activity.title")}
           </h2>
-          <p className="text-muted-foreground text-sm sm:text-base md:text-lg leading-relaxed max-w-lg">
+          <p className="text-muted-foreground text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl text-balance">
             {t("activity.description")}
           </p>
         </motion.div>
@@ -53,8 +52,7 @@ const GithubSection: React.FC = () => {
               className="w-full flex justify-center items-center overflow-x-auto py-1"
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              viewport={{ once: true }}
+              viewport={{ once: false, amount: 0.15 }}
             >
               <GitHubActivity
                 username={username}
@@ -69,8 +67,7 @@ const GithubSection: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.15 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, amount: 0.15 }}
             className="w-full sm:w-auto flex justify-center"
           >
             <a

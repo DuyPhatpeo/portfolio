@@ -1,13 +1,15 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { profileData } from "@constants/profileData";
 import { useThemeStore } from "@stores/themeStore";
-import { gsap, useGSAP } from "@lib/gsap";
+import { gsap, useGSAP, ScrollTrigger } from "@lib/gsap";
 import GradientText from "@components/ui/GradientText";
 
 const Footer = () => {
   const { darkMode } = useThemeStore();
+  const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
   const year = new Date().getFullYear();
   const footerRef = useRef<HTMLElement>(null);
@@ -20,6 +22,29 @@ const Footer = () => {
   const githubHref =
     profileData.socialLinks.find((l) => l.name.toLowerCase() === "github")
       ?.href || "https://github.com/DuyPhatpeo";
+
+  // Keep ScrollTrigger bounds synced when client navigation or lazy sections change page height
+  useEffect(() => {
+    if (!mounted) return;
+
+    let rafId = 0;
+    const scheduleRefresh = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+    };
+
+    const observer = new ResizeObserver(scheduleRefresh);
+    observer.observe(document.body);
+    const timer = window.setTimeout(scheduleRefresh, 250);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, [mounted, pathname]);
 
   // GSAP scroll scrub: wordmark scales up & fades in when scrolling into view, shrinks & fades out when scrolling away
   useGSAP(
@@ -44,8 +69,9 @@ const Footer = () => {
             scrollTrigger: {
               trigger: footerRef.current,
               start: "top 95%",
-              end: "bottom 95%",
+              end: "bottom bottom",
               scrub: 1.2,
+              invalidateOnRefresh: true,
             },
           }
         );
@@ -55,7 +81,7 @@ const Footer = () => {
         gsap.set(wordmarkRef.current, { scale: 1, opacity: 1, y: 0 });
       });
     },
-    { scope: footerRef, dependencies: [mounted] }
+    { scope: footerRef, dependencies: [mounted, pathname], revertOnUpdate: true }
   );
 
   return (

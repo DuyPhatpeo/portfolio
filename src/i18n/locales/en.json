@@ -134,8 +134,8 @@
   "skills": {
     "eyebrow": "TECH ARSENAL",
     "subtitle": "Toolset",
-    "title": "Technologies & Tools",
-    "description": "Languages, frameworks, and tools organized by architecture layer.",
+    "title": "Tech Stack",
+    "description": "Core languages, frameworks, and databases I use across real-world projects.",
     "core_stack": "Core Stack",
     "core_description": "Core technologies and modern tools applied across production builds.",
     "categories": {
@@ -171,27 +171,27 @@
     "present": "Present",
     "items": [
       {
-        "role": "IT & Event Systems Specialist",
-        "company": "GTO Media JSC",
-        "period": "06/2026 – Present",
+        "role": "Website Designer & Developer",
+        "company": "Kieu Gia Media",
+        "period": "10/2026 – 12/2026",
         "type": "Full-time",
-        "summary": "Build and maintain campaign websites and internal web tools while managing reliable technical infrastructure for large-scale media events.",
-        "tech": "ReactJS, Laravel, PHP, MySQL, JavaScript"
+        "summary": "Designed and developed corporate websites with SEO best practices, optimizing responsive layouts and page load performance.",
+        "tech": "HTML5, CSS3, JavaScript, PHP"
       },
       {
-        "role": "Frontend Developer Apprentice",
-        "company": "SweetSoft JSC",
-        "period": "10/2025 – 12/2025",
-        "type": "Apprenticeship",
-        "summary": "Developed responsive user interface modules, connected frontend views with RESTful APIs, and collaborated through Git Flow code reviews.",
-        "tech": "ReactJS, JavaScript, HTML5, CSS3"
+        "role": "Web Developer & Event Tech Specialist",
+        "company": "GTO Media",
+        "period": "06/2026 – 09/2026",
+        "type": "Full-time",
+        "summary": "Built landing pages, upgraded and maintained the company website, and provided on-site technical support and troubleshooting during events.",
+        "tech": "PHP, Laravel, ReactJS, JavaScript, MySQL, RESTful API"
       },
       {
-        "role": "Frontend Developer Intern",
-        "company": "SweetSoft JSC",
+        "role": "Intern",
+        "company": "SweetSoft",
         "period": "12/2024 – 01/2025",
         "type": "Internship",
-        "summary": "Implemented semantic, cross-browser web layouts from design specs and assisted with feature testing across .NET web projects.",
+        "summary": "Built technical request management interfaces, performed functional testing, and fixed UI bugs across .NET web projects.",
         "tech": "HTML5, CSS3, JavaScript, C#, .NET"
       }
     ]
@@ -199,8 +199,9 @@
   "projects": {
     "eyebrow": "SELECTED WORKS",
     "subtitle": "Projects",
-    "title": "Featured Work",
-    "description": "Selected builds showcasing clean architecture and refined user experience.",
+    "title": "Selected Projects",
+    "description": "Web platforms and mobile apps designed and engineered end-to-end.",
+    "all_badge": "Completed Works",
     "page_intro": "Web platforms and mobile apps designed and engineered end-to-end.",
     "other_title": "More Projects",
     "badges": {
